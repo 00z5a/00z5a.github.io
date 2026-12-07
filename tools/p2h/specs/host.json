@@ -1,0 +1,161 @@
+{
+ "no_auto_equations": true,
+ "tables": {
+  "1": {
+   "mode": "image"
+  },
+  "3": {
+   "mode": "image"
+  },
+  "4": {
+   "mode": "image"
+  },
+  "6": {
+   "mode": "image"
+  }
+ },
+ "drop_boxes": [
+  [
+   8,
+   55,
+   243,
+   432,
+   304
+  ],
+  [
+   9,
+   150,
+   128,
+   336,
+   226
+  ],
+  [
+   12,
+   40,
+   106,
+   485,
+   204
+  ]
+ ],
+ "equations": [
+  {
+   "page": 19,
+   "bbox": [
+    44,
+    313,
+    443,
+    509
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "page": 16,
+   "bbox": [
+    120,
+    465,
+    364,
+    582
+   ],
+   "num": "1",
+   "mode": "img"
+  }
+ ],
+ "inline_crops": [
+  {
+   "page": 6,
+   "bbox": [
+    153.0,
+    97,
+    178.4,
+    110
+   ]
+  },
+  {
+   "page": 6,
+   "bbox": [
+    225.2,
+    97,
+    250.7,
+    110
+   ]
+  },
+  {
+   "page": 6,
+   "bbox": [
+    297.5,
+    97,
+    322.9,
+    110
+   ]
+  }
+ ],
+ "join_before": [
+  "^One claim \\(an RDMA path",
+  "^2 and 3 by about an order of magnitude",
+  "^c$"
+ ],
+ "replace": [
+  [
+   "<i>μ</i>\\ s",
+   "<i>μ</i>s"
+  ],
+  [
+   "(</su[bp]>)(?=[=≈≤≥])",
+   "\\1 "
+  ],
+  [
+   "\\|<i>ρ</i>\\ \\|≥\\ ",
+   "|<i>ρ</i>| ≥ "
+  ],
+  [
+   "backto\\-back",
+   "back-to-back"
+  ],
+  [
+   "expertparallel",
+   "expert-parallel"
+  ],
+  [
+   "post\\ hoc",
+   "<span class=\"sc\">post hoc</span>"
+  ],
+  [
+   "\\b(no_two_level|two_level|d_between)\\b",
+   "<span class=\"sc\">\\1</span>"
+  ],
+  [
+   "missed\\ <i>T\\ T</i>\\ 2\\ and\\ 3\\ by\\ about",
+   "missed <i>T</i><sub>2</sub> and <i>T</i><sub>3</sub> by about"
+  ],
+  [
+   "and<sub>sync</sub>\\ per\\ <i>c</i>\\ synchronization",
+   "and <i>c</i><sub>sync</sub> per synchronization"
+  ],
+  [
+   "parallelism</li></ul>\\\n<ol\\ style=\"list\\-style:none;padding\\-left:0\"><li>4\\)\\ and\\ the\\ load\\ average\\ was\\ 5–6\\.\\ At\\ the\\ start\\ of\\ rows\\ 1b\\ and\\ 1c,\\ four\\ GPUs\\ were\\ 95–98%</li></ol>\\\n<p>busy\\ and",
+   "parallelism 4) and the load average was 5–6. At the start of rows 1b and 1c, four GPUs were 95–98% busy and"
+  ],
+  [
+   "during\\ the\\ run\\.</p>\\\n<ul><li><strong>Two\\ runs,\\ two\\ days\\.</strong>\\ <i>T\\ T</i>’s\\ numerator\\ come\\ from\\ different\\ days\\.\\ The\\ traced\\ arm\\ ran\\ 1\\ and\\ 3</li></ul>\\\n<p>about\\ 6%\\ slower\\ in\\ period\\ \\(8\\.33\\ vs\\ 7\\.86\\ ms\\)\\ and\\ its\\ own\\ <i>T</i>\\ is\\ 2\\.30\\ ms\\ against\\ <i>T</i><sub>1</sub>\\ 1\\.30\\ ms;</p>\\\n<p>1<i>,N</i>\\ date\\ and\\ trace\\ overhead\\ cannot\\ be\\ separated\\.",
+   "during the run.</li>\n<li><strong>Two runs, two days.</strong> <i>T</i><sub>1</sub> and <i>T</i><sub>3</sub>’s numerator come from different days. The traced arm ran about 6% slower in period (8.33 vs 7.86 ms) and its own <i>T</i><sub>1,<i>N</i></sub> is 2.30 ms against <i>T</i><sub>1</sub> 1.30 ms; date and trace overhead cannot be separated."
+  ],
+  [
+   "does\\ not\\ depend\\ on\\ the\\ composition\\.</p>\\\n<ul><li><i>T</i><sub>1</sub>\\ <strong>sits\\ near\\ its\\ lower\\ band\\ edge\\.</strong>",
+   "does not depend on the composition.</li>\n<li><strong><i>T</i><sub>1</sub> sits near its lower band edge.</strong>"
+  ],
+  [
+   "GPU\\-busy\\ coverage</td></tr><tr><td></td><td></td><td>",
+   "GPU-busy coverage "
+  ],
+  [
+   "aspect\\-ratio:722/396;min\\-width:420px;",
+   "aspect-ratio:722/396;width:18.05em;max-width:100%;margin:0 auto;"
+  ]
+ ],
+ "float_at": {
+  "T3": 57,
+  "T5": 68,
+  "T7": 82
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "headings": [
+  {
+   "regex": "^AI Usage Disclosure",
+   "level": 2
+  }
+ ],
+ "tables": {
+  "1": {
+   "mode": "image"
+  },
+  "3": {
+   "mode": "image"
+  }
+ },
+ "join_before": [
+  "^ρ = 0\\.971$"
+ ],
+ "replace": [
+  [
+   "a run at<sub><i>r</i></sub> <i>ρ</i> = 0",
+   "a run at <i>ρ</i><sub><i>r</i></sub> = 0"
+  ],
+  [
+   "<i>δ</i> \\(0<i>,m</i> − 8K\\), where",
+   "<i>δ</i><sub>2</sub> max(0<i>,m</i> − 8K), where"
+  ],
+  [
+   "decode context in 2 max the batch",
+   "decode context in the batch"
+  ],
+  [
+   "<i>a</i>\\ \\+<i>b</i><sub><i>p</i></sub><i>Q</i><sub>prefill</sub>\\+<i>b</i><sub><i>d</i></sub><i>n</i><sub>decode</sub>\\+<i>g</i><sub><i>p</i></sub><i>P</i><sub>prefill</sub>\\+<i>g</i><sub><i>d</i></sub>∑\\ ctx<sub>decode</sub>\\+<i>δ</i><sub>1</sub>\\ min\\(<i>m,</i>\\ 8K\\)\\+\\ <i>δ</i><sub>2</sub>\\ max\\(0<i>,m</i>\\ −\\ 8K\\)",
+   "<i>a</i> + <i>b</i><sub><i>p</i></sub><i>Q</i><sub>prefill</sub> + <i>b</i><sub><i>d</i></sub><i>n</i><sub>decode</sub> + <i>g</i><sub><i>p</i></sub><i>P</i><sub>prefill</sub> + <i>g</i><sub><i>d</i></sub> ∑ ctx<sub>decode</sub> + <i>δ</i><sub>1</sub> min(<i>m,</i> 8K) + <i>δ</i><sub>2</sub> max(0<i>, m</i> − 8K)"
+  ],
+  [
+   "(</su[bp]>)(?=[=≈])",
+   "\\1 "
+  ],
+  [
+   "<sub><i>r</i></sub>is the realised value",
+   "<sub><i>r</i></sub> is the realised value"
+  ],
+  [
+   "<sup>∗</sup>and an instability",
+   "<sup>∗</sup> and an instability"
+  ],
+  [
+   "\\)≈ ",
+   ") ≈ "
+  ],
+  [
+   "\\( (?=[≤≥≈])",
+   "("
+  ],
+  [
+   "\\|<i>δρ</i> \\|≤ ",
+   "|<i>δρ</i>| ≤ "
+  ],
+  [
+   "<i>Observable and verdict\\. W</i> \\(<i>t</i>\\)",
+   "<i>Observable and verdict.</i> <i>W</i>(<i>t</i>)"
+  ],
+  [
+   "([WpgR])</i> \\((?=<i>[ρt]</i>)",
+   "\\1</i>("
+  ]
+ ],
+ "float_at": {
+  "T2": 32,
+  "T3": 82
+ }
+}

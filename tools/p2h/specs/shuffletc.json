@@ -1,0 +1,173 @@
+{
+ "no_auto_equations": true,
+ "headings": [
+  {
+   "regex": "^Contributions\\.$",
+   "level": 4
+  }
+ ],
+ "join_before": [
+  "^half-rate kernels for small batched"
+ ],
+ "inline_crops": [
+  {
+   "page": 2,
+   "bbox": [
+    127.3,
+    593.0,
+    214.7,
+    606.9
+   ]
+  },
+  {
+   "page": 4,
+   "bbox": [
+    77.2,
+    585.0,
+    116.7,
+    598.0
+   ]
+  },
+  {
+   "page": 6,
+   "bbox": [
+    53.0,
+    645.2,
+    148.4,
+    657.8
+   ]
+  }
+ ],
+ "drop_boxes": [
+  [
+   6,
+   159,
+   470,
+   187,
+   479
+  ]
+ ],
+ "equations": [
+  {
+   "page": 14,
+   "bbox": [
+    52,
+    53,
+    300,
+    294
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "page": 4,
+   "bbox": [
+    56,
+    194,
+    296,
+    294
+   ],
+   "num": "1",
+   "mode": "img"
+  }
+ ],
+ "float_at": {
+  "T4": 50,
+  "T5": 109,
+  "T6": 109
+ },
+ "replace": [
+  [
+   "<td>nine\\ confirmatory\\ claims,\\ thresholds\\ from\\ E1–E4</td><td>9/9\\ on\\ 3\\ nodes,\\ e\\.g\\.\\ C1\\ 252\\.5\\ vs\\ 127\\.2</td><td>pass</td></tr><tr><td></td><td>\\(§3\\);\\ each\\ must\\ pass\\ on\\ all\\ nodes</td><td>FLOP/clk/SM;\\ C3\\ 160\\.9\\ vs\\ sequential</td><td></td></tr><tr><td></td><td></td><td>182\\.2;\\ C4\\ 0\\.90;\\ C6\\ 1\\.46<i>×</i>,\\ 1\\.43<i>×</i>;\\ C7\\ 1\\.06<i>×</i>;</td><td></td></tr><tr><td></td><td></td><td>C8\\ 0\\.95<i>×</i></td><td></td></tr>",
+   "<td>nine confirmatory claims, thresholds from E1–E4 (§3); each must pass on all nodes</td><td>9/9 on 3 nodes, e.g. C1 252.5 vs 127.2 FLOP/clk/SM; C3 160.9 vs sequential 182.2; C4 0.90; C6 1.46<i>×</i>, 1.43<i>×</i>; C7 1.06<i>×</i>; C8 0.95<i>×</i></td><td>pass</td></tr>"
+  ],
+  [
+   "<td>smooth\\ model\\ better\\ than\\ maximum\\ model,\\ every</td><td>2\\.8–6\\.9%\\ vs\\ 4\\.1–10\\.5%\\ \\(<code>shf</code>,\\ <code>reg</code>,\\ <code>line</code>\\);</td><td>pass</td></tr><tr><td></td><td>kernel</td><td><code>swz</code>\\ also\\ better</td><td></td></tr>",
+   "<td>smooth model better than maximum model, every kernel</td><td>2.8–6.9% vs 4.1–10.5% (<code>shf</code>, <code>reg</code>, <code>line</code>); <code>swz</code> also better</td><td>pass</td></tr>"
+  ],
+  [
+   "max\\(<i>T,\\ rT</i>\\)",
+   "max(<i>T</i><sub><i>m</i></sub><i>, rT</i><sub><i>c</i></sub>)"
+  ],
+  [
+   "(width:9\\.475em;vertical-align:)-0\\.700em",
+   "\\1-0.340em"
+  ],
+  [
+   "eventtimed",
+   "event-timed"
+  ],
+  [
+   "singleapplication",
+   "single-application"
+  ],
+  [
+   "productionsolver",
+   "production-solver"
+  ],
+  [
+   "coldtime",
+   "cold-time"
+  ],
+  [
+   "pro\\-posed",
+   "proposed"
+  ],
+  [
+   "Cer\\-veny",
+   "Cerveny"
+  ],
+  [
+   "Cam\\-bridge",
+   "Cambridge"
+  ],
+  [
+   "Ima\\-mura",
+   "Imamura"
+  ],
+  [
+   "cublasDgemmStrided\\-Batched",
+   "cublasDgemmStridedBatched"
+  ],
+  [
+   "insidethe\\-nvidia\\-rubin\\-platform\\-six\\-new\\-chipsone\\-ai\\-supercomputer",
+   "inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer"
+  ],
+  [
+   "parallelthread\\-execution",
+   "parallel-thread-execution"
+  ],
+  [
+   "(\\w)– (\\w)",
+   "\\1–\\2"
+  ],
+  [
+   "<i>([×·±≥≤≈∞∗→↔⊗⊕⌊⌋])</i>",
+   "\\1"
+  ],
+  [
+   "<i>\\.</i>",
+   "."
+  ],
+  [
+   "</i> =(\\d)",
+   "</i>=\\1"
+  ],
+  [
+   "</sup>= <i>T</i>",
+   "</sup> = <i>T</i>"
+  ],
+  [
+   "=4224 → 4225 \\( ≤ 10%\\)",
+   "=4224→4225 (≤ 10%)"
+  ],
+  [
+   "<i>,</i>",
+   ","
+  ],
+  [
+   "min-width:\\d+px(;-webkit-mask-image:url\\(pf/2612-shuffletc-T6\\.webp\\))",
+   "min-width:680px\\1"
+  ]
+ ]
+}

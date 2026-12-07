@@ -1,0 +1,59 @@
+{
+ "drop_regex": [
+  "^Lu et al\\.$",
+  "^StepTax: Is Another Fused Kernel Still Worth Building for Small-Batch Speculative MoE Decoding\\?$"
+ ],
+ "replace": [
+  [
+   "per-tokengroup",
+   "per-token-group"
+  ],
+  [
+   "rootmean-square",
+   "root-mean-square"
+  ],
+  [
+   "com- pared",
+   "compared"
+  ],
+  [
+   "mea- sured",
+   "measured"
+  ],
+  [
+   "<i>μ</i>s",
+   "μs"
+  ],
+  [
+   "<i>\\.</i>",
+   "."
+  ],
+  [
+   "<i>,</i>",
+   ","
+  ],
+  [
+   "∈\\{",
+   "∈ {"
+  ],
+  [
+   "</i> <i>Megakernels",
+   " Megakernels"
+  ],
+  [
+   "276– 491",
+   "276–491"
+  ],
+  [
+   "<th>(?!Item</th>)",
+   "<th style=\"text-align:right\">"
+  ],
+  [
+   "(</su[bp]>)(?=[=≈≤≥])",
+   "\\1 "
+  ]
+ ],
+ "float_at": {
+  "T1": 11
+ }
+}

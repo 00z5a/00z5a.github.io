@@ -1,0 +1,117 @@
+{
+ "headings": [
+  {
+   "regex": "^AI USAGE DISCLOSURE$",
+   "level": 2
+  }
+ ],
+ "float_at": {
+  "TIII": 28
+ },
+ "replace": [
+  [
+   "<h2>III\\.\\ A\\ published\\ convolution\\ gap\\ does\\ not</h2>\\n<p>REPRODUCE ",
+   "<h2>III. A published convolution gap does not reproduce</h2>\\n<p>"
+  ],
+  [
+   "<h2>IV\\.\\ Sustained\\ GEMM\\ on\\ B300\\ runs\\ at\\ the\\ power</h2>\\n<p>CAP ",
+   "<h2>IV. Sustained GEMM on B300 runs at the power cap</h2>\\n<p>"
+  ],
+  [
+   "<table><tr><th></th><th\\ colspan=\"2\"\\ style=\"text\\-align:center\">Paper</th>.*?</table>",
+   "<table><tr><th></th><th colspan=\"2\" style=\"text-align:center\">Paper</th><th colspan=\"2\" style=\"text-align:center\">Ours, new stack</th><th colspan=\"2\" style=\"text-align:center\">Ours, paper’s libs</th></tr><tr><th>Model</th><th style=\"text-align:right\">B300</th><th style=\"text-align:right\">B200</th><th style=\"text-align:right\">img/s</th><th style=\"text-align:right\"><i>q</i></th><th style=\"text-align:right\">img/s</th><th style=\"text-align:right\"><i>q</i></th></tr><tr><td>ConvNeXt-B</td><td style=\"text-align:right\">1166</td><td style=\"text-align:right\">6390</td><td style=\"text-align:right\">7294</td><td style=\"text-align:right\">6.26</td><td style=\"text-align:right\">7171</td><td style=\"text-align:right\">6.15</td></tr><tr><td>ResNet-50</td><td style=\"text-align:right\">4364</td><td style=\"text-align:right\">13004</td><td style=\"text-align:right\">13296</td><td style=\"text-align:right\">3.05</td><td style=\"text-align:right\">13381</td><td style=\"text-align:right\">3.07</td></tr><tr><td>ViT-L/16</td><td style=\"text-align:right\">5861</td><td style=\"text-align:right\">4898</td><td style=\"text-align:right\">6501</td><td style=\"text-align:right\">1.11</td><td style=\"text-align:right\">6049</td><td style=\"text-align:right\">1.03</td></tr></table>"
+  ],
+  [
+   "<table><tr><th>Quantity</th><th>Value,\\ condition</th><th>Use</th></tr>.*?</table>",
+   "<table><tr><th>Quantity</th><th>Value, condition</th><th>Use</th></tr><tr><td>B300 BF16 sustained (8192<sup>3</sup>, 3 s)</td><td>1422–1451 TFLOPS, 1.20–1.22 GHz, <code>0x4</code> (3 GPUs)</td><td>Denominator: 148 × 8.0 × <i>f</i></td></tr><tr><td>B300 FP8 sustained</td><td>2795 TFLOPS, 1.20 GHz</td><td>Denominator with clock</td></tr><tr><td>B300 HBM read / copy</td><td>6.21 / 6.54 TB/s, 2032 MHz</td><td>Denominator</td></tr><tr><td>B300 BF16 16384<sup>3</sup>, warm 3 + time 10</td><td>bimodal: ≈1.62–1.71k or 1.76–1.93k</td><td>Not a denominator</td></tr><tr><td>B300 BF16 16384<sup>3</sup>, 2 s tail</td><td>1497–1526 TFLOPS (4 GPUs)</td><td>Report only</td></tr><tr><td>GH200 BF16 sustained</td><td>793.7 TFLOPS, 1767 MHz, 900 W rail</td><td>Denominator, no clock scaling</td></tr><tr><td>GH200 FP8 sustained</td><td>1432.4 TFLOPS, 1599 MHz</td><td>Denominator with clock</td></tr><tr><td>GH200 HBM read / copy</td><td>3.705 / 3.653 TB/s, 1980 MHz</td><td>Denominator</td></tr></table>"
+  ],
+  [
+   "<th>H</th><th>F</th><th>NC</th>",
+   "<th style=\"text-align:right\">H</th><th style=\"text-align:right\">F</th><th style=\"text-align:right\">NC</th>"
+  ],
+  [
+   "<td style=\"text-align:right\">(\\d)</td><td>",
+   "<td>\\1</td><td>"
+  ],
+  [
+   "Table\\ I:\\ SINGLE\\-GPU\\ BF16\\ INFERENCE,\\ BATCH\\ 256,\\ IMAGES/S\\.\\ <i>q</i>\\ =\\ OURS\\ /\\ PAPER’S\\ B300\\ ROW\\.\\ ONE\\ RUN\\ EACH\\ ON\\ ONE\\ GPU,\\ DRIVER\\ 610\\.57\\.04\\.",
+   "Table I: Single-GPU BF16 inference, batch 256, images/s. <i>q</i> = ours / paper’s B300 row. One run each on one GPU, driver 610.57.04."
+  ],
+  [
+   "Table\\ II:\\ DENOMINATORS\\ AFTER\\ NINE\\ REGISTRATIONS\\ \\(<i>n</i>\\ =1\\ PER\\ GPU\\ UNLESS\\ STATED\\)\\.",
+   "Table II: Denominators after nine registrations (<i>n</i>=1 per GPU unless stated)."
+  ],
+  [
+   "Table\\ III:\\ CRITERIA\\ PER\\ REGISTRATION\\ \\(H\\ HOLDS,\\ F\\ FAILS,\\ NC\\ NOT\\ COUNTED\\)\\.\\ REPORT\\-ONLY\\ CRITERIA\\ \\(R2\\ CL4,\\ C7C\\ K3\\)\\ ARE\\ EXCLUDED\\.",
+   "Table III: Criteria per registration (H holds, F fails, NC not counted). Report-only criteria (R2 CL4, C7c K3) are excluded."
+  ],
+  [
+   "ResNet\\-\\ 50",
+   "ResNet-50"
+  ],
+  [
+   "speculativedecoding",
+   "speculative-decoding"
+  ],
+  [
+   "agent\\ autotuning",
+   "agent auto-tuning"
+  ],
+  [
+   "(\\d)– (\\d)",
+   "\\1–\\2"
+  ],
+  [
+   "sm\\ 100\\ PTX",
+   "sm_100 PTX"
+  ],
+  [
+   "for\\ sm\\ 103",
+   "for sm_103"
+  ],
+  [
+   "(?<![>\\w])0x4(?![\\w<])",
+   "<code>0x4</code>"
+  ],
+  [
+   "reads\\ clock64\\ against",
+   "reads <code>clock64</code> against"
+  ],
+  [
+   "<sup><i>′</i></sup>",
+   "′"
+  ],
+  [
+   "<i>([.,×±≥≤∈→≈])</i>",
+   "\\1"
+  ],
+  [
+   "<i>b\\ ·</i>",
+   "<i>b</i> ·"
+  ],
+  [
+   "<i>×\\ f</i>",
+   "× <i>f</i>"
+  ],
+  [
+   "<i>([a-z])/</i>",
+   "<i>\\1</i>/"
+  ],
+  [
+   "</i> =(?=\\d)",
+   "</i>="
+  ],
+  [
+   "([≤≥±]) (?=\\d)",
+   "\\1"
+  ],
+  [
+   "</i>\\ ∈\\ \\[",
+   "</i>∈["
+  ],
+  [
+   "</i> <i>",
+   " "
+  ]
+ ]
+}

@@ -1,0 +1,514 @@
+{
+ "no_auto_equations": true,
+ "equations": [
+  {
+   "page": 1,
+   "bbox": [
+    91,
+    534,
+    257,
+    582
+   ],
+   "num": "(1)"
+  },
+  {
+   "page": 2,
+   "bbox": [
+    49,
+    118,
+    300,
+    195
+   ]
+  },
+  {
+   "page": 2,
+   "bbox": [
+    86,
+    215,
+    262,
+    250
+   ],
+   "num": "(2)"
+  },
+  {
+   "page": 2,
+   "bbox": [
+    340,
+    196,
+    535,
+    231
+   ],
+   "num": "(3)"
+  },
+  {
+   "page": 2,
+   "bbox": [
+    344,
+    335.5,
+    531,
+    391
+   ]
+  },
+  {
+   "page": 2,
+   "bbox": [
+    354,
+    418,
+    521,
+    436
+   ],
+   "num": "(4)"
+  },
+  {
+   "page": 4,
+   "bbox": [
+    94,
+    330,
+    255,
+    346
+   ]
+  },
+  {
+   "page": 4,
+   "bbox": [
+    85,
+    414,
+    264,
+    431
+   ]
+  },
+  {
+   "page": 4,
+   "bbox": [
+    315,
+    427,
+    560,
+    441
+   ]
+  },
+  {
+   "page": 11,
+   "bbox": [
+    322,
+    484,
+    553,
+    514
+   ]
+  }
+ ],
+ "drop_boxes": [
+  [
+   1,
+   286,
+   550,
+   302,
+   565
+  ],
+  [
+   2,
+   286,
+   227,
+   302,
+   241
+  ],
+  [
+   2,
+   549,
+   208,
+   565,
+   222
+  ],
+  [
+   2,
+   549,
+   422,
+   565,
+   436
+  ],
+  [
+   2,
+   310,
+   182,
+   324.5,
+   196.5
+  ],
+  [
+   4,
+   255,
+   516,
+   263,
+   528
+  ],
+  [
+   4,
+   541,
+   134,
+   563,
+   142
+  ]
+ ],
+ "headings": [
+  {
+   "regex": "^APPENDIX [A-D]$",
+   "level": 2
+  },
+  {
+   "regex": "^THIRD TO SIXTEENTH REGISTRATIONS$",
+   "level": 2
+  },
+  {
+   "regex": "^REMOVING THE PER-STEP RENDEZVOUS AT RING DEPTH$",
+   "level": 2
+  },
+  {
+   "regex": "^TWO SAVES ALMOST NOTHING; MOVING THE WRITES$",
+   "level": 2
+  },
+  {
+   "regex": "^CHANGES THE TIME BY 8% EITHER WAY$",
+   "level": 2
+  },
+  {
+   "regex": "^SECOND HOST: REPRODUCTION AND A THREE-PRODUCT$",
+   "level": 2
+  },
+  {
+   "regex": "^B3A$",
+   "level": 2
+  },
+  {
+   "regex": "^LEDGER OF REGISTERED CRITERIA AND FROZEN$",
+   "level": 2
+  },
+  {
+   "regex": "^PREDICTIONS$",
+   "level": 2
+  },
+  {
+   "regex": "^TOKEN BLOCKS$",
+   "level": 2
+  },
+  {
+   "regex": "^CHUNK-PARALLEL KERNELS$",
+   "level": 2
+  },
+  {
+   "regex": "^IN ABOUT 16 BITS$",
+   "level": 2
+  },
+  {
+   "regex": "^SETS THE TIME$",
+   "level": 2
+  },
+  {
+   "regex": "^BY CHANNEL$",
+   "level": 2
+  }
+ ],
+ "tables": {},
+ "float_at": {
+  "TI": 53,
+  "TII": 72,
+  "TIII": 74,
+  "TIV": 106,
+  "TV": 136
+ },
+ "replace": [
+  [
+   "between</h2>\\\n<h2>TOKEN\\ BLOCKS</h2>",
+   "between token blocks</h2>"
+  ],
+  [
+   "two</h2>\\\n<h2>chunk\\-parallel\\ kernels</h2>",
+   "two chunk-parallel kernels</h2>"
+  ],
+  [
+   "pairs</h2>\\\n<h2>in\\ about\\ 16\\ bits</h2>",
+   "pairs in about 16 bits</h2>"
+  ],
+  [
+   "GEMMs,</h2>\\\n<h2>SETS\\ THE\\ TIME</h2>",
+   "GEMMs, sets the time</h2>"
+  ],
+  [
+   "fall\\ back\\ channel</h2>\\\n<h2>BY\\ CHANNEL</h2>",
+   "fall back channel by channel</h2>"
+  ],
+  [
+   "<h2>Appendix\\ A</h2>\\\n<h2>Third\\ to\\ sixteenth\\ registrations</h2>",
+   "<h2>Appendix A. Third to sixteenth registrations</h2>"
+  ],
+  [
+   "<h2>Appendix\\ B</h2>\\\n<h2>Removing\\ the\\ per\\-step\\ rendezvous\\ at\\ ring\\ depth</h2>\\\n<h2>two\\ saves\\ almost\\ nothing;\\ moving\\ the\\ writes</h2>\\\n<h2>changes\\ the\\ time\\ by\\ 8%\\ either\\ way</h2>",
+   "<h2>Appendix B. Removing the per-step rendezvous at ring depth two saves almost nothing; moving the writes changes the time by 8% either way</h2>"
+  ],
+  [
+   "<h2>Appendix\\ C</h2>\\\n<h2>Second\\ host:\\ reproduction\\ and\\ a\\ three\\-product</h2>\\\n<h2>B3a</h2>",
+   "<h2>Appendix C. Second host: reproduction and a three-product B3a</h2>"
+  ],
+  [
+   "<h2>Appendix\\ D</h2>\\\n<h2>Ledger\\ of\\ registered\\ criteria\\ and\\ frozen</h2>\\\n<h2>PREDICTIONS</h2>",
+   "<h2>Appendix D. Ledger of registered criteria and frozen predictions</h2>"
+  ],
+  [
+   "and\\ a\\ race\\ in\\ the</i></h3>\\\n<p><i>frozen\\ kernels</i></p>",
+   "and a race in the frozen kernels</i></h3>"
+  ],
+  [
+   "</i> <i>([^<]*\\.:</i>)",
+   " \\1"
+  ],
+  [
+   "<sup><i>Gi−Gj</i></sup>",
+   "<sup><i>G</i><sub><i>i</i></sub><i>−G</i><sub><i>j</i></sub></sup>"
+  ],
+  [
+   "<sup><i>Gi−Gr</i></sup>",
+   "<sup><i>G</i><sub><i>i</i></sub><i>−G</i><sub><i>r</i></sub></sup>"
+  ],
+  [
+   "<sup><i>Gr−Gj</i></sup>",
+   "<sup><i>G</i><sub><i>r</i></sub><i>−G</i><sub><i>j</i></sub></sup>"
+  ],
+  [
+   "<sup><i>Gi−Ga</i></sup>",
+   "<sup><i>G</i><sub><i>i</i></sub><i>−G</i><sub><i>a</i></sub></sup>"
+  ],
+  [
+   "<sup><i>Ga−Gj</i></sup>",
+   "<sup><i>G</i><sub><i>a</i></sub><i>−G</i><sub><i>j</i></sub></sup>"
+  ],
+  [
+   "2<sup><i>G−G</i></sup>\\ is\\ split\\ as\\ 2<sup><i>Gi−a</i></sup>\\ <i>·</i>\\ 2<sup><i>a−Gj</i></sup>",
+   "2<sup><i>G</i><sub><i>i</i></sub><i>−G</i><sub><i>j</i></sub></sup> is split as 2<sup><i>G</i><sub><i>i</i></sub><i>−a</i></sup> <i>·</i> 2<sup><i>a−G</i><sub><i>j</i></sub></sup>"
+  ],
+  [
+   "log\\ <i>E</i>",
+   "log ℰ"
+  ],
+  [
+   "log\\ <i>E\\.:</i>",
+   "log <i>ℰ.:</i>"
+  ],
+  [
+   "<i>∈</i>\\ R<sup><i>K</i></sup>\\ per\\ key\\ channel",
+   "<i>∈</i> ℝ<sup><i>K</i></sup> per key channel"
+  ],
+  [
+   "<p>with\\ <i>S</i>\\ R<sup><i>K×V</i></sup>\\ and\\ <i>s</i>\\ =\\ <i>K</i><sup><i>−</i>1<i>/</i>2</sup>\\.\\ Tying\\ <i>b\\ w\\ β</i></p>\\\n<p><i>t\\ ∈</i></p>\\\n<p><i>t</i>\\ =\\ <i>t</i>\\ =\\ <i>t</i>\\ gives\\ Kimi",
+   "<p>with <i>S</i><sub><i>t</i></sub> <i>∈</i> ℝ<sup><i>K×V</i></sup> and <i>s</i> = <i>K</i><sup><i>−</i>1<i>/</i>2</sup>. Tying <i>b</i><sub><i>t</i></sub> = <i>w</i><sub><i>t</i></sub> = <i>β</i><sub><i>t</i></sub> gives Kimi"
+  ],
+  [
+   "(?s)<p>Split\\ the\\ sequence\\ into\\ chunks\\ of\\ <i>C</i>\\ =\\ 64\\ tokens\\..*?the\\ chunk\\ computes</p>",
+   "<p>Split the sequence into chunks of <i>C</i> = 64 tokens. Inside a chunk let <i>G</i> = cumsum(<i>g</i>) (per channel, from the chunk start), ℰ<sub><i>i</i></sub> = <i>e</i><sup><i>G</i><sub><i>i</i></sub></sup> <i>∈</i> ℝ<sup><i>K</i></sup> and ℰ<sub><i>C</i></sub> its last row. With <i>k̄</i> = <i>b ⊙ k</i> and <i>y</i> = <i>w ⊙ v</i>, the chunk computes</p>"
+  ],
+  [
+   "<i>A</i><sup><i>qk</i></sup>\\ and\\ <i>E</i><sub><i>C</i></sub>\\.\\ Equation\\ \\(2\\)",
+   "<i>A</i><sup><i>qk</i></sup> and ℰ<sub><i>C</i></sub>. Equation (2)"
+  ],
+  [
+   "(?s)<p>The\\ ratio\\ <i>E/E</i></p>.*?and\\ <i>e</i><sup><i>−G</i></sup>\\ alone\\ overflows\\ bf16",
+   "<p>The ratio ℰ<sub><i>id</i></sub><i>/</i>ℰ<sub><i>jd</i></sub> is at most one for <i>i ≥ j</i>, but the GEMM form needs it as a row factor times a column factor, and <i>e</i><sup><i>−G</i><sub><i>j</i></sub></sup> alone overflows bf16"
+  ],
+  [
+   "<p>Differentiating\\ eq\\.\\ \\(2\\)\\ gives\\ a\\ reverse\\ scan\\ that\\ is\\ local\\ in</p>",
+   "<p>Differentiating eq. (2) gives a reverse scan that is local in <i>V</i>,</p>"
+  ],
+  [
+   "(?s)<p>kernel\\ B2,\\ the\\ mirror\\ image\\ of\\ kernel\\ 2.*?through\\ the\\ same\\ anchored\\ pair\\ products\\ as\\ the\\ forward,</p>",
+   "<p>kernel B2, the mirror image of kernel 2 (same pipeline, chunks visited last to first). Everything else is chunk-local. Kernel B3a forms the products that reduce over <i>V</i>, <i>dQ</i><sup><i>g</i></sup> = <i>dO S</i><sup><i>⊤</i></sup>, <i>dK</i><sup><i>d</i></sup> = <i>V</i><sup><i>d</i></sup> <i>dS</i><sup><i>′⊤</i></sup>, <i>dW</i> = <i>−dV</i><sup><i>d</i></sup><i>S</i><sup><i>⊤</i></sup>, <i>dA</i><sup><i>qk</i></sup> = <i>dO</i> (<i>V</i><sup><i>d</i></sup>)<sup><i>⊤</i></sup> and <i>d</i>ℰ<sub><i>C</i></sub> = ∑<sub><i>v</i></sub> <i>S ⊙ dS</i><sup><i>′</i></sup>, and the WY chain <i>dY</i> = <i>A</i><sup><i>⊤</i></sup><i>dV</i><sup><i>d</i></sup>, <i>dA</i> = <i>dV</i><sup><i>d</i></sup><i>Y</i><sup><i>⊤</i></sup> + <i>dWX</i><sup><i>⊤</i></sup>, <i>dX</i> = <i>A</i><sup><i>⊤</i></sup><i>dW</i>, <i>dL</i> = <i>−A</i><sup><i>⊤</i></sup><i>dA A</i><sup><i>⊤</i></sup>. Kernel B3b turns <i>dA</i><sup><i>qk</i></sup> and <i>dL</i> back into per-token gradients through the same anchored pair products as the forward,</p>"
+  ],
+  [
+   "depends\\ on\\ <i>G</i>\\ only\\ through\\ <i>E</i>,</p>",
+   "depends on <i>G</i> only through ℰ,</p>"
+  ],
+  [
+   "(?s)<p>¯\\ where\\ <i>dk</i><sup>dec</sup>\\ excludes\\ the.*?<i>dE</i><sub><i>C</i></sub>\\);\\ ",
+   "<p>where <i>dk</i><sup>dec</sup> excludes the <i>b ⊙ dk̄</i> part of <i>dk</i>, plus two terms on the chunk’s last row (∑<sub><i>j</i></sub> <i>k</i><sub><i>j</i></sub> <i>⊙ dk</i><sub><i>j</i></sub><sup><i>d</i></sup> <i>⊙</i> ℰ<sub><i>C</i></sub><i>/</i>ℰ<sub><i>j</i></sub> and ℰ<sub><i>C</i></sub> <i>⊙ d</i>ℰ<sub><i>C</i></sub>); "
+  ],
+  [
+   "(?s)<p>Each\\ pair\\ \\(<i>i,\\ j</i>\\)\\ in\\ eq\\.\\ \\(4\\)\\ enters\\ twice,\\ once\\ with\\ \\+\\ in\\ row</p>.*?<i>≥</i>\\ <i>t</i>\\ keeps\\ only\\ the\\ pairs",
+   "<p>Each pair (<i>i, j</i>) in eq. (4) enters twice, once with + in row <i>i</i> (through <i>dq</i><sub><i>i</i></sub> or <i>dk̄</i><sub><i>i</i></sub>) and once with <i>−</i> in row <i>j</i> (through <i>dk</i><sub><i>j</i></sub>). After the reverse cumulative sum, <i>dg</i><sub><i>t</i></sub> = ∑<sub><i>i ≥ t</i></sub> <i>d</i> log ℰ<sub><i>i</i></sub> keeps only the pairs"
+  ],
+  [
+   "through\\ <i>dk</i>,\\ cancel\\ in</p>\\\n<p><i>i</i>\\ eq\\.\\ \\(4\\)\\ exactly",
+   "through <i>dk</i><sub><i>i</i></sub>, cancel in eq. (4) exactly"
+  ],
+  [
+   "<i>⌈N/P</i>\\ <i>⌉</i>",
+   "<i>⌈N/P⌉</i>"
+  ],
+  [
+   "and<sub><i>b</i></sub>\\ is\\ the</p>\\\n<p><i>β</i>\\ contention",
+   "and <i>β</i><sub><i>b</i></sub> is the contention"
+  ],
+  [
+   "max\\(<i>O</i>\\ \\+\\ <i>N</i><sub><i>T</i></sub>\\ <sup>max</sup><i>c</i><sub><i>b</i></sub><i>,\\ n</i>\\(<i>O</i>\\ \\+\\ <i>N</i><sub><i>T</i></sub>\\ <i>c</i><sub><i>b</i></sub>\\)<i>/P</i>\\)",
+   "max(<i>O</i> + <i>N</i><sub><i>T</i></sub><sup>max</sup><i>c</i><sub><i>b</i></sub><i>, n</i>(<i>O</i> + <i>N̄</i><sub><i>T</i></sub> <i>c</i><sub><i>b</i></sub>)<i>/P</i>)"
+  ],
+  [
+   "mean\\ number\\ ¯<i>n</i>\\ of",
+   "mean number <i>n̄</i> of"
+  ],
+  [
+   "<sup><i>∗</i></sup>=\\ 13",
+   "<sup><i>∗</i></sup> = 13"
+  ],
+  [
+   "(?s)so\\ SM\\ <i>i</i>\\ is\\ busy\\ on\\ \\[0<i>,\\ v</i>\\]\\ and.*?the\\ time\\ is</p>",
+   "so SM <i>i</i> is busy on [0<i>, v</i><sub><i>i</i></sub>] and <i>r</i>(<i>V</i>) = <i>|{i</i> : <i>v</i><sub><i>i</i></sub> <i>&gt; V}|</i> CTAs are resident at step <i>V</i>; the time is</p>"
+  ],
+  [
+   "splitbf16\\ diagonals",
+   "split-bf16 diagonals"
+  ],
+  [
+   "a\\ threedimensional\\ grid",
+   "a three-dimensional grid"
+  ],
+  [
+   "\\(hashchecked\\ snapshot\\)",
+   "(hash-checked snapshot)"
+  ],
+  [
+   "3%\\ anchordrift\\ rule",
+   "3% anchor-drift rule"
+  ],
+  [
+   "its\\ withincell\\ ratio",
+   "its within-cell ratio"
+  ],
+  [
+   "gated\\-linearrecurrence\\ family",
+   "gated-linear-recurrence family"
+  ],
+  [
+   "a\\ TileLang\\ codegeneration\\ flag",
+   "a TileLang code-generation flag"
+  ],
+  [
+   "from\\ a\\ recurrentnetwork\\ kernel\\ paper",
+   "from a recurrent-network kernel paper"
+  ],
+  [
+   "a\\ recent\\ kerneltesting\\ paper",
+   "a recent kernel-testing paper"
+  ],
+  [
+   "a\\ sequential\\ handoff\\ between",
+   "a sequential hand-off between"
+  ],
+  [
+   "implements\\ GDN\\-\\ 2,\\ KDA",
+   "implements GDN-2, KDA"
+  ],
+  [
+   "accessed\\ 2026\\-11\\-\\ 02\\.",
+   "accessed 2026-11-02."
+  ],
+  [
+   "ran\\ on\\ 2026\\-11\\-\\ 22\\ under",
+   "ran on 2026-11-22 under"
+  ],
+  [
+   "of\\ the\\ 32\\-\\ wide\\ tile",
+   "of the 32-wide tile"
+  ],
+  [
+   "(\\d)– (\\d)",
+   "\\1–\\2"
+  ],
+  [
+   "<sub><i>W</i></sub>\\ \\)\\ per\\ chunk",
+   "<sub><i>W</i></sub>) per chunk"
+  ],
+  [
+   "\\(<i>B\\ ·\\ H,\\ N</i><sub><i>T</i></sub>\\ \\)\\ cells",
+   "(<i>B · H, N</i><sub><i>T</i></sub>) cells"
+  ],
+  [
+   "\\( <i>≥</i>",
+   "(<i>≥</i>"
+  ],
+  [
+   "FlashQLA,2026",
+   "FlashQLA, 2026"
+  ],
+  [
+   "api/kda\\ backward\\.html",
+   "api/kda_backward.html"
+  ],
+  [
+   "<i>B,\\ T,\\ H</i>",
+   "<i>B,&nbsp;T,&nbsp;H</i>"
+  ],
+  [
+   "<td style=\"text-align:right\">(\\d), (\\d+K), (\\d+)</td>",
+   "<td>\\1,&nbsp;\\2,&nbsp;\\3</td>"
+  ],
+  [
+   "(<td[^>]*>[^<]*)\\[(\\d\\.\\d+), (\\d\\.\\d+)\\]",
+   "\\1[\\2,&nbsp;\\3]"
+  ],
+  [
+   "(?s)<figure\\ class=\"tbl\"><figcaption>Table\\ II:.*?</figure>",
+   "<figure class=\"tbl\"><figcaption>Table II: SCORED CRITERIA, SECOND REGISTRATION: MEDIAN OVER FIVE PROCESSES OF THE SPEED RATIO (BASELINE TIME / FLASHDELTA TIME; <i>&gt;</i> 1 MEANS FLASHDELTA IS FASTER) AND ITS 95% BOOTSTRAP INTERVAL. T2: FORWARD VS FLA; T3: FORWARD + BACKWARD VS FLA; T4: FORWARD + BACKWARD VS JAX-LINEAR-ATTENTION (BATCHED WALL CLOCK). TIMED THROUGH THE WRAPPER WITHOUT THE <i>g</i> = <i>−∞</i> FIX (SECTION IX-A).</figcaption><div class=\"tw\"><table><tr><th rowspan=\"2\"><i>B,&nbsp;T,&nbsp;H</i></th><th colspan=\"2\" style=\"text-align:center\">T2 (<i>≥</i> 1<i>.</i>5)</th><th colspan=\"2\" style=\"text-align:center\">T3 (<i>≥</i> 1<i>.</i>3)</th><th colspan=\"2\" style=\"text-align:center\">T4 (<i>≥</i> 1<i>.</i>0)</th></tr><tr><th>mild</th><th>strong</th><th>mild</th><th>strong</th><th>mild</th><th>strong</th></tr><tr><td>1,&nbsp;16K,&nbsp;16</td><td style=\"text-align:right\">1.85 [1.81,&nbsp;1.95]</td><td style=\"text-align:right\">1.82 [1.81,&nbsp;1.92]</td><td style=\"text-align:right\">1.97 [1.93,&nbsp;1.99]</td><td style=\"text-align:right\">1.94 [1.92,&nbsp;1.97]</td><td style=\"text-align:right\">1.16 [1.07,&nbsp;1.18]</td><td style=\"text-align:right\">1.18 [1.06,&nbsp;1.19]</td></tr><tr><td>1,&nbsp;32K,&nbsp;16</td><td style=\"text-align:right\">1.82 [1.81,&nbsp;1.85]</td><td style=\"text-align:right\">1.83 [1.81,&nbsp;1.84]</td><td style=\"text-align:right\">1.95 [1.94,&nbsp;1.99]</td><td style=\"text-align:right\">1.97 [1.94,&nbsp;2.00]</td><td style=\"text-align:right\">1.09 [1.06,&nbsp;1.20]</td><td style=\"text-align:right\">1.17 [1.06,&nbsp;1.21]</td></tr><tr><td>1,&nbsp;64K,&nbsp;16</td><td style=\"text-align:right\">1.83 [1.80,&nbsp;1.84]</td><td style=\"text-align:right\">1.78 [1.75,&nbsp;1.78]</td><td style=\"text-align:right\">1.96 [1.95,&nbsp;1.99]</td><td style=\"text-align:right\">1.99 [1.98,&nbsp;2.01]</td><td style=\"text-align:right\">1.21 [1.06,&nbsp;1.22]</td><td style=\"text-align:right\">1.06 [1.06,&nbsp;1.18]</td></tr><tr><td>1,&nbsp;32K,&nbsp;8</td><td style=\"text-align:right\">1.67 [1.66,&nbsp;1.67]</td><td style=\"text-align:right\">1.67 [1.66,&nbsp;1.67]</td><td style=\"text-align:right\">1.93 [1.93,&nbsp;1.95]</td><td style=\"text-align:right\">1.93 [1.93,&nbsp;1.94]</td><td style=\"text-align:right\">1.08 [1.08,&nbsp;1.11]</td><td style=\"text-align:right\">1.11 [1.08,&nbsp;1.12]</td></tr><tr><td>2,&nbsp;16K,&nbsp;16</td><td style=\"text-align:right\">1.89 [1.84,&nbsp;1.96]</td><td style=\"text-align:right\">1.83 [1.79,&nbsp;1.92]</td><td style=\"text-align:right\">1.97 [1.94,&nbsp;1.99]</td><td style=\"text-align:right\">1.97 [1.92,&nbsp;1.97]</td><td style=\"text-align:right\">1.05 [1.04,&nbsp;1.16]</td><td style=\"text-align:right\">1.06 [1.04,&nbsp;1.21]</td></tr><tr><td>4,&nbsp;16K,&nbsp;16</td><td style=\"text-align:right\">1.97 [1.88,&nbsp;1.99]</td><td style=\"text-align:right\">1.96 [1.96,&nbsp;2.01]</td><td style=\"text-align:right\">2.02 [1.95,&nbsp;2.02]</td><td style=\"text-align:right\">2.00 [1.96,&nbsp;2.04]</td><td style=\"text-align:right\">1.06 [1.05,&nbsp;1.18]</td><td style=\"text-align:right\">1.06 [1.05,&nbsp;1.23]</td></tr><tr><td>2,&nbsp;16K,&nbsp;32</td><td style=\"text-align:right\">1.94 [1.89,&nbsp;1.95]</td><td style=\"text-align:right\">1.90 [1.89,&nbsp;1.94]</td><td style=\"text-align:right\">1.97 [1.94,&nbsp;2.00]</td><td style=\"text-align:right\">1.98 [1.95,&nbsp;1.99]</td><td style=\"text-align:right\">1.07 [1.07,&nbsp;1.22]</td><td style=\"text-align:right\">1.17 [1.07,&nbsp;1.22]</td></tr></table></div></figure>"
+  ],
+  [
+   "(?s)<figure\\ class=\"tbl\"><figcaption>Table\\ VI:.*?</figure>",
+   "<figure class=\"tbl\"><figcaption>Table VI: EVERY REGISTERED BATCH AND CRITERION, AND EVERY FROZEN PREDICTION OF THE LATER BATCHES. ERROR THRESHOLDS <i>a/b</i>: MEDIAN <i>≤</i> <i>a</i>, MAXIMUM <i>≤</i> <i>b</i>. <sup><i>∗</i></sup>THE RULE THAT DECIDES “HELD” WAS WRITTEN AFTER THE RUN (APPENDIX C). <sup><i>†</i></sup>RECORDED AS FROZEN; THE RUN’S REVIEWER DID NOT COUNT IT AS DEFINITIVE, BECAUSE ONLY THE TWO TRITON ARMS DRIFTED UPWARD FROM ROUND TO ROUND. <sup><i>‡</i></sup>THE OUTCOME RESTS AT LEAST IN PART ON TIMES MEASURED THROUGH THE PYTORCH WRAPPER WITHOUT THE <i>g</i> = <i>−∞</i> FIX (SECTION IX-A); IT IS A VERDICT ON THAT WRAPPER AND IS NOT RE-SCORED. FOR THE TIME-TO-FIRST-TOKEN ROWS OF THE FOURTEENTH AND FIFTEENTH REGISTRATIONS, WHICH ARE HOST-BOUND, THE FIX ALSO ADDS A HOST-SIDE LAUNCH THAT CUDA EVENTS DO NOT SEE; WE DRAW NO CONCLUSION ON HOW IT CHANGES THEM.</figcaption><div class=\"tw\"><table><tr><th>Registration</th><th>Criterion</th><th>Frozen threshold</th><th>Outcome</th></tr><tr><td>First (B0, diagnostic)</td><td>Feasibility ratio <i>R</i></td><td><i>R ≥</i> 1<i>.</i>5 to proceed</td><td><i>R</i> = 5<i>.</i>75, proceed</td></tr><tr><td>First (B0)</td><td>FLA bf16 error within T1</td><td>fwd 10<sup><i>−</i>2</sup>, grad 5 <i>·</i> 10<sup><i>−</i>2</sup></td><td><i>≤</i> 5 <i>·</i> 10<sup><i>−</i>3</sup>, within</td></tr><tr><td>Second</td><td>T1 numerics</td><td>as above</td><td>passed</td></tr><tr><td>Second</td><td>T2 forward vs FLA, <i>T ≥</i> 16K</td><td>CI lower bound <i>≥</i> 1<i>.</i>5</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Second</td><td>T3 fwd+bwd vs FLA, <i>T ≥</i> 16K</td><td>CI lower bound <i>≥</i> 1<i>.</i>3</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Second</td><td>T4 fwd+bwd vs jla, <i>T ≥</i> 16K (post hoc)</td><td>CI lower bound <i>≥</i> 1<i>.</i>0</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Third</td><td>P1 numerics and path, 64 cases</td><td>as above, path as registered</td><td>passed</td></tr><tr><td>Third</td><td>P2 ultra, fwd+bwd vs FLA</td><td>fallback <i>≤</i> 1%, CI lo <i>≥</i> 1<i>.</i>5</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Third</td><td>P3 extreme, fwd+bwd vs FLA</td><td>fallback <i>≤</i> 1%, CI lo <i>≥</i> 1<i>.</i>5</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Third</td><td>P4 cost, mild/strong (set after dev.)</td><td>CI lo <i>≥</i> 0<i>.</i>95 (draft .97)</td><td>passed (.97: failed)<sup><i>‡</i></sup></td></tr><tr><td>Second, third</td><td>(later) race in B3a/B3b found</td><td>disclosed in both records</td><td>fixed in fourth</td></tr><tr><td>Fourth</td><td>Q1 numerics, 64 fixed + 16 varlen</td><td>as above</td><td>passed</td></tr><tr><td>Fourth</td><td>Q2 packed = per sequence</td><td>bitwise</td><td>passed</td></tr><tr><td>Fourth</td><td>Q3 run-to-run determinism</td><td>bitwise, 6 configurations</td><td>passed</td></tr><tr><td>Fourth</td><td>Q4 varlen fwd+bwd vs FLA varlen</td><td>CI lo <i>≥</i> 1<i>.</i>3</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Fourth</td><td>Q5 varlen vs fixed length</td><td>CI lo <i>≥</i> 0<i>.</i>75</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Fourth</td><td>Q6 race-fix cost vs third</td><td>CI lo <i>≥</i> 0<i>.</i>95</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Fifth</td><td>R1–R3 numerics, bitwise, determinism</td><td>as fourth</td><td>passed</td></tr><tr><td>Fifth</td><td>R4 compute-sanitizer memcheck</td><td>0 errors</td><td>passed</td></tr><tr><td>Fifth</td><td>R5 varlen vs FLA varlen (long, short)</td><td>CI lo <i>≥</i> 1<i>.</i>5</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Fifth</td><td>R6 tiny docs vs FLA: fwd; fwd+bwd</td><td>CI lo <i>≥</i> 1<i>.</i>0; <i>≥</i> 1<i>.</i>3</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Fifth</td><td>R7 checked / unchecked builds</td><td>CI lo <i>≥</i> 1<i>.</i>05</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Fifth</td><td>R8 varlen vs fixed length</td><td>CI lo <i>≥</i> 0<i>.</i>9</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Sixth</td><td>S1–S4 numerics, bitwise, determinism, memcheck</td><td>as fifth</td><td>passed</td></tr><tr><td>Sixth</td><td>S5a–c cost model, tile choice</td><td>err <i>≤</i> 5<i>/</i>10%; regret <i>≤</i> 5%</td><td>passed</td></tr><tr><td>Sixth</td><td>S6 scheduler vs old tiling rule</td><td>CI lo <i>≥</i> 1<i>.</i>0 / <i>≥</i> 1<i>.</i>03</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Sixth</td><td>S7 vs fifth’s kernels</td><td>CI lo <i>≥</i> 1<i>.</i>05</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Sixth</td><td>S8 varlen scheduling; vs FLA varlen</td><td>CI lo <i>≥</i> 1<i>.</i>0; <i>≥</i> 1<i>.</i>6</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Seventh</td><td>Q0 correctness gates</td><td>as sixth S1–S4</td><td>passed</td></tr><tr><td>Seventh</td><td>Q1a–c anchor, logits, perplexity (held-out text)</td><td>as registered</td><td>passed</td></tr><tr><td>Seventh</td><td>Q2a–d kernel-1 cost model</td><td>err <i>≤</i> 3<i>/</i>6%; . . .</td><td>passed</td></tr><tr><td>Seventh</td><td>Q3a–e core, TTFT, additivity, argmax</td><td>CI lo <i>≥</i> 1<i>.</i>5; <i>≥</i> 1<i>.</i>05; . . .</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Eighth</td><td>R0 correctness gates</td><td>as sixth S1–S4</td><td>passed</td></tr><tr><td>Eighth</td><td>R1a–c gradient error, loss</td><td>fd/FLA max-per-weight gm <i>≤</i> 1<i>.</i>5; . . .</td><td>passed</td></tr><tr><td>Eighth</td><td>R2, R3 B3b cost model (real, synth.)</td><td>err <i>≤</i> 4<i>/</i>8%; <i>≤</i> 5<i>/</i>10%</td><td>passed</td></tr><tr><td>Eighth</td><td>R4a–c training step, additivity</td><td>CI lo <i>≥</i> 1<i>.</i>08; <i>≥</i> 1<i>.</i>01; err <i>≤</i> 3%</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Ninth</td><td>Q0 correctness gates</td><td>as sixth S1–S4</td><td>passed</td></tr><tr><td>Ninth</td><td>P1a, P1b dg rounding model; dg vs FLA</td><td><i>≤</i> 2%; <i>≤</i> 1<i>.</i>15</td><td>passed</td></tr><tr><td>Ninth</td><td>P2a–c training gradient error</td><td>gm <i>≤</i> 1<i>.</i>3; <i>≤</i> 0<i>.</i>95; <i>≤</i> 1<i>.</i>3/1<i>.</i>05</td><td>passed</td></tr><tr><td>Ninth</td><td>P3 B3b cost with the fix</td><td>err med <i>≤</i> 5%, max <i>≤</i> 8%</td><td>passed</td></tr><tr><td>Ninth</td><td>P4a–c training step</td><td>CI lo <i>≥</i> 1<i>.</i>07; <i>≥</i> 0<i>.</i>97; err <i>≤</i> 3%</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Tenth</td><td>Q0 gates, tiles bitwise</td><td>as sixth S1–S4</td><td>passed</td></tr><tr><td>Tenth</td><td>R1 k2 tile regret, above one wave</td><td>mean <i>≤</i> 3%, max <i>≤</i> 10%</td><td>failed (13.6%)</td></tr><tr><td>Tenth</td><td>R1 B2 tile regret</td><td>mean <i>≤</i> 3%, max <i>≤</i> 10%</td><td>passed</td></tr><tr><td>Tenth</td><td>R2 vs one-wave rule (k2, B2)</td><td>gm <i>≥</i> 1<i>.</i>05</td><td>passed</td></tr><tr><td>Tenth</td><td>R3 time prediction (k2, B2)</td><td>err med <i>≤</i> 5%, max <i>≤</i> 20%</td><td>passed</td></tr></table></div></figure>"
+  ],
+  [
+   "(?s)<figure\\ class=\"tbl\"><figcaption>Table\\ VII:.*?</figure>",
+   "<figure class=\"tbl\"><figcaption>Table VII: TABLE VI, CONTINUED. <sup><i>‡</i></sup>THE OUTCOME RESTS AT LEAST IN PART ON TIMES MEASURED THROUGH THE PYTORCH WRAPPER WITHOUT THE <i>g</i> = <i>−∞</i> FIX (SECTION IX-A); IT IS A VERDICT ON THAT WRAPPER AND IS NOT RE-SCORED. FOR THE TIME-TO-FIRST-TOKEN ROWS OF THE FOURTEENTH AND FIFTEENTH REGISTRATIONS, WHICH ARE HOST-BOUND, THE FIX ALSO ADDS A HOST-SIDE LAUNCH THAT CUDA EVENTS DO NOT SEE; WE DRAW NO CONCLUSION ON HOW IT CHANGES THEM.</figcaption><div class=\"tw\"><table><tr><th>Registration</th><th>Criterion</th><th>Frozen threshold</th><th>Outcome</th></tr><tr><td>Eleventh</td><td>Q0 gates, tiles bitwise</td><td>as tenth</td><td>passed</td></tr><tr><td>Eleventh</td><td>R1 tile regret (k2, B2)</td><td>mean <i>≤</i> 3%, max <i>≤</i> 10%</td><td>passed</td></tr><tr><td>Eleventh</td><td>R2 vs one-wave rule (k2, B2)</td><td>gm <i>≥</i> 1<i>.</i>05</td><td>passed</td></tr><tr><td>Eleventh</td><td>R3 time prediction (k2, B2)</td><td>err med <i>≤</i> 5%, max <i>≤</i> 20%</td><td>passed</td></tr><tr><td>Twelfth</td><td>Q0 gates, tiles bitwise, cell table</td><td>as tenth</td><td>passed</td></tr><tr><td>Twelfth</td><td>R1 packed tile regret (k2, B2)</td><td>mean <i>≤</i> 3%, max <i>≤</i> 12%</td><td>passed</td></tr><tr><td>Twelfth</td><td>R2 vs previous bound where picks differ</td><td>gm <i>≥</i> 1<i>.</i>05, <i>≥</i> 6 batches</td><td>passed</td></tr><tr><td>Twelfth</td><td>R3 time prediction, <i>≥</i> 50 µs</td><td>err med <i>≤</i> 8%, max <i>≤</i> 25%</td><td>passed</td></tr><tr><td>Thirteenth</td><td>Q0 runs complete, finite, same init</td><td>as registered</td><td>passed</td></tr><tr><td>Thirteenth</td><td>T1 final eval loss, fd <i>−</i> FLA</td><td>each <i>≤</i> 0<i>.</i>02, mean <i>≤</i> 0<i>.</i>01</td><td>passed</td></tr><tr><td>Thirteenth</td><td>T2 paired training loss, last 200 steps</td><td>mean <i>≤</i> 0<i>.</i>01</td><td>passed</td></tr><tr><td>Thirteenth</td><td>T3 step time FLA/fd</td><td><i>≥</i> 1<i>.</i>05 every seed</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Fourteenth</td><td>Q0 tests, logits bitwise with/without cache</td><td>as registered (4 return codes)</td><td>failed (3 written)</td></tr><tr><td>Fourteenth</td><td>H1 TTFT saving / (<i>L · m</i>), host-bound</td><td>each in [0<i>.</i>7<i>,</i> 1<i>.</i>5]</td><td>failed (worst cell 1.57, 7/8 met)<sup><i>‡</i></sup></td></tr><tr><td>Fourteenth</td><td>H2 cache never slower</td><td>each cell’s paired median <i>≥</i> 0<i>.</i>995</td><td>passed (14/14)<sup><i>‡</i></sup></td></tr><tr><td>Fourteenth</td><td>H3 TTFT FLA/fd, host-bound</td><td>each cell’s paired median <i>≥</i> 1<i>.</i>15</td><td>failed (worst cell 1.144, 7/8 met)<sup><i>‡</i></sup></td></tr><tr><td>Fifteenth</td><td>Q0 return codes, items, seeds, lengths</td><td>as registered</td><td>passed</td></tr><tr><td>Fifteenth</td><td>H1 TTFT saving / (<i>L · m</i>), host-bound</td><td>each in [0<i>.</i>95<i>,</i> 1<i>.</i>15]</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Fifteenth</td><td>H2 replay self error, host-bound</td><td>each within <i>±</i>4%</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Sixteenth</td><td>Q0, V completeness, A/A, placebo</td><td>as registered</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Sixteenth</td><td>N1–N5 bitwise, <i>dk</i>/<i>dg</i> drift, fp64 ratio, varlen, sanitizers</td><td>bitwise; <i>≤</i> 5<i>·</i>10<sup><i>−</i>5</sup><i>/</i>5<i>·</i>10<sup><i>−</i>6</sup>; <i>≤</i> 1<i>.</i>01</td><td>passed</td></tr><tr><td>Sixteenth</td><td>S1 fwd+bwd new/old, main; nbad; small</td><td>each <i>≤</i> 0<i>.</i>95; <i>≤</i> 0<i>.</i>98; <i>≤</i> 1<i>.</i>00</td><td>passed (main 0.930–0.940; nbad 0.947; small 0.944)<sup><i>‡</i></sup></td></tr><tr><td>Sixteenth</td><td>S2 Amdahl model (not deciding)</td><td>each main cell within 2%</td><td>passed (main <i>≤</i> 0.53%; nbad 3.06%, outside the rule)<sup><i>‡</i></sup></td></tr><tr><td>Sixteenth</td><td>S3 forward new/old</td><td>main, nbad each <i>≤</i> 0<i>.</i>995; small <i>≤</i> 1<i>.</i>00</td><td>passed<sup><i>‡</i></sup></td></tr><tr><td>Sixteenth</td><td>T0–T3 training curves, three seeds</td><td>as registered</td><td>passed</td></tr><tr><td>Headline (reported)</td><td>fwd+bwd vs FLA, 16 cells</td><td>in 2.01–2.17</td><td>16/16 in band<sup><i>‡</i></sup></td></tr><tr><td>Headline (reported)</td><td>forward vs FLA, 16 cells</td><td>in 1.84–2.10</td><td>15/16 (one 1.832)<sup><i>‡</i></sup></td></tr></table></div></figure>"
+  ],
+  [
+   "(?s)<figure\\ class=\"tbl\"><figcaption>Table\\ VIII:.*?</figure>",
+   "<figure class=\"tbl\"><figcaption>Table VIII: TABLE VI, CONTINUED. <sup><i>∗</i></sup>THE RULE THAT DECIDES “HELD” WAS WRITTEN AFTER THE RUN (APPENDIX C). <sup><i>†</i></sup>RECORDED AS FROZEN; THE RUN’S REVIEWER DID NOT COUNT IT AS DEFINITIVE, BECAUSE ONLY THE TWO TRITON ARMS DRIFTED UPWARD FROM ROUND TO ROUND. <sup><i>‡</i></sup>THE OUTCOME RESTS AT LEAST IN PART ON TIMES MEASURED THROUGH THE PYTORCH WRAPPER WITHOUT THE <i>g</i> = <i>−∞</i> FIX (SECTION IX-A); IT IS A VERDICT ON THAT WRAPPER AND IS NOT RE-SCORED.</figcaption><div class=\"tw\"><table><tr><th>Registration</th><th>Criterion</th><th>Frozen threshold</th><th>Outcome</th></tr><tr><td colspan=\"4\"><i>Batches with frozen predictions after the sixteenth registration (not registrations)</i></td></tr><tr><td>Write bandwidth</td><td>synthetic write rate, full load, reads on</td><td><i>≥</i> 2<i>.</i>0 TB/s = headroom</td><td>none (0.55–1.30)</td></tr><tr><td>k2 decomposition</td><td>pre-gates (copy, store forms, rendezvous)</td><td>as frozen</td><td>passed</td></tr><tr><td>k2 decomposition</td><td>C<sup><i>′</i></sup> dbuf/ctrl, 4 narrow shapes</td><td><i>≤</i> 0<i>.</i>93 go, <i>≥</i> 0<i>.</i>97 abandon</td><td>0.985–0.992, abandon</td></tr><tr><td>k2 decomposition</td><td>layout contig/ctrl, 4 narrow shapes</td><td><i>≤</i> 0<i>.</i>95 on 3 = candidate</td><td>0.912–0.920, candidate</td></tr><tr><td>k2 decomposition</td><td>7 report-only bands (table V)</td><td>bands</td><td>3 in, 4 out</td></tr><tr><td>Second host</td><td>G1 numerics, FD+A1 vs default</td><td>in T1; ratio <i>≤</i> 1<i>.</i>5</td><td>passed (1.066)</td></tr><tr><td>Second host, run 2</td><td>G1 numerics within frozen time caps</td><td>as frozen</td><td>incomplete (2 segments hit caps)</td></tr><tr><td>Second host, run 2</td><td>step time: <i>t</i><sub>FLA</sub><i>/t</i><sub>ReWY</sub>; <i>t</i><sub>ReWY</sub><i>/t</i><sub>FD</sub>; <i>r</i> = <i>t</i><sub>FD+A1</sub><i>/t</i><sub>FD</sub></td><td><i>≈</i> 1<i>.</i>05; <i>≈</i> 1<i>.</i>07; 0<i>.</i>98 <i>&lt; r &lt;</i> 1<i>.</i>02</td><td>failed<sup><i>†</i></sup>; undecided; unresolved<sup><i>‡</i></sup></td></tr><tr><td>Second host</td><td>anchor 3.131 ms; FD+A1 gain</td><td><i>±</i>5%; 4–10%</td><td>passed; 5.0%, 4.8%<sup><i>‡</i></sup></td></tr><tr><td>Second host</td><td>B3a: FD+A1; default; ratio; B3a vs fwd+bwd saving</td><td>0.35–0.52; 0.564–0.690; 0.56–0.83; within 0.05 ms</td><td>passed (4/4)<sup><i>‡</i></sup></td></tr><tr><td>Second host</td><td>FLA/ReWY bwd; fwd+bwd (pooled)</td><td>1.4–1.7; 1.2–1.35</td><td>passed (per shape 4/6, 2/6)</td></tr><tr><td>Second host, run 3</td><td>step time: <i>t</i><sub>ReWY</sub><i>/t</i><sub>FD</sub>; <i>t</i><sub>FLA</sub><i>/t</i><sub>ReWY</sub>; <i>r</i> = <i>t</i><sub>FD+A1</sub><i>/t</i><sub>FD</sub></td><td><i>≈</i> 1<i>.</i>07; <i>≈</i> 1<i>.</i>05; 0<i>.</i>98 <i>&lt; r &lt;</i> 1<i>.</i>02</td><td>held<sup><i>∗</i></sup>; undecided; unresolved<sup><i>‡</i></sup></td></tr><tr><td>Second host, run 3</td><td>host load P1–P5, P3f, OPS-2</td><td>as frozen</td><td>P1, P4 held; P2 split; P3 failed; P3f failed / weak; P5 void; OPS-2 n/a<sup><i>‡</i></sup></td></tr><tr><td>Second host</td><td>non-finite gate, 4 checks</td><td>all pass</td><td>passed; <i>g</i> = <i>−∞</i> defect (report-only)</td></tr><tr><td>Second host, pinning</td><td>A/PH step time, FD; FLA</td><td>one-sided lower bound <i>&gt;</i> 1<i>.</i>10</td><td>passed (1.35; 1.40)<sup><i>‡</i></sup></td></tr><tr><td>Second host, pinning</td><td>P/PH; host share under PH (report-only)</td><td>0.95–1.05; <i>≤</i> 0<i>.</i>85</td><td>not met (1.31, 1.34); not met (0.92, 0.92)<sup><i>‡</i></sup></td></tr><tr><td>Second host, FD+A1 registration</td><td>numerics, B3a, fwd+bwd, timing validity, training</td><td>as frozen</td><td>analysis pending; training recorded incomplete</td></tr><tr><td colspan=\"4\"><i>Subsequent registered selector experiments on the second host</i></td></tr><tr><td>Range</td><td>numerical checks; valid process blocks</td><td>all checks; <i>≥</i> 10 blocks</td><td>36/36; 13/24</td></tr><tr><td>Range</td><td>eager / direct fixed path, GDN-2 and KDA</td><td>one-sided lower bound <i>&gt;</i> 1<i>.</i>05 refutes overhead limit</td><td>refuted in 4/4 cells<sup><i>‡</i></sup></td></tr><tr><td>Range</td><td>spread minus concentrated fallback interaction</td><td>bounds above or below zero</td><td>unresolved for both operators<sup><i>‡</i></sup></td></tr><tr><td>Checkpoints</td><td>Kimi layer 0: share of units where split is predicted to win</td><td>one-sided bounds vs 0.20</td><td>refuted (0/128; both bounds 0)</td></tr><tr><td>Checkpoints</td><td>GDN-2 (clamped decay): same share; combined verdict</td><td>as Kimi; as frozen</td><td>refuted (0/32, clamp); refuted</td></tr><tr><td colspan=\"4\"><i>Compile-only recompiles for the B3b counts (section VI), second host</i></td></tr><tr><td>Recompile 1</td><td>canary forces a cache miss, then G1–G5</td><td>as frozen</td><td>not run (miss not forced)</td></tr><tr><td>Recompile 2</td><td>G1–G5, G4 tightened</td><td>as frozen</td><td>all held; counts used in section VI</td></tr></table></div></figure>"
+  ],
+  [
+   "<p><i>†</i> MAXIMUM[^\\n]*</p>\\n?",
+   ""
+  ],
+  [
+   "<p><i>†</i> TABLE VI, CONTINUED\\.[^\\n]*</p>\\n?",
+   ""
+  ],
+  [
+   "Table\\ I:\\ PER\\-KERNEL\\ TIME\\ \\(MS,\\ P50,\\ DEVELOPMENT\\ RUN\\ D11,\\ NOT\\ SCORED\\)\\ OF\\ THE\\ FIRST\\ BACKWARD,\\ <i>B</i>\\ =\\ 1,\\ <i>T</i>\\ =\\ 16K,\\ <i>H</i>\\ =\\ 16,\\ <i>K</i>\\ =\\ <i>V</i>\\ =\\ 128\\.\\ MILD\\ GATES\\ TAKE\\ THE\\ ANCHORED\\ FAST\\ PATH\\ EVERYWHERE;\\ ULTRA\\ GATES\\ SEND\\ EVERY\\ CHUNK\\ TO\\ THE\\ FP32\\ FALLBACK\\.\\ THE\\ FINAL\\ B3B\\ TAKES\\ 1\\.56\\ MS\\ \\(D13\\)\\.",
+   "Table I: Per-kernel time (ms, p50, development run D11, not scored) of the first backward, <i>B</i> = 1, <i>T</i> = 16K, <i>H</i> = 16, <i>K</i> = <i>V</i> = 128. Mild gates take the anchored fast path everywhere; ultra gates send every chunk to the fp32 fallback. The final B3b takes 1.56 ms (D13)."
+  ],
+  [
+   "Table\\ II:\\ SCORED\\ CRITERIA,\\ SECOND\\ REGISTRATION:\\ MEDIAN\\ OVER\\ FIVE\\ PROCESSES\\ OF\\ THE\\ SPEED\\ RATIO\\ \\(BASELINE\\ TIME\\ /\\ FLASHDELTA\\ TIME;\\ <i>\\&gt;</i>\\ 1\\ MEANS\\ FLASHDELTA\\ IS\\ FASTER\\)\\ AND\\ ITS\\ 95%\\ BOOTSTRAP\\ INTERVAL\\.\\ T2:\\ FORWARD\\ VS\\ FLA;\\ T3:\\ FORWARD\\ \\+\\ BACKWARD\\ VS\\ FLA;\\ T4:\\ FORWARD\\ \\+\\ BACKWARD\\ VS\\ JAX\\-LINEAR\\-ATTENTION\\ \\(BATCHED\\ WALL\\ CLOCK\\)\\.\\ TIMED\\ THROUGH\\ THE\\ WRAPPER\\ WITHOUT\\ THE\\ <i>g</i>\\ =\\ <i>−∞</i>\\ FIX\\ \\(SECTION\\ IX\\-A\\)\\.",
+   "Table II: Scored criteria, second registration: median over five processes of the speed ratio (baseline time / FlashDelta time; <i>&gt;</i> 1 means FlashDelta is faster) and its 95% bootstrap interval. T2: forward vs FLA; T3: forward + backward vs FLA; T4: forward + backward vs jax-linear-attention (batched wall clock). Timed through the wrapper without the <i>g</i> = <i>−∞</i> fix (section IX-A)."
+  ],
+  [
+   "Table\\ III:\\ REPORTED\\ COMPARISONS,\\ SECOND\\ REGISTRATION\\ \\(MEDIAN\\ OVER\\ PROCESSES;\\ FIVE\\ FOR\\ MILD\\ AND\\ STRONG,\\ THREE\\ FOR\\ LAYER\\-INIT\\ AND\\ ULTRA,\\ ONE\\ AT\\ 4K\\)\\.\\ RATIOS\\ ARE\\ BASELINE\\ TIME\\ /\\ FLASHDELTA\\ TIME\\ FOR\\ FORWARD\\ \\+\\ BACKWARD\\ UNLESS\\ MARKED\\ FWD\\.\\ FLA\\-NR:\\ FLA\\ WITHOUT\\ RECOMPUTATION\\.\\ JLA:\\ JAX\\-LINEAR\\-ATTENTION,\\ BATCHED\\ WALL\\ CLOCK\\.\\ MEMORY:\\ PEAK\\ MB\\ OF\\ FORWARD\\ \\+\\ BACKWARD,\\ FLASHDELTA\\ /\\ FLA\\.\\ TIMES\\ AND\\ MEMORY\\ MEASURED\\ THROUGH\\ THE\\ WRAPPER\\ WITHOUT\\ THE\\ <i>g</i>\\ =\\ <i>−∞</i>\\ FIX\\ \\(SECTION\\ IX\\-A\\)\\.",
+   "Table III: Reported comparisons, second registration (median over processes; five for mild and strong, three for layer-init and ultra, one at 4K). Ratios are baseline time / FlashDelta time for forward + backward unless marked fwd. FLA-nr: FLA without recomputation. jla: jax-linear-attention, batched wall clock. Memory: peak MB of forward + backward, FlashDelta / FLA. Times and memory measured through the wrapper without the <i>g</i> = <i>−∞</i> fix (section IX-A)."
+  ],
+  [
+   "Table\\ IV:\\ THIRD\\ REGISTRATION:\\ MEDIAN\\ OVER\\ FIVE\\ PROCESSES\\ AND\\ 95%\\ BOOTSTRAP\\ INTERVAL\\.\\ P2\\ /\\ P3:\\ FLA\\ /\\ FLASHDELTA,\\ FORWARD\\ \\+\\ BACKWARD,\\ UNDER\\ ULTRA\\ AND\\ EXTREME\\ GATES\\ \\(<i>≥</i>\\ 1<i>\\.</i>5\\)\\.\\ P4:\\ SECOND\\-REGISTRATION\\ KERNELS\\ /\\ FLASHDELTA\\ ON\\ MILD\\ AND\\ STRONG\\ GATES\\ \\(<i>≥</i>\\ 0<i>\\.</i>95\\)\\.\\ HYPER\\ \\(REPORTED,\\ THREE\\ PROCESSES\\):\\ FLA\\ /\\ FLASHDELTA\\.\\ TIMED\\ THROUGH\\ THE\\ WRAPPER\\ WITHOUT\\ THE\\ <i>g</i>\\ =\\ <i>−∞</i>\\ FIX\\ \\(SECTION\\ IX\\-A\\)\\.",
+   "Table IV: Third registration: median over five processes and 95% bootstrap interval. P2 / P3: FLA / FlashDelta, forward + backward, under ultra and extreme gates (<i>≥</i> 1<i>.</i>5). P4: second-registration kernels / FlashDelta on mild and strong gates (<i>≥</i> 0<i>.</i>95). Hyper (reported, three processes): FLA / FlashDelta. Timed through the wrapper without the <i>g</i> = <i>−∞</i> fix (section IX-A)."
+  ],
+  [
+   "Table\\ V:\\ THE\\ K2\\ DECOMPOSITION\\ \\(FROZEN\\ PREDICTIONS,\\ DEVELOPMENT\\ JOB,\\ NOT\\ A\\ REGISTRATION\\)\\.\\ RATIOS\\ ARE\\ VARIANT\\ /\\ CONTROL\\ TIME\\ PER\\ CALL,\\ MEDIANS\\ OF\\ 30\\ TIMINGS;\\ THE\\ BRACKET\\ IS\\ THE\\ WORST\\ P20/P80\\ RANGE\\.\\ NARROW\\ SHAPES:\\ 1\\ <i>×</i>\\ 16K<i>×</i>16,\\ 1\\ <i>×</i>\\ 32K<i>×</i>16,\\ 1\\ <i>×</i>\\ 64K<i>×</i>16,\\ 1\\ <i>×</i>\\ 32K<i>×</i>8\\ \\(16\\-WIDE\\ TILES\\)\\.\\ “DECISION”\\ ROWS\\ WERE\\ FROZEN\\ WITH\\ THEIR\\ ACTION;\\ THE\\ OTHERS\\ ARE\\ REPORT\\-ONLY\\.",
+   "Table V: The k2 decomposition (frozen predictions, development job, not a registration). Ratios are variant / control time per call, medians of 30 timings; the bracket is the worst p20/p80 range. Narrow shapes: 1 <i>×</i> 16K<i>×</i>16, 1 <i>×</i> 32K<i>×</i>16, 1 <i>×</i> 64K<i>×</i>16, 1 <i>×</i> 32K<i>×</i>8 (16-wide tiles). “Decision” rows were frozen with their action; the others are report-only."
+  ],
+  [
+   "Table\\ VI:\\ EVERY\\ REGISTERED\\ BATCH\\ AND\\ CRITERION,\\ AND\\ EVERY\\ FROZEN\\ PREDICTION\\ OF\\ THE\\ LATER\\ BATCHES\\.\\ ERROR\\ THRESHOLDS\\ <i>a/b</i>:\\ MEDIAN\\ <i>≤</i>\\ <i>a</i>,\\ MAXIMUM\\ <i>≤</i>\\ <i>b</i>\\.\\ <sup><i>∗</i></sup>THE\\ RULE\\ THAT\\ DECIDES\\ “HELD”\\ WAS\\ WRITTEN\\ AFTER\\ THE\\ RUN\\ \\(APPENDIX\\ C\\)\\.\\ <sup><i>†</i></sup>RECORDED\\ AS\\ FROZEN;\\ THE\\ RUN’S\\ REVIEWER\\ DID\\ NOT\\ COUNT\\ IT\\ AS\\ DEFINITIVE,\\ BECAUSE\\ ONLY\\ THE\\ TWO\\ TRITON\\ ARMS\\ DRIFTED\\ UPWARD\\ FROM\\ ROUND\\ TO\\ ROUND\\.\\ <sup><i>‡</i></sup>THE\\ OUTCOME\\ RESTS\\ AT\\ LEAST\\ IN\\ PART\\ ON\\ TIMES\\ MEASURED\\ THROUGH\\ THE\\ PYTORCH\\ WRAPPER\\ WITHOUT\\ THE\\ <i>g</i>\\ =\\ <i>−∞</i>\\ FIX\\ \\(SECTION\\ IX\\-A\\);\\ IT\\ IS\\ A\\ VERDICT\\ ON\\ THAT\\ WRAPPER\\ AND\\ IS\\ NOT\\ RE\\-SCORED\\.\\ FOR\\ THE\\ TIME\\-TO\\-FIRST\\-TOKEN\\ ROWS\\ OF\\ THE\\ FOURTEENTH\\ AND\\ FIFTEENTH\\ REGISTRATIONS,\\ WHICH\\ ARE\\ HOST\\-BOUND,\\ THE\\ FIX\\ ALSO\\ ADDS\\ A\\ HOST\\-SIDE\\ LAUNCH\\ THAT\\ CUDA\\ EVENTS\\ DO\\ NOT\\ SEE;\\ WE\\ DRAW\\ NO\\ CONCLUSION\\ ON\\ HOW\\ IT\\ CHANGES\\ THEM\\.",
+   "Table VI: Every registered batch and criterion, and every frozen prediction of the later batches. Error thresholds <i>a/b</i>: median <i>≤</i> <i>a</i>, maximum <i>≤</i> <i>b</i>. <sup><i>∗</i></sup>The rule that decides “held” was written after the run (appendix C). <sup><i>†</i></sup>Recorded as frozen; the run’s reviewer did not count it as definitive, because only the two Triton arms drifted upward from round to round. <sup><i>‡</i></sup>The outcome rests at least in part on times measured through the PyTorch wrapper without the <i>g</i> = <i>−∞</i> fix (section IX-A); it is a verdict on that wrapper and is not re-scored. For the time-to-first-token rows of the fourteenth and fifteenth registrations, which are host-bound, the fix also adds a host-side launch that CUDA events do not see; we draw no conclusion on how it changes them."
+  ],
+  [
+   "Table\\ VII:\\ TABLE\\ VI,\\ CONTINUED\\.\\ <sup><i>‡</i></sup>THE\\ OUTCOME\\ RESTS\\ AT\\ LEAST\\ IN\\ PART\\ ON\\ TIMES\\ MEASURED\\ THROUGH\\ THE\\ PYTORCH\\ WRAPPER\\ WITHOUT\\ THE\\ <i>g</i>\\ =\\ <i>−∞</i>\\ FIX\\ \\(SECTION\\ IX\\-A\\);\\ IT\\ IS\\ A\\ VERDICT\\ ON\\ THAT\\ WRAPPER\\ AND\\ IS\\ NOT\\ RE\\-SCORED\\.\\ FOR\\ THE\\ TIME\\-TO\\-FIRST\\-TOKEN\\ ROWS\\ OF\\ THE\\ FOURTEENTH\\ AND\\ FIFTEENTH\\ REGISTRATIONS,\\ WHICH\\ ARE\\ HOST\\-BOUND,\\ THE\\ FIX\\ ALSO\\ ADDS\\ A\\ HOST\\-SIDE\\ LAUNCH\\ THAT\\ CUDA\\ EVENTS\\ DO\\ NOT\\ SEE;\\ WE\\ DRAW\\ NO\\ CONCLUSION\\ ON\\ HOW\\ IT\\ CHANGES\\ THEM\\.",
+   "Table VII: Table VI, continued. <sup><i>‡</i></sup>The outcome rests at least in part on times measured through the PyTorch wrapper without the <i>g</i> = <i>−∞</i> fix (section IX-A); it is a verdict on that wrapper and is not re-scored. For the time-to-first-token rows of the fourteenth and fifteenth registrations, which are host-bound, the fix also adds a host-side launch that CUDA events do not see; we draw no conclusion on how it changes them."
+  ],
+  [
+   "Table\\ VIII:\\ TABLE\\ VI,\\ CONTINUED\\.\\ <sup><i>∗</i></sup>THE\\ RULE\\ THAT\\ DECIDES\\ “HELD”\\ WAS\\ WRITTEN\\ AFTER\\ THE\\ RUN\\ \\(APPENDIX\\ C\\)\\.\\ <sup><i>†</i></sup>RECORDED\\ AS\\ FROZEN;\\ THE\\ RUN’S\\ REVIEWER\\ DID\\ NOT\\ COUNT\\ IT\\ AS\\ DEFINITIVE,\\ BECAUSE\\ ONLY\\ THE\\ TWO\\ TRITON\\ ARMS\\ DRIFTED\\ UPWARD\\ FROM\\ ROUND\\ TO\\ ROUND\\.\\ <sup><i>‡</i></sup>THE\\ OUTCOME\\ RESTS\\ AT\\ LEAST\\ IN\\ PART\\ ON\\ TIMES\\ MEASURED\\ THROUGH\\ THE\\ PYTORCH\\ WRAPPER\\ WITHOUT\\ THE\\ <i>g</i>\\ =\\ <i>−∞</i>\\ FIX\\ \\(SECTION\\ IX\\-A\\);\\ IT\\ IS\\ A\\ VERDICT\\ ON\\ THAT\\ WRAPPER\\ AND\\ IS\\ NOT\\ RE\\-SCORED\\.",
+   "Table VIII: Table VI, continued. <sup><i>∗</i></sup>The rule that decides “held” was written after the run (appendix C). <sup><i>†</i></sup>Recorded as frozen; the run’s reviewer did not count it as definitive, because only the two Triton arms drifted upward from round to round. <sup><i>‡</i></sup>The outcome rests at least in part on times measured through the PyTorch wrapper without the <i>g</i> = <i>−∞</i> fix (section IX-A); it is a verdict on that wrapper and is not re-scored."
+  ],
+  [
+   "<i>×</i>",
+   "×"
+  ]
+ ]
+}

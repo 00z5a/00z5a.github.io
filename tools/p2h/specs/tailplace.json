@@ -1,0 +1,284 @@
+{
+ "headings": [
+  {
+   "regex": "^APPENDIX [AB]$",
+   "level": 2
+  }
+ ],
+ "drop_boxes": [
+  [
+   4,
+   255,
+   98,
+   575,
+   183
+  ],
+  [
+   9,
+   305,
+   192,
+   570,
+   346
+  ]
+ ],
+ "parbreak_before": [
+  "^The models above originally did not account",
+  "^In this proxy, the latency of dependent operations",
+  "^For a GMG proxy on GH200, the fastest"
+ ],
+ "join_before": [
+  "^We wrote the decision rule before looking"
+ ],
+ "replace": [
+  [
+   "(?s)<figure class=\"tbl\"><figcaption>Table I:.*?</figure>",
+   "<figure class=\"tbl\"><figcaption>Table I: Cumulative saving relative to the plain graph, 64<sup>3</sup> (median over 3 nodes, %).</figcaption><div class=\"tw\"><table><tr><th>Schedule</th><th style=\"text-align:right\">V-cycle</th><th style=\"text-align:right\">F-cycle</th></tr><tr><td><code>graph_pdl</code></td><td style=\"text-align:right\">15</td><td style=\"text-align:right\">18</td></tr><tr><td><code>pdl_T1</code> (bottom solve in one block)</td><td style=\"text-align:right\">26</td><td style=\"text-align:right\">38</td></tr><tr><td><code>pdl_T2</code> (levels ≤4<sup>3</sup>)</td><td style=\"text-align:right\">31</td><td style=\"text-align:right\">45</td></tr><tr><td><code>pdl_T3</code> (levels ≤8<sup>3</sup>)</td><td style=\"text-align:right\">35</td><td style=\"text-align:right\">50</td></tr><tr><td><code>cta_T3</code> (no PDL)</td><td style=\"text-align:right\">29</td><td style=\"text-align:right\">47</td></tr></table></div></figure>"
+  ],
+  [
+   "(?s)<figure class=\"tbl\"><figcaption>Table II:.*?</figure>",
+   "<figure class=\"tbl\"><figcaption>Table II: Cycle time (µs) and savings of the 8<sup>3</sup> single-block tail (median [min, max] over 3 nodes; first confirmation). The 128<sup>3</sup> and 256<sup>3</sup> rows come from its first process and are inflated (cause unknown; §VII); clean savings are in §VI. “vs SB”: <code>pdl_T3</code> against the strongest baseline (registered). “fusion-matched” (post hoc): <code>pdlrr_T3</code> against <code>pdlrr_T1</code>.</figcaption><div class=\"tw\"><table><tr><th>Cells</th><th>Cycle</th><th style=\"text-align:right\">graph</th><th colspan=\"2\">strongest baseline (SB)</th><th style=\"text-align:right\"><code>pdl_T3</code></th><th style=\"text-align:right\"><code>pdlrr_T3</code></th><th style=\"text-align:right\">vs SB (%)</th><th style=\"text-align:right\">fusion-matched (%)</th></tr><tr><td>64<sup>3</sup></td><td>V</td><td style=\"text-align:right\">76.2</td><td><code>pdl_T1</code></td><td style=\"text-align:right\">56.5</td><td style=\"text-align:right\">49.5</td><td style=\"text-align:right\">51.4</td><td style=\"text-align:right\">12.4 [11.9, 13.0]</td><td style=\"text-align:right\">12.3 [12.2, 12.6]</td></tr><tr><td>64<sup>3</sup></td><td>F</td><td style=\"text-align:right\">257.5</td><td><code>pdl_T1</code></td><td style=\"text-align:right\">160.0</td><td style=\"text-align:right\">127.8</td><td style=\"text-align:right\">133.1</td><td style=\"text-align:right\">20.1 [19.8, 20.9]</td><td style=\"text-align:right\">20.5 [19.9, 20.7]</td></tr><tr><td>128<sup>3</sup></td><td>V</td><td style=\"text-align:right\">210.0</td><td><code>pdlrr_T1</code></td><td style=\"text-align:right\">172.9</td><td style=\"text-align:right\">172.9</td><td style=\"text-align:right\">162.2</td><td style=\"text-align:right\">0.2 [−0.1, 0.6]</td><td style=\"text-align:right\">6.2 [6.1, 6.7]</td></tr><tr><td>128<sup>3</sup></td><td>F</td><td style=\"text-align:right\">535.2</td><td><code>pdlrr_T1</code></td><td style=\"text-align:right\">391.1</td><td style=\"text-align:right\">325.4</td><td style=\"text-align:right\">320.0</td><td style=\"text-align:right\">16.8 [15.6, 17.3]</td><td style=\"text-align:right\">18.5 [18.2, 19.2]</td></tr><tr><td>256<sup>3</sup></td><td>V</td><td style=\"text-align:right\">1127.8</td><td><code>pdlrr_T1</code></td><td style=\"text-align:right\">1056.7</td><td style=\"text-align:right\">1094.6</td><td style=\"text-align:right\">1046.8</td><td style=\"text-align:right\">−3.6 [−4.5, −1.0]</td><td style=\"text-align:right\">0.4 [−0.8, 4.5]</td></tr><tr><td>256<sup>3</sup></td><td>F</td><td style=\"text-align:right\">1641.8</td><td><code>pdlrr_T1</code></td><td style=\"text-align:right\">1419.6</td><td style=\"text-align:right\">1409.6</td><td style=\"text-align:right\">1347.7</td><td style=\"text-align:right\">0.8 [0.7, 1.2]</td><td style=\"text-align:right\">5.4 [4.5, 5.6]</td></tr></table></div></figure>"
+  ],
+  [
+   "(?s)<figure class=\"tbl\"><figcaption>Table III:.*?</figure>",
+   "<figure class=\"tbl\"><figcaption>Table III: Saving of <code>pdl_T3</code> against <code>pdl_T1</code> (%), measured in fresh processes (median of three within-node savings, E19) / predicted by the model fitted at 64<sup>3</sup>.</figcaption><div class=\"tw\"><table><tr><th>Cells</th><th style=\"text-align:right\">V</th><th style=\"text-align:right\">F</th><th style=\"text-align:right\">W</th></tr><tr><td>16<sup>3</sup></td><td style=\"text-align:right\">22.9/27.6</td><td style=\"text-align:right\">26.9/28.9</td><td style=\"text-align:right\">23.0/23.4</td></tr><tr><td>32<sup>3</sup></td><td style=\"text-align:right\">18.0/21.1</td><td style=\"text-align:right\">24.2/26.2</td><td style=\"text-align:right\">22.2/22.5</td></tr><tr><td>64<sup>3</sup></td><td style=\"text-align:right\">12.4/13.4</td><td style=\"text-align:right\">20.3/21.7</td><td style=\"text-align:right\">21.3/21.4</td></tr><tr><td>128<sup>3</sup></td><td style=\"text-align:right\">3.4/4.3</td><td style=\"text-align:right\">13.7/12.6</td><td style=\"text-align:right\">19.0/18.9</td></tr><tr><td>256<sup>3</sup></td><td style=\"text-align:right\">0.1/0.7</td><td style=\"text-align:right\">3.5/3.5</td><td style=\"text-align:right\">13.5/13.1</td></tr></table></div></figure>"
+  ],
+  [
+   "(?s)<figure class=\"tbl\"><figcaption>Table IV:.*?</figure>",
+   "<figure class=\"tbl\"><figcaption>Table IV: Registration ledger, part 1: preconditions and scored predictions of E6–E30. “n.i.”: not interpreted because the precondition failed.</figcaption><div class=\"tw\"><table><tr><th>Experiment ID</th><th>Frozen prediction (or precondition)</th><th>Measured</th><th>Outcome</th></tr><tr><td>E6 –</td><td>correctness of all variants</td><td>all ≤5.3 × 10<sup>−14</sup></td><td>pass</td></tr><tr><td>E6 B1</td><td>precondition: smoother ≥60% BW at 256<sup>3</sup></td><td>52.5%</td><td>precondition failed</td></tr><tr><td>E6 –</td><td>coop within 0.75–1.33× graph (128<sup>3</sup> V)</td><td>1.05</td><td>n.i. (within band)</td></tr><tr><td>E6 –</td><td><code>clu16_T4</code> saves ≥15% (128<sup>3</sup> V), ≥30% (64<sup>3</sup> V), ≥25% (128<sup>3</sup> F)</td><td>2.2%, −4.9%, 10.2%</td><td>n.i. (missed)</td></tr><tr><td>E6 –</td><td>CPU tail faster than graph but slower than <code>clu16_T4</code></td><td>1.75–3.51× the graph; slower than <code>clu16_T4</code></td><td>n.i. (first half missed)</td></tr><tr><td>E7 –</td><td>correctness; precondition</td><td>all pass; 88.0%</td><td>pass</td></tr><tr><td>E7 –</td><td><code>smem_T4</code> saves ≥30%/≥10% (V, 64<sup>3</sup>/128<sup>3</sup>), ≥50%/≥40% (F)</td><td>15.0/11.4%, 45.7/33.3%</td><td>fail (1 of 4 met)</td></tr><tr><td>E7 –</td><td><code>smem_T4</code> faster than <code>cta_T3</code></td><td>slower</td><td>fail</td></tr><tr><td>E8 C1–C6</td><td>correctness; precondition; <code>cta_T3</code> vs graph (≥15/8% V, ≥35/25% F at 64<sup>3</sup>/128<sup>3</sup>); <code>smem_T4</code> slower than <code>cta_T3</code>; CPU tail slower than graph; coop slower than graph</td><td>6/6 on 3 fresh nodes; e.g. 24.1 [23.9, 24.6]% V, 51.1 [50.4, 51.5]% F at 64<sup>3</sup></td><td>confirmed</td></tr><tr><td>E9 B1</td><td>correctness; precondition</td><td>all pass; 52.1%</td><td>precondition failed</td></tr><tr><td>E9 H1</td><td><code>fpdl_T3</code>≤0.95×<code>fpdl_T1</code> (V, F)</td><td>0.92, 0.86</td><td>n.i. (met)</td></tr><tr><td>E9 H2</td><td>PDL graph ≤0.9× graph (64<sup>3</sup> V)</td><td>0.84</td><td>n.i. (met)</td></tr><tr><td>E9 H3</td><td>both fusions ≤0.92× graph (64<sup>3</sup> V)</td><td>1.08</td><td>n.i. (missed)</td></tr><tr><td>E9 H4</td><td><code>cta_T1</code> ≤0.85× graph (64<sup>3</sup> V)</td><td>0.94</td><td>n.i. (missed)</td></tr><tr><td>E10 B1</td><td>correctness; precondition</td><td>all pass; 87.3%</td><td>pass</td></tr><tr><td>E10 H1</td><td><code>pdl_T3</code> vs strongest baseline ≥8/15/10% (64<sup>3</sup> V/64<sup>3</sup> F/128<sup>3</sup> F)</td><td>12.4/20.3/15.2%</td><td>pass</td></tr><tr><td>E10 H2</td><td>PDL graph ≤0.9× graph (V, F)</td><td>0.85/0.82</td><td>pass</td></tr><tr><td>E10 H3</td><td>DSMEM <code>dclu16_T4</code> ≤0.95× <code>pdl_T3</code> (64<sup>3</sup> F)</td><td>1.26</td><td>fail</td></tr><tr><td>E11 C1–C6</td><td>correctness; precondition; main claim; PDL; DSMEM slower than <code>pdl_T3</code>; E8 continuity</td><td>6/6 on 3 fresh nodes</td><td>confirmed; 128<sup>3</sup>/256<sup>3</sup> inflated (E19)</td></tr><tr><td>E19 R1</td><td>model within 15% (32<sup>3</sup>–256<sup>3</sup>, V/F/W)</td><td>max 13.5%</td><td>pass</td></tr><tr><td>E19 R2</td><td><code>pdl_T4</code> slower than <code>pdl_T3</code> (32<sup>3</sup>–128<sup>3</sup>)</td><td>min 1.066×</td><td>pass</td></tr><tr><td>E19 R3</td><td>∆<i>T</i> (<i>T</i><sub>1</sub> → <i>T</i><sub>3</sub>) within 25% of the model, <i>ν</i>=2, 4, 6</td><td>128<sup>3</sup> V up to 27%; others ≤15%</td><td>fail</td></tr><tr><td>E19 R4</td><td>∆<i>T</i> independent of bottom sweeps (≤3 <i>µ</i>s)</td><td>max 0.40 <i>µ</i>s</td><td>pass</td></tr><tr><td>E19 R5</td><td>no drift (chain within 10%, order within 5%)</td><td>0.408–0.415 <i>µ</i>s; 0.8%</td><td>pass</td></tr><tr><td>E19 R6</td><td>correctness</td><td>all pass</td><td>pass</td></tr><tr><td>E21 S1</td><td>main claim, fresh processes, full baseline set: ≥8/15/10% (64<sup>3</sup> V/64<sup>3</sup> F/128<sup>3</sup> F)</td><td>12.3/20.1/13.6% (minima)</td><td>pass</td></tr><tr><td>E21 S2</td><td>model incl. fused op (<i>b</i><sub><i>RR</i></sub> fitted at 64<sup>3</sup>) within 15%</td><td>plain ≤7.4%; fused up to 35% at 128<sup>3</sup>/256<sup>3</sup></td><td>fail</td></tr><tr><td>E21 S3</td><td><code>pdlrr_T1</code> slower than <code>pdl_T1</code> at 128<sup>3</sup> F</td><td>near-tie, reversed on one node</td><td>fail</td></tr><tr><td>E21 S4</td><td>correctness</td><td>all pass</td><td>pass</td></tr><tr><td colspan=\"4\">E28: three numerical passes per row; one of the three nodes met the frozen global exclusion.</td></tr><tr><td>E28 Y1</td><td>repaired fused-op model (all constants frozen) within 12% at <i>ν</i>=4</td><td>max 8.5%</td><td>pass</td></tr><tr><td>E28 Y2</td><td>unfused schedules within 15% at <i>ν</i>=4</td><td>max 8.7% (128<sup>3</sup> V)</td><td>pass</td></tr><tr><td>E28 Y3</td><td>correctness</td><td>all pass</td><td>pass</td></tr><tr><td>E30 Z1</td><td>composed model within 5% (256<sup>3</sup> <i>ν</i>=8; 512<sup>3</sup>)</td><td>max 4.1%</td><td>pass</td></tr><tr><td>E30 Z2</td><td>128<sup>3</sup> <i>ν</i>=8 slower than composed, by at most 15%</td><td>0.3–7.8%</td><td>pass</td></tr><tr><td>E30 Z3</td><td>512<sup>3</sup> fused gain within 2 points of 3.3/3.2% (V/F)</td><td>2.1–3.0/2.7–3.0%</td><td>pass</td></tr><tr><td>E30 Z4</td><td>analytic model error in [−11, −3]% at 256<sup>3</sup> <i>ν</i>=8</td><td>fused up to −1.9%</td><td>fail (2 of 3 nodes)</td></tr><tr><td>E30 Z5</td><td>correctness</td><td>all pass</td><td>pass</td></tr></table></div></figure>"
+  ],
+  [
+   "(?s)<figure class=\"tbl\"><figcaption>Table V:.*?</figure>",
+   "<figure class=\"tbl\"><figcaption>Table V: Registration ledger, part 2: scored predictions of E31–E95, and the exploratory runs with a rule written before looking (not registered).</figcaption><div class=\"tw\"><table><tr><th>Experiment ID</th><th>Frozen prediction (or written rule)</th><th>Measured</th><th>Outcome</th></tr><tr><td>E31 K1</td><td>L2 switch at 40 − <i>W</i> MB (±5) for restriction, prolongation</td><td>29.5–30.3 vs 19.0; 26.6–26.8 vs 21.1 MB</td><td>fail</td></tr><tr><td>E31 K2</td><td>fused operation: switch ≤7.3 MB</td><td>9.5–10.9 MB</td><td>fail</td></tr><tr><td>E31 K3</td><td>one capacity for all three (≤8 MB spread)</td><td>5.8 MB; median <i>C</i>=48.7 MB</td><td>pass</td></tr><tr><td>E31 K4</td><td>smoothing, residual already miss</td><td><i>ϕ</i>≥1.4 (nearly automatic)</td><td>pass</td></tr><tr><td>E32 A1</td><td>LRU model within 5%, 128<sup>3</sup> V, <i>ν</i>=6</td><td>−4.1 to 1.0%</td><td>pass</td></tr><tr><td>E32 A2</td><td>LRU model within 6%, W-cycles 64<sup>3</sup>–256<sup>3</sup></td><td>−6.2 to 8.4%</td><td>fail (3 of 3 nodes)</td></tr><tr><td>E32 A3</td><td>128<sup>3</sup> F excess persists ([0, 8]%/[0, 12]%)</td><td>1.5–7.2%</td><td>pass</td></tr><tr><td>E32 A4</td><td>128<sup>3</sup> V unfused excess 0.4–1.4×11.7 <i>µ</i>s</td><td>−2.4 to 8.3 <i>µ</i>s</td><td>fail (3 of 3 nodes)</td></tr><tr><td>E32 A5</td><td>correctness</td><td>all pass</td><td>pass</td></tr><tr><td>E33 B1</td><td>same-node excess 0.4–1.4× predicted (128<sup>3</sup> V, <i>ν</i>=2, 6)</td><td><i>ν</i>=2: 0.77–1.08; <i>ν</i>=6: 0.33–0.86</td><td>fail (2 of 3 nodes)</td></tr><tr><td>E33 B2</td><td>LRU model within 4%, 128<sup>3</sup> V</td><td>−2.3 to 2.5%; <code>pdlrr_T3</code> (<i>ν</i>=2) 5.5%</td><td>fail (3 of 3 nodes)</td></tr><tr><td>E33 B3</td><td>W excess persists (≥3%)</td><td>8.3–10.2%</td><td>pass</td></tr><tr><td>E33 B4</td><td>correctness</td><td>all pass</td><td>pass</td></tr><tr><td>E46 F1/F2</td><td>one-constant fused tail (<i>k</i>=4.3), 64<sup>3</sup> <i>ν</i>=6, 8: fused / unfused within 6%</td><td>−2.2 to 2.5%</td><td>pass/pass</td></tr><tr><td>E46 F3</td><td>correctness</td><td><i>ν</i>=8 F: 1.6 × 10<sup>−10</sup> for all variants</td><td>fail</td></tr><tr><td>E47 G1</td><td><i>k</i>=4.3 at 128<sup>3</sup> <i>ν</i>=12: <i>k</i>-dependent schedules in [−4, 8]%</td><td>−0.9 to 3.8%</td><td>pass</td></tr><tr><td>E47 G2</td><td><code>pdlrr_T3</code> closer with <i>k</i>=4.3 than with <i>k</i>=1 (V and F)</td><td>F yes; V no on two nodes</td><td>fail (2 of 3 nodes)</td></tr><tr><td>E47 G3</td><td>correctness</td><td>all pass</td><td>pass</td></tr><tr><td>E78 H1</td><td><i>k</i>=4.3 at 32<sup>3</sup>, <i>ν</i>=2, 4, 6: <i>k</i>-dependent schedules in [−6, 8]%</td><td>−6.3 to 3.8%</td><td>fail on 1 of 3 nodes</td></tr><tr><td>E78 H2</td><td>at the 7 discriminating points, <code>pdlrr_T</code><i>n</i>/<code>pdl_T</code><i>n</i> closer with <i>k</i>=4.3 than with <i>k</i>=1</td><td>every point, every node</td><td>pass</td></tr><tr><td>E78 H3</td><td>correctness</td><td><i>ν</i>=6 V fails for every variant</td><td>fail on 3 of 3 nodes</td></tr><tr><td>E79 J1</td><td>W-cycle <code>T3</code>: two-part form (<i>k</i>=3.34 + same-run non-tail cost) closer than <i>k</i>=4.3</td><td>every point, every node</td><td>pass</td></tr><tr><td>E79 J2</td><td>two-part form within 1.5%</td><td>−2.1 to −0.5%</td><td>fail on 3 of 3 nodes</td></tr><tr><td>E79 J3</td><td>correctness</td><td>all pass</td><td>pass</td></tr><tr><td>E81 K1</td><td>W-cycles: traced-tail form, no new tail constant, within 3%</td><td>0.1 to 2.2%</td><td>pass</td></tr><tr><td>E81 K2</td><td>closer than <i>k</i>=4.3 at the four <code>T3</code> points</td><td>every point, every node</td><td>pass</td></tr><tr><td>E81 K3</td><td>correctness (identical-failure rule)</td><td>32<sup>3</sup> <i>ν</i>=6 fails identically for every variant</td><td>pass</td></tr><tr><td>E87 Q1</td><td>64<sup>3</sup> cycles, no DRAM streaming: small-kernel gap excess within ±0.03 <i>µ</i>s</td><td>all within</td><td>pass</td></tr><tr><td>E87 Q2</td><td>after a 1 GB read: excess in [0.06, 0.15] <i>µ</i>s (V, F, W)</td><td>F, W 0.08–0.11; V 0.00</td><td>fail on 3 of 3 nodes</td></tr><tr><td>E87 Q3</td><td>warm minus cold ≥0.06 <i>µ</i>s</td><td>V fails</td><td>fail on 3 of 3 nodes</td></tr><tr><td>E89 R1</td><td>V-cycle graph padded with 200 empty kernels: warm minus cold ≥0.05 <i>µ</i>s</td><td>0.09–0.10 <i>µ</i>s</td><td>pass</td></tr><tr><td>E89 R2</td><td>unpadded V-cycle: ≤0.02 <i>µ</i>s</td><td>0.00–0.01 <i>µ</i>s</td><td>pass</td></tr><tr><td>E89 R3</td><td>F-cycle: ≥0.05 <i>µ</i>s</td><td>all</td><td>pass</td></tr><tr><td>E95 Z1</td><td>128<sup>3</sup> V-cycle padded with 200 empty kernels: ≥ +0.05 <i>µ</i>s</td><td>0.01–0.03 → 0.10–0.12 <i>µ</i>s</td><td>pass</td></tr><tr><td>E95 Z2/Z3</td><td>unpadded V ≤0.05, F ≥0.07 <i>µ</i>s</td><td>V 0.01–0.03, F 0.08–0.12</td><td>pass/pass</td></tr><tr><td colspan=\"4\"><i>Exploratory runs with a rule written before looking at the data (one node unless stated; not registered)</i></td></tr><tr><td>E34 –</td><td>model the cycle’s excess over chains only if it sits in a countable class of kernels</td><td>finest prolongation + restriction 6.6–7.5 <i>µ</i>s; rest diffuse, 0.10–0.18 <i>µ</i>s per kernel</td><td>rest not modelled</td></tr><tr><td>E35 –</td><td>rule for whether an event-timing bias of the chains explains E33’s <i>ν</i> dependence</td><td>level-7 sweep overcharged ≈0.9 <i>µ</i>s, coarser undercharged, cancels; excess fell 5.0 <i>µ</i>s</td><td>bias ruled out</td></tr><tr><td>E80 –</td><td>(a) one <i>k</i> for every fused tail pass; (b) <i>k</i> falls with level</td><td>level-1 fused pass 937 ns inside, 1873 ns as first op</td><td>both rules fail</td></tr><tr><td>E88 –</td><td>rule on medians for the graph size above which the gap excess appears</td><td>≥200 nodes: +0.08–0.09 <i>µ</i>s; ≤100: ≤0.006 <i>µ</i>s</td><td>inconclusive (32 ns quantisation)</td></tr><tr><td>E90 –</td><td>rule for the graph-size threshold (finer scan)</td><td>onset ≈140, saturation ≈200, no step at 128</td><td>rule placed it at 180</td></tr></table></div></figure>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>II\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>II. The proxy is a structured Poisson cycle whose coarse levels hold most of its operations</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>III\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>III. Every scored prediction was frozen before its run, and the final claim was confirmed on fresh nodes</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>IV\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>IV. A four-constant cost model puts the tail threshold at 8<sup>3</sup>, independent of grid size, sweeps and cycle type</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>V\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>V. On a PDL graph, one thread block for every level of 8<sup>3</sup> and below is the fastest tail we tried at 64<sup>3</sup></h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>VI\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>VI. For 128<sup>3</sup> V-cycles and at 256<sup>3</sup>, the tail alone does not beat a fused residual–restriction baseline</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>VII\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>VII. The fitted model predicts cycle times and the threshold across sizes, but not the sweep dependence at 128<sup>3</sup> V</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>VIII\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>VIII. Per-operator timings expose compensating errors that one fitted bandwidth hides</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>IX\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>IX. L2 reuse inside a cycle explains only a few points of the 128<sup>3</sup> excess</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>X\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>X. Traced per-operation costs, not one fused-pass constant, predict the fused tail</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>XI\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>XI. The gap part of the remaining excess behaves as a launch cost of large graphs after DRAM streaming</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>XII\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>XII. Cluster, cooperative and CPU tails were all slower than one thread block</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>XIII\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>XIII. Dependent-operation latency, not barrier cost, set the coarse-tail cost in this proxy</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>XIV\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>XIV. The results cover one structured proxy on one GPU type and the designs we built</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>XV\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>XV. Earlier work moved coarse levels to the host or studied clusters in a bandwidth-bound regime</h2>"
+  ],
+  [
+   "(?:<p>\\d</p>\\n)*<h2>XVI\\. [^\\n]*</h2>(?:\\n<p>(?:[^a-z<]|</?sup>)*</p>)*",
+   "<h2>XVI. On this proxy the coarse tail belongs in one thread block from 8<sup>3</sup> down, and launch latency dominates its cost</h2>"
+  ],
+  [
+   "<h2>Appendix\\ A</h2>\\\n<p>THE\\ LEDGER\\ LISTS\\ EVERY\\ REGISTERED\\ CRITERION,</p>\\\n<p>INCLUDING\\ THOSE\\ THAT\\ FAILED\\ Tab\\.\\ IV\\ lists",
+   "<h2>Appendix A: The ledger lists every registered criterion, including those that failed</h2>\n<p>Tab. IV lists"
+  ],
+  [
+   "<h2>Appendix\\ B</h2>\\\n<p>OPEN\\ QUESTIONS\\ BEYOND\\ THIS\\ STUDY</p>",
+   "<h2>Appendix B: Open questions beyond this study</h2>\n<figure class=\"tbl\"><div class=\"tw\"><table><tr><th>Item</th><th>Experiment that would close it</th></tr><tr><td>Library baseline (§III)</td><td>a tuned GPU multigrid library (e.g. hypre’s structured PFMG or AmgX with a geometric hierarchy) on the same 64<sup>3</sup>–256<sup>3</sup> problem, V- and F-cycles, scored as time to the same residual reduction against <code>pdl_T3</code> in a new registered batch on three fresh nodes</td></tr><tr><td>Cause of the first-process inflation (§VII)</td><td>E11’s main-mode driver on one node, grids in original and reversed order, per-kernel tracing, against a fresh process per grid</td></tr><tr><td>Magnitudes of the E7 negatives (§XII)</td><td>cooperative, CPU-tail and 16<sup>3</sup>-block variants with the E11 timing protocol on three fresh nodes, for a node spread</td></tr><tr><td>Barrier latencies (§XIV)</td><td>E6 barrier microbenchmark (block, 16-block cluster, 132-block grid) on three fresh nodes under a written rule</td></tr></table></div></figure>"
+  ],
+  [
+   "<p>with\\ <i>α</i>\\ =\\ <i>α</i><sub>plain</sub>\\ or<sub>pdl</sub></p>\\\n<p><i>α</i>,\\ <i>B</i>\\ a\\ bandwidth",
+   "<p>with <i>α</i> = <i>α</i><sub>plain</sub> or <i>α</i><sub>pdl</sub>, <i>B</i> a bandwidth"
+  ],
+  [
+   "of\\ both\\ <i>T\\ T</i>,\\ so\\ their\\ number\\ cannot\\ change\\ ∆<i>T</i>\\.</p>\\\n<p>1\\ and\\ 3\\ In\\ this\\ model,\\ ",
+   "of both <i>T</i><sub>1</sub> and <i>T</i><sub>3</sub>, so their number cannot change ∆<i>T</i>.</p>\n<p>In this model, "
+  ],
+  [
+   "<i>⌈</i>8<sup><i>l</i></sup><i>/</i>1024<i>⌉τ\\ \\&lt;\\ α</i><sub>pdl</sub>\\ \\+\\ <i>b</i>\\ 8<sup><i>l</i></sup><i>/B</i>\\.",
+   "⌈8<sup><i>l</i></sup>/1024⌉<i>τ</i> &lt; <i>α</i><sub>pdl</sub> + <i>b</i> 8<sup><i>l</i></sup>/<i>B</i>."
+  ],
+  [
+   "<i>T</i>\\ <sup><i>∗</i></sup>=3\\.</p>",
+   "<i>T</i><sup>∗</sup>=3.</p>"
+  ],
+  [
+   "<li><i>•\\ R2,\\ T</i>\\ <sup><i>∗</i></sup>=3<i>:\\ pass\\.</i>",
+   "<li><i>R2, T<sup>∗</sup>=3: pass.</i>"
+  ],
+  [
+   "<li><i>• (R[1-6],)",
+   "<li><i>\\1"
+  ],
+  [
+   "<li><i>•</i>\\ ",
+   "<li>"
+  ],
+  [
+   "residual–\\ restriction",
+   "residual–restriction"
+  ],
+  [
+   "20\\.1–\\ 22\\.4%",
+   "20.1–22.4%"
+  ],
+  [
+   "392–\\ 561",
+   "392–561"
+  ],
+  [
+   "1024\\-\\ thread",
+   "1024-thread"
+  ],
+  [
+   "bytesper\\-cell",
+   "bytes-per-cell"
+  ],
+  [
+   "dualsocket",
+   "dual-socket"
+  ],
+  [
+   "256<sup>3</sup>with\\ ",
+   "256<sup>3</sup> with "
+  ],
+  [
+   "<i>x</i><sup><i>∗</i></sup>moves",
+   "<i>x</i><sup>∗</sup> moves"
+  ],
+  [
+   "\\(\\ <i>≤</i>\\ 0\\.006",
+   "(≤ 0.006"
+  ],
+  [
+   "<i>c\\)\\ One\\ block\\ for\\ 16</i><sup>3</sup>\\ <i>\\(E7;\\ directionally\\ confirmed\\ in\\ E8\\):</i>",
+   "<i>c) One block for 16<sup>3</sup> (E7; directionally confirmed in E8):</i>"
+  ],
+  [
+   "<i>d\\)\\ Cooperative\\ persistent\\ kernel\\ and\\ CPU\\ tail\\ \\(E6,\\ E7;</i>\\ <i>directionally\\ confirmed\\ in\\ E8\\):</i>",
+   "<i>d) Cooperative persistent kernel and CPU tail (E6, E7; directionally confirmed in E8):</i>"
+  ],
+  [
+   "<i>b\\)\\ Per\\-operator\\ costs\\ \\(E29\\)\\ and\\ the\\ effective\\ L2\\ capacity</i>\\ <i>\\(E31\\):</i>",
+   "<i>b) Per-operator costs (E29) and the effective L2 capacity (E31):</i>"
+  ],
+  [
+   "<i>Frontiers</i>\\ <i>in\\ High\\ Performance\\ Computing</i>",
+   "<i>Frontiers in High Performance Computing</i>"
+  ],
+  [
+   "<i>([µμ])</i>s",
+   "\\1s"
+  ],
+  [
+   "<i>([A-Za-z])([−+])</i>",
+   "<i>\\1</i>\\2"
+  ],
+  [
+   "<i>([A-Za-z]) ([−+])</i>",
+   "<i>\\1</i> \\2"
+  ],
+  [
+   "<i>([,.;:−×≤≥≈→∗·∈{}⌈⌉/ ]+)</i>",
+   "\\1"
+  ],
+  [
+   "<i>(, −)</i>",
+   "\\1"
+  ],
+  [
+   "</i> =(?=[\\d.])",
+   "</i>="
+  ],
+  [
+   "</i>\\ ∈\\{",
+   "</i>∈{"
+  ],
+  [
+   "\\(2<i>ν</i>\\ \\+3\\)",
+   "(2<i>ν</i>+3)"
+  ],
+  [
+   "<sub><i>RR</i></sub>−\\ <i>α</i>",
+   "<sub><i>RR</i></sub> − <i>α</i>"
+  ],
+  [
+   "(?<![\\w.])(?<!<code>)((?:pdlrr|pdl|graph_pdl|cta|dclu16|clu16|smem|fpdl)_T[1-5])(?![\\w<])",
+   "<code>\\1</code>"
+  ],
+  [
+   "(?<![\\w.])(?<!<code>)(graph_pdl|pdlrr)(?![\\w<])",
+   "<code>\\1</code>"
+  ],
+  [
+   "(?<![\\w.])(?<!<code>)(pdlrr_T|pdl_T)(?=<i>[kn]</i>)",
+   "<code>\\1</code>"
+  ],
+  [
+   "(?<![\\w.])(?<!<code>)(grid\\.sync|__syncthreads|cudaGridDependencySynchronize)(?![\\w<])",
+   "<code>\\1</code>"
+  ],
+  [
+   "<li>graph,\\ which\\ runs\\ one\\ kernel",
+   "<li><code>graph</code>, which runs one kernel"
+  ],
+  [
+   "transfer\\ labels\\ P7\\ and\\ RS6",
+   "transfer labels <code>P7</code> and <code>RS6</code>"
+  ],
+  [
+   "\\(T3\\ ratios",
+   "(<code>T3</code> ratios"
+  ],
+  [
+   "\\(V\\-cycle\\ T3:",
+   "(V-cycle <code>T3</code>:"
+  ],
+  [
+   "The\\ T1\\ points\\ sit",
+   "The <code>T1</code> points sit"
+  ],
+  [
+   "</i> <i>",
+   " "
+  ]
+ ],
+ "float_at": {
+  "TI": 42,
+  "TII": 43,
+  "TIV": 129,
+  "TV": 129
+ }
+}

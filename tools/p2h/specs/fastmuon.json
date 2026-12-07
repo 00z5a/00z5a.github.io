@@ -1,0 +1,235 @@
+{
+ "inline_crops": [
+  {
+   "page": 11,
+   "bbox": [
+    237.5,
+    397.5,
+    293.5,
+    417.5
+   ]
+  }
+ ],
+ "drop_boxes": [
+  [
+   29,
+   45,
+   619,
+   420,
+   630
+  ]
+ ],
+ "figures": [
+  {
+   "page": 22,
+   "bbox": [
+    64,
+    298,
+    428,
+    466
+   ],
+   "num": "1",
+   "mode": "img"
+  }
+ ],
+ "float_at": {
+  "T6": 180,
+  "T7": 180,
+  "T8": 180,
+  "T9": 182,
+  "T10": 182,
+  "T11": 182,
+  "T12": 182,
+  "T13": 182,
+  "T14": 182,
+  "T15": 182,
+  "T16": 184,
+  "T17": 186,
+  "T18": 207,
+  "T19": 209,
+  "T20": 222,
+  "T21": 222
+ },
+ "replace": [
+  [
+   "(\\d)<i>([.,])</i>(?=[\\d ])",
+   "\\1\\2"
+  ],
+  [
+   "then runs on only n</i> <i>ranks and",
+   "then runs on only n</i><sub><i>c</i></sub> <i>ranks and"
+  ],
+  [
+   "chunk\\) E</i> ∝ <i>W</i></p>\\n<p><i>c</i> <i>beyond W</i> ≈ 10",
+   "chunk) E</i> ∝ <i>W</i> <i>beyond W</i> ≈ 10"
+  ],
+  [
+   "(?s)<p><i>Prop\\. 9\\.7\\. f</i>.*?opt ∝</p>",
+   "<p><i>Prop. 9.7.</i> <i>f</i> = <i>T</i><sub>opt</sub>/(<i>T</i><sub><i>fb</i></sub> + <i>T</i><sub>opt</sub>) with <i>T</i><sub><i>fb</i></sub> ≈ 6<i>P</i><sub>all</sub><i>τ</i>/<i>F</i><sub>eff</sub> solves directly for <i>τ</i><sub>10</sub>. For gather designs <i>T</i><sub>opt</sub> ∝ <i>P</i>, so <i>τ</i><sub>10</sub> does not depend on model size.</p>"
+  ],
+  [
+   "and<sub>nic</sub> from the 4</p>\\n<p><i>B</i> runs of Tab\\. 3; ",
+   "and <i>B</i><sub>nic</sub> from the 4 runs of Tab. 3; "
+  ],
+  [
+   "Qwen3- (\\d)",
+   "Qwen3-\\1"
+  ],
+  [
+   "Newton– Schulz",
+   "Newton–Schulz"
+  ],
+  [
+   "(</sub>)(<i>&lt;</i>)",
+   "\\1 \\2"
+  ],
+  [
+   "<i>\\u03bc</i> s\\b",
+   "<i>μ</i>s"
+  ],
+  [
+   "roundgathered",
+   "round-gathered"
+  ],
+  [
+   "deviceto-device",
+   "device-to-device"
+  ],
+  [
+   "\\( ≤ 3\\.0",
+   "(≤ 3.0"
+  ],
+  [
+   "(<td><i>B</i>)(nvl|nic|a2a)(</td>)",
+   "\\1<sub>\\2</sub>\\3"
+  ],
+  [
+   "∈ R<sup><i>m</i>×<i>n</i></sup>with",
+   "∈ ℝ<sup><i>m</i>×<i>n</i></sup> with"
+  ],
+  [
+   "(</su[bp]>)(?=[=≈+−])",
+   "\\1 "
+  ],
+  [
+   "(</su[bp]>)(?=[a-z]{2,}\\b)",
+   "\\1 "
+  ],
+  [
+   "(</su[bp]>)(<i>)(?=[a-z]{2,}\\b)",
+   "\\1 \\2"
+  ],
+  [
+   "<p>predictions and grader unchanged\\. (Qwen3-1\\.7B’s series runs come from three allocations\\.) <sup>c</sup> (Recorded deviation: .*?) <sup>d</sup> (Recorded deviations: .*?)</p>",
+   "<p class=\"fn\"><sup>b</sup> Recorded deviation: after repeated stalls, one pair per allocation and the pipelined points on the code tree without reduce-scatter; predictions and grader unchanged. \\1</p>\n<p class=\"fn\"><sup>c</sup> \\2</p>\n<p class=\"fn\"><sup>d</sup> \\3</p>"
+  ],
+  [
+   ",</td>(<td>[^<]*</td></tr>)<tr><td></td><td></td><td></td><td></td><td style=\"text-align:right\">([^<]*)</td><td></td></tr>",
+   ", \\2</td>\\1"
+  ],
+  [
+   "10%,<sub>eff</sub></figcaption>",
+   "10%, <i>F</i><sub>eff</sub> = 400 TFLOP/s) at <i>W</i> = 64. <i>P</i> is the Muon parameter count. Model output, not measurement; optimistic above <i>W</i> = 32 (§11).</figcaption>"
+  ],
+  [
+   "<tr><th colspan=\"10\" style=\"text-align:center\">Muon parameter count\\. Model output, not measurement; optimistic above <i>W</i> = 32 \\(§11\\)\\.</th><th></th></tr>",
+   ""
+  ],
+  [
+   "\\n<p><i>F</i> = 400 TFLOP/s\\) at <i>W</i> = 64\\. <i>P</i> is the</p>",
+   ""
+  ],
+  [
+   "<tr><td></td><td></td><td></td><td\\ style=\"text\\-align:right\"><i>W</i>\\ =\\ 8</td><td></td><td\\ colspan=\"2\"><i>W</i>\\ =\\ 64</td><td\\ colspan=\"2\"><i>W</i>\\ =\\ 256</td><td\\ colspan=\"2\"><i>τ</i><sub>10</sub>,\\ <i>W</i>\\ =\\ 64</td></tr>",
+   "<tr><th></th><th></th><th colspan=\"3\" style=\"text-align:center\"><i>W</i> = 8</th><th colspan=\"2\" style=\"text-align:center\"><i>W</i> = 64</th><th colspan=\"2\" style=\"text-align:center\"><i>W</i> = 256</th><th colspan=\"2\" style=\"text-align:center\"><i>τ</i><sub>10</sub>, <i>W</i> = 64</th></tr>"
+  ],
+  [
+   "<tr><td>Model</td><td\\ style=\"text\\-align:right\"><i>P</i>\\ \\(10<sup>9</sup>\\)</td><td\\ style=\"text\\-align:right\">U</td><td\\ style=\"text\\-align:right\">S</td><td\\ style=\"text\\-align:right\">P</td><td\\ style=\"text\\-align:right\">S</td><td\\ style=\"text\\-align:right\">P</td><td\\ style=\"text\\-align:right\">S</td><td\\ style=\"text\\-align:right\">P</td><td\\ style=\"text\\-align:right\">S</td><td\\ style=\"text\\-align:right\">P</td></tr>",
+   "<tr><th>Model</th><th style=\"text-align:right\"><i>P</i> (10<sup>9</sup>)</th><th style=\"text-align:right\">U</th><th style=\"text-align:right\">S</th><th style=\"text-align:right\">P</th><th style=\"text-align:right\">S</th><th style=\"text-align:right\">P</th><th style=\"text-align:right\">S</th><th style=\"text-align:right\">P</th><th style=\"text-align:right\">S</th><th style=\"text-align:right\">P</th></tr>"
+  ],
+  [
+   "<p><i>Model</i> <i>0\\.6B</i> <i>1\\.7B</i> <i>4B</i> <i>8B</i> <i>14B</i> <i>32B</i> <i>L8B</i> <i>L70B</i> <i>W</i><sup>∗</sup></p>\\n<p><i>4\\.7</i> <i>6\\.0</i> <i>5\\.7</i> <i>7\\.2</i> <i>8\\.1</i> <i>7\\.1</i> <i>6\\.9</i> <i>19\\.1</i></p>",
+   "<div class=\"tw\" style=\"margin:0 0 1em\"><table><tr><th><i>Model</i></th><th style=\"text-align:right\"><i>0.6B</i></th><th style=\"text-align:right\"><i>1.7B</i></th><th style=\"text-align:right\"><i>4B</i></th><th style=\"text-align:right\"><i>8B</i></th><th style=\"text-align:right\"><i>14B</i></th><th style=\"text-align:right\"><i>32B</i></th><th style=\"text-align:right\"><i>L8B</i></th><th style=\"text-align:right\"><i>L70B</i></th></tr><tr><td><i>W</i><sup>∗</sup></td><td style=\"text-align:right\"><i>4.7</i></td><td style=\"text-align:right\"><i>6.0</i></td><td style=\"text-align:right\"><i>5.7</i></td><td style=\"text-align:right\"><i>7.2</i></td><td style=\"text-align:right\"><i>8.1</i></td><td style=\"text-align:right\"><i>7.1</i></td><td style=\"text-align:right\"><i>6.9</i></td><td style=\"text-align:right\"><i>19.1</i></td></tr></table></div>"
+  ],
+  [
+   "(?s)(<figure class=\"tbl\"><figcaption>Table 7:.*?</figure>)(.*?)(\\n<p class=\"fn\"><sup>b</sup>.*?</p>\\n<p class=\"fn\"><sup>c</sup>.*?</p>\\n<p class=\"fn\"><sup>d</sup>.*?</p>)",
+   "\\1\\3\\2"
+  ],
+  [
+   "(<td>[^<]*)</td></tr><tr><td></td><td></td><td>([^<]*)</td></tr>",
+   "\\1 \\2</td></tr>"
+  ],
+  [
+   "(<tr><td>Update before gathering, stack small)</td>(<td>Batch 3 \\(voided by its structure failure\\))</td>(<td>unscored: NS 9\\.2, Muon section 12\\.3 \\(one)</td></tr><tr><td>matrices \\(ZeRO-3\\)</td><td></td><td>node\\)</td></tr>",
+   "\\1 matrices (ZeRO-3)</td>\\2</td>\\3 node)</td></tr>"
+  ],
+  [
+   "<th></th><th></th><th></th><th></th><th></th><th>NS max</th><th></th><th colspan=\"3\" style=\"text-align:center\">Muon section / phase</th><th></th>",
+   "<th></th><th></th><th></th><th></th><th colspan=\"3\" style=\"text-align:center\">NS max</th><th colspan=\"3\" style=\"text-align:center\">Muon section / phase</th><th></th>"
+  ],
+  [
+   "(?s)(<figure class=\"tbl\"><figcaption>Table 1:.*?</figcaption><div class=\"tw\">)<table>.*?</table>",
+   "\\1<table><tr><th></th><th colspan=\"2\" style=\"text-align:center\"><i>W</i> = 8 (2 nodes)</th><th colspan=\"2\" style=\"text-align:center\"><i>W</i> = 16, alloc. 1</th><th colspan=\"2\" style=\"text-align:center\"><i>W</i> = 16, alloc. 2</th></tr><tr><th></th><th style=\"text-align:right\">R</th><th style=\"text-align:right\">S5</th><th style=\"text-align:right\">R</th><th style=\"text-align:right\">S5</th><th style=\"text-align:right\">R</th><th style=\"text-align:right\">S5</th></tr><tr><td>Runs</td><td style=\"text-align:right\">2</td><td style=\"text-align:right\">2</td><td style=\"text-align:right\">2</td><td style=\"text-align:right\">1</td><td style=\"text-align:right\">1</td><td style=\"text-align:right\">2</td></tr><tr><td>Gathered elements (10<sup>9</sup>)</td><td colspan=\"2\" style=\"text-align:center\">−8.39 (37.0%)</td><td colspan=\"4\" style=\"text-align:center\">−8.32 (36.5%)</td></tr><tr><td>Muon section</td><td style=\"text-align:right\">832.4</td><td style=\"text-align:right\">591.6</td><td style=\"text-align:right\">812.9</td><td style=\"text-align:right\">589.3</td><td style=\"text-align:right\">813.7</td><td style=\"text-align:right\">601.0</td></tr><tr><td>  saving</td><td colspan=\"2\" style=\"text-align:center\">240.8 (28.9%)</td><td colspan=\"2\" style=\"text-align:center\">223.6 (27.5%)</td><td colspan=\"2\" style=\"text-align:center\">212.6 (26.1%)</td></tr><tr><td>  frozen prediction [interval]</td><td colspan=\"2\" style=\"text-align:center\">364 [182, 728]</td><td colspan=\"4\" style=\"text-align:center\">324 [162, 648]</td></tr><tr><td>NS max</td><td style=\"text-align:right\">177.6</td><td style=\"text-align:right\">118.5</td><td style=\"text-align:right\">92.2</td><td style=\"text-align:right\">61.7</td><td style=\"text-align:right\">95.6</td><td style=\"text-align:right\">63.9</td></tr><tr><td>Optimizer step</td><td style=\"text-align:right\">1043</td><td style=\"text-align:right\">805</td><td style=\"text-align:right\">1055</td><td style=\"text-align:right\">838</td><td style=\"text-align:right\">1062</td><td style=\"text-align:right\">845</td></tr><tr><td>  saving</td><td colspan=\"2\" style=\"text-align:center\">22.8%</td><td colspan=\"2\" style=\"text-align:center\">20.6%</td><td colspan=\"2\" style=\"text-align:center\">20.5%</td></tr><tr><td>Training step</td><td style=\"text-align:right\">1883</td><td style=\"text-align:right\">1654</td><td style=\"text-align:right\">1992</td><td style=\"text-align:right\">1783</td><td style=\"text-align:right\">2008</td><td style=\"text-align:right\">1807</td></tr><tr><td>  saving</td><td colspan=\"2\" style=\"text-align:center\">12.2%</td><td colspan=\"2\" style=\"text-align:center\">10.5%</td><td colspan=\"2\" style=\"text-align:center\">10.0%</td></tr><tr><td>Max loss difference</td><td colspan=\"2\" style=\"text-align:center\">0.0023</td><td colspan=\"2\" style=\"text-align:center\">0.0032</td><td colspan=\"2\" style=\"text-align:center\">0.0018</td></tr><tr><td>Peak memory (GiB)</td><td style=\"text-align:right\">49.94</td><td style=\"text-align:right\">49.97</td><td style=\"text-align:right\">44.74</td><td style=\"text-align:right\">44.83</td><td style=\"text-align:right\">44.74</td><td style=\"text-align:right\">44.83</td></tr></table>"
+  ],
+  [
+   "(?s)(<figure class=\"tbl\"><figcaption>Table 10:.*?</figcaption><div class=\"tw\">)<table>.*?</table>",
+   "\\1<table><tr><th>Model</th><th style=\"text-align:right\"><i>W</i></th><th>Design</th><th>NS</th><th style=\"text-align:right\">Round-gather el.</th><th style=\"text-align:right\">All-to-all el.</th><th>NS calls</th><th style=\"text-align:right\">Point</th><th>Interval</th><th>Measured</th></tr><tr><td>Qwen3-1.7B</td><td style=\"text-align:right\">8</td><td>series</td><td>gram</td><td style=\"text-align:right\">2,919,235,584</td><td style=\"text-align:right\">0</td><td>19–20</td><td style=\"text-align:right\">160.3</td><td>[128.2, 200.4]</td><td>191.8 (1.20×; 3 runs)</td></tr><tr><td>Qwen3-1.7B</td><td style=\"text-align:right\">8</td><td>pipelined</td><td>gram</td><td style=\"text-align:right\">0</td><td style=\"text-align:right\">717,225,984</td><td>19–20</td><td style=\"text-align:right\">41.6</td><td>[33.3, 52.0]</td><td>void</td></tr><tr><td>Qwen3-14B</td><td style=\"text-align:right\">8</td><td>series</td><td>gram</td><td style=\"text-align:right\">27,850,178,560</td><td style=\"text-align:right\">0</td><td>26–29</td><td style=\"text-align:right\">1591.6</td><td>[1273.3, 1989.5]</td><td>1460.4 (0.92×; 2 runs)</td></tr><tr><td>Qwen3-14B</td><td style=\"text-align:right\">8</td><td>pipelined</td><td>gram</td><td style=\"text-align:right\">0</td><td style=\"text-align:right\">6,784,286,720</td><td>26–29</td><td style=\"text-align:right\">366.7</td><td>[293.4, 458.4]</td><td>413.0 (1.13×; 2 runs)</td></tr><tr><td>Qwen3-8B</td><td style=\"text-align:right\">8</td><td>pipelined</td><td>gram</td><td style=\"text-align:right\">0</td><td style=\"text-align:right\">3,523,215,360</td><td>23–25</td><td style=\"text-align:right\">191.4</td><td>[153.1, 239.2]</td><td>199.9 (1.04×; 2 runs)</td></tr><tr><td>Qwen3-8B</td><td style=\"text-align:right\">8</td><td>all-to-all</td><td>gram</td><td style=\"text-align:right\">0</td><td style=\"text-align:right\">3,523,215,360</td><td>23–25</td><td style=\"text-align:right\">308.0</td><td>[246.4, 385.0]</td><td>309.9 (1.01×; 2 runs)</td></tr><tr><td>Qwen3-8B</td><td style=\"text-align:right\">8</td><td>all-to-all</td><td>standard</td><td style=\"text-align:right\">0</td><td style=\"text-align:right\">3,523,215,360</td><td>23–25</td><td style=\"text-align:right\">337.4</td><td>[269.9, 421.8]</td><td>335.6 (0.99×; 2 runs)</td></tr><tr><td>Qwen3-8B</td><td style=\"text-align:right\">16</td><td>series</td><td>gram</td><td style=\"text-align:right\">14,495,514,624</td><td style=\"text-align:right\">0</td><td>13–15</td><td style=\"text-align:right\">801.3</td><td>[641.0, 1001.6]</td><td>779.8 (0.97×; 1 run)</td></tr><tr><td>Qwen3-8B</td><td style=\"text-align:right\">16</td><td>all-to-all</td><td>gram</td><td style=\"text-align:right\">0</td><td style=\"text-align:right\">1,774,190,592</td><td>13–15</td><td style=\"text-align:right\">203.8</td><td>[163.0, 254.8]</td><td>212.7 (1.04×; 2 runs)</td></tr><tr><td>Qwen3-8B</td><td style=\"text-align:right\">16</td><td>pipelined</td><td>gram</td><td style=\"text-align:right\">0</td><td style=\"text-align:right\">1,774,190,592</td><td>13–15</td><td style=\"text-align:right\">144.3</td><td>[115.4, 180.4]</td><td>140.0 (0.97×; 1 run)</td></tr></table>"
+  ],
+  [
+   "<td style=\"text-align:right\">((?:12|48) layers \\(<i>W</i> = [48]\\))</td>",
+   "<td>\\1</td>"
+  ],
+  [
+   "<tr><th></th><th></th><th>standard,\\ <i>k</i>\\ =</th><th></th><th></th><th>Gram,\\ <i>k</i>\\ =</th><th></th></tr><tr><th>Shape</th><th>1</th><th>4</th><th>16</th><th>1</th><th>4</th><th>16</th></tr>",
+   "<tr><th></th><th colspan=\"3\" style=\"text-align:center\">standard, <i>k</i> =</th><th colspan=\"3\" style=\"text-align:center\">Gram, <i>k</i> =</th></tr><tr><th>Shape</th><th style=\"text-align:right\">1</th><th style=\"text-align:right\">4</th><th style=\"text-align:right\">16</th><th style=\"text-align:right\">1</th><th style=\"text-align:right\">4</th><th style=\"text-align:right\">16</th></tr>"
+  ],
+  [
+   "<tr><th>Model</th><th><i>W</i></th><th>Design</th><th>Runs</th><th>meas\\.</th><th>model</th><th>err\\.</th><th>meas\\.</th><th>model</th><th>err\\.</th><th></th></tr>",
+   "<tr><th>Model</th><th style=\"text-align:right\"><i>W</i></th><th>Design</th><th style=\"text-align:right\">Runs</th><th style=\"text-align:right\">meas.</th><th style=\"text-align:right\">model</th><th style=\"text-align:right\">err.</th><th style=\"text-align:right\">meas.</th><th style=\"text-align:right\">model</th><th style=\"text-align:right\">err.</th><th></th></tr>"
+  ],
+  [
+   "<tr><th>Arm</th><th>Change</th><th>Muon\\ phase</th><th>NS\\ max</th><th>Opt\\.\\ step</th><th>Fwd\\+bwd</th><th>Step</th><th>Peak\\ \\(GiB\\)</th></tr>",
+   "<tr><th>Arm</th><th>Change</th><th style=\"text-align:right\">Muon phase</th><th style=\"text-align:right\">NS max</th><th style=\"text-align:right\">Opt. step</th><th style=\"text-align:right\">Fwd+bwd</th><th style=\"text-align:right\">Step</th><th style=\"text-align:right\">Peak (GiB)</th></tr>"
+  ],
+  [
+   "<tr><th>Constant</th><th>Value</th><th>Source</th><th>Fitted\\ on</th></tr>",
+   "<tr><th>Constant</th><th style=\"text-align:right\">Value</th><th>Source</th><th>Fitted on</th></tr>"
+  ],
+  [
+   "<tr><th>Model</th><th><i>W</i></th><th>Design</th><th>Runs</th><th>Measured</th><th>Equation</th><th>Replay</th><th>T2</th></tr>",
+   "<tr><th>Model</th><th style=\"text-align:right\"><i>W</i></th><th>Design</th><th style=\"text-align:right\">Runs</th><th style=\"text-align:right\">Measured</th><th style=\"text-align:right\">Equation</th><th style=\"text-align:right\">Replay</th><th>T2</th></tr>"
+  ],
+  [
+   "<tr><th>Model</th><th>Design</th><th>Predicted</th><th>Runs</th><th>Measured</th><th>Ratio</th><th>T2</th></tr>",
+   "<tr><th>Model</th><th>Design</th><th style=\"text-align:right\">Predicted</th><th style=\"text-align:right\">Runs</th><th style=\"text-align:right\">Measured</th><th style=\"text-align:right\">Ratio</th><th>T2</th></tr>"
+  ],
+  [
+   "<tr><th>Conclusion</th><th>Calibrated</th><th>Range</th></tr>",
+   "<tr><th>Conclusion</th><th style=\"text-align:right\">Calibrated</th><th>Range</th></tr>"
+  ],
+  [
+   "<tr><th>Cell</th><th>NS\\ max</th><th>NS\\ ratio\\ \\(pred\\.\\)</th><th>Optimizer\\ step</th><th>Training\\ step</th></tr>",
+   "<tr><th>Cell</th><th style=\"text-align:right\">NS max</th><th>NS ratio (pred.)</th><th style=\"text-align:right\">Optimizer step</th><th style=\"text-align:right\">Training step</th></tr>"
+  ],
+  [
+   "<tr><th>Batch</th><th>Model,\\ <i>W</i></th><th>Arm</th><th>Gathered\\ elements</th><th>NS\\ calls\\ per\\ rank\\ \\(sorted\\)</th><th>Match</th></tr>",
+   "<tr><th style=\"text-align:right\">Batch</th><th>Model, <i>W</i></th><th>Arm</th><th style=\"text-align:right\">Gathered elements</th><th style=\"text-align:right\">NS calls per rank (sorted)</th><th>Match</th></tr>"
+  ],
+  [
+   "<tr><th>Model,\\ <i>W</i></th><th>Upstream</th><th>Whole\\ rounds</th><th>Elements\\ removed</th></tr>",
+   "<tr><th>Model, <i>W</i></th><th style=\"text-align:right\">Upstream</th><th style=\"text-align:right\">Whole rounds</th><th style=\"text-align:right\">Elements removed</th></tr>"
+  ],
+  [
+   "<tr><th>Arm</th><th>Change</th><th>Muon\\ section</th><th>NS\\ max</th><th>NS\\ pred\\.</th><th>Opt\\.\\ step</th><th>\\(<i>T</i>\\ −\\ NS\\)/<i>E</i></th></tr>",
+   "<tr><th>Arm</th><th>Change</th><th style=\"text-align:right\">Muon section</th><th style=\"text-align:right\">NS max</th><th style=\"text-align:right\">NS pred.</th><th style=\"text-align:right\">Opt. step</th><th style=\"text-align:right\">(<i>T</i> − NS)/<i>E</i></th></tr>"
+  ],
+  [
+   "<tr><th>Arm</th><th>8B,\\ <i>W</i>\\ =\\ 32</th><th>1\\.7B,\\ <i>W</i>\\ =\\ 32</th><th>slowdown\\ at\\ <i>W</i>\\ =\\ 8</th></tr>",
+   "<tr><th>Arm</th><th style=\"text-align:right\">8B, <i>W</i> = 32</th><th style=\"text-align:right\">1.7B, <i>W</i> = 32</th><th style=\"text-align:right\">slowdown at <i>W</i> = 8</th></tr>"
+  ],
+  [
+   "<tr><th>Point</th><th>Opt\\.\\ step</th><th>Rest</th><th>Muon</th><th>Floor</th><th>Bandw\\.</th><th>Owners</th><th>NS</th><th>Fill</th><th>Resid\\.</th><th>Floor/Muon</th></tr>",
+   "<tr><th>Point</th><th style=\"text-align:right\">Opt. step</th><th style=\"text-align:right\">Rest</th><th style=\"text-align:right\">Muon</th><th style=\"text-align:right\">Floor</th><th style=\"text-align:right\">Bandw.</th><th style=\"text-align:right\">Owners</th><th style=\"text-align:right\">NS</th><th style=\"text-align:right\">Fill</th><th style=\"text-align:right\">Resid.</th><th style=\"text-align:right\">Floor/Muon</th></tr>"
+  ]
+ ]
+}
