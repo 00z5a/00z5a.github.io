@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://00z5a.github.io/sitemap.xml
+Sitemap: https://dezhen.lu/sitemap.xml

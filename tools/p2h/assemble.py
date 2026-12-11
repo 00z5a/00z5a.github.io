@@ -251,7 +251,7 @@ for i, s in enumerate(ORDER):
     desc = '%s · alphaXiv %s' % (', '.join(h['authors']), h['id'])
     assert t.count(T_TITLE) == 2 and t.count(T_AU) == 3
     t = t.replace(T_TITLE, escq(title)).replace(T_AU, escq(desc))
-    t = t.replace('https://00z5a.github.io/research/11/', 'https://00z5a.github.io/research/%d/' % n).replace('/#p2612-05388', '/#p2612-%s' % s)
+    t = t.replace('https://dezhen.lu/research/11/', 'https://dezhen.lu/research/%d/' % n).replace('/#p2612-05388', '/#p2612-%s' % s)
     card = 'img/card-2612-%s.jpg' % s
     cj = os.path.join(HERE, 'out', s, 'card.json')
     if os.path.exists(os.path.join(SITE, card)):
@@ -261,7 +261,7 @@ for i, s in enumerate(ORDER):
     else:
         t = re.sub(r'<meta (?:property="og:image[^"]*"|name="twitter:image(?::alt)?") content="[^"]*">\n', '', t)
         t = t.replace('content="summary_large_image"', 'content="summary"')
-    assert '05388' not in t, s
+    assert '05388' not in t and '/research/11/' not in t, s
     wr('research/%d/index.html' % n, t)
     print('research/%d  %-18s card %s' % (n, s, 'yes' if os.path.exists(os.path.join(SITE, card)) else 'no'))
 print('done' + (' (dry run)' if DRY else ''))

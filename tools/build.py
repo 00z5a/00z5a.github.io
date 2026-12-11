@@ -9,7 +9,8 @@ Pages answers a request for x.html with a redirect to x, which would cost every 
 Derived from them, and written by this script:
   plain.html   the page with every essay's text put back and without <script> and <base>: what a reader without
                scripts is sent to (the "Read the full text" link under an essay's title)
-  COPIES       404.html and the other SPA fallbacks, byte-identical copies of index.html
+  COPIES       404.html and the other SPA fallbacks: copies of index.html that differ from it in one line, the canonical link,
+               which names the address the copy is served at (research/3/index.html: https://dezhen.lu/research/3/); 404.html has none
                (the share-card stubs article/4, article/5 and research/6.. are not copies: they are edited by hand)
 
 usage:  python3 -I tools/build.py            write them
@@ -23,6 +24,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COPIES = ['404.html', 'research/index.html', 'research/1/index.html', 'research/2/index.html', 'research/3/index.html',
           'research/4/index.html', 'research/5/index.html', 'friend/index.html', 'contrib/index.html', 'article/index.html',
           'article/1/index.html', 'article/2/index.html', 'article/3/index.html']
+
+SITE = 'https://dezhen.lu/'
+CANON = '<link rel="canonical" href="%s">\n' % SITE
 
 LAZY = re.compile(r'<article id="(a-[^"]+)"([^>]*?) data-lazy="af/([^"]+)\.htm"([^>]*)>(.*?)</article>'
                   r'<p class="pl"[^>]*><a href="plain\.html#[^"]+">[^<]*</a></p>', re.S)
@@ -57,11 +61,22 @@ def plain(full):
     return s
 
 
+def as_copy(index, path):
+    """index.html as the fallback at `path`: the same page, with its canonical link naming the copy's own address (a page
+    that is not the home page must not call the home page its original), or none for 404.html (it answers 404).
+    The page's script does not touch the link, so the one drawn after loading is the one in the file."""
+    assert index.count(CANON) == 1, 'the canonical link is not as expected'
+    if path == '404.html':
+        return index.replace(CANON, '')
+    assert path.endswith('/index.html'), path
+    return index.replace(CANON, '<link rel="canonical" href="%s%s">\n' % (SITE, path[:-len('index.html')]))
+
+
 def main(check):
     index = read('index.html')
     want = {'plain.html': plain(join(index))}
     for c in COPIES:
-        want[c] = index
+        want[c] = as_copy(index, c)
     bad = []
     for p, text in want.items():
         path = os.path.join(ROOT, p)
