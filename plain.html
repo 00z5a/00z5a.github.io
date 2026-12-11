@@ -97,7 +97,7 @@ a{color:inherit}
 .me .motto{color:var(--mute)}
 .me .aff{font-size:12px;line-height:1.15;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;list-style:none;margin:2px 0 0 -5px;padding:0}
-.links a{display:grid;place-items:center;width:40px;height:40px;color:var(--deep);-webkit-tap-highlight-color:transparent}
+.links a{display:grid;place-items:center;width:40px;height:40px;color:var(--deep);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .links a[aria-disabled]{opacity:.38}
 .links svg{display:block;width:16px;height:16px;shape-rendering:crispEdges}
 @media (hover:hover){.links a[href]:hover .k{background:var(--panel)}}
@@ -702,6 +702,8 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
     <section class="win" id="papers" aria-labelledby="t-pap">
       <header class="bar"><h2 id="t-pap" data-t="papers">Research</h2></header>
       <ul class="pap">
+        <li><p lang="en">XTempo: Transparent, high-fidelity LLM serving emulation via accelerator timing virtualization</p><p class="m au"><span data-t="au4">Fourth author</span></p><p class="m"><span data-t="osdi">Submitted to OSDI</span><span data-t="adv_mz">Advised by Prof. Minjia Zhang</span></p></li>
+        <li><p lang="en">OmniFlow: Flexible and efficient live reconfiguration of distributed RL training</p><p class="m au"><span data-t="au3">Third author</span></p><p class="m"><span data-t="osdi">Submitted to OSDI</span><span data-t="adv_mz">Advised by Prof. Minjia Zhang</span></p></li>
         <li><p lang="en"><a class="pt" href="#p2612-fastmuon">FastMuon: Fast and Exact Distributed Muon with Communication-Awareness</a></p><p class="m au"><span data-t="au1">First author</span></p><p class="m"><a href="https://www.alphaxiv.org/abs/2612.fastmuon" target="_blank" rel="noopener">alphaXiv 2612.fastmuon</a></p></li>
         <li><p lang="en"><a class="pt" href="#p2612-flashns">FlashNS: Operator- and Adjoint-Aware Contracted Derivative Execution for High-Order PINNs</a></p><p class="m au"><span data-t="au1">First author</span></p><p class="m"><a href="https://www.alphaxiv.org/abs/2612.flashns" target="_blank" rel="noopener">alphaXiv 2612.flashns</a></p></li>
         <li><p lang="en"><a class="pt" href="#p2612-tailplace">TailPlace: Where Should the Coarse Tail of a GPU Multigrid Cycle Run? Registered Measurements of Five Tail Placements and of a Cycle Cost Model</a></p><p class="m au"><span data-t="au1">First author</span></p><p class="m"><a href="https://www.alphaxiv.org/abs/2612.tailplace" target="_blank" rel="noopener">alphaXiv 2612.tailplace</a></p></li>
