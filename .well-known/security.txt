@@ -1,0 +1,8 @@
+# Security contact for dezhen.lu (RFC 9116)
+# Please report website security issues by email to the address below.
+
+Contact: mailto:security@dezhen.lu
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, zh
+Canonical: https://dezhen.lu/.well-known/security.txt
+Canonical: https://00z5a.github.io/.well-known/security.txt
