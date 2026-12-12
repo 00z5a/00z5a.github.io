@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dezhen.lu/</loc></url>
+  <url><loc>https://dezhen.lu/article/</loc></url>
+  <url><loc>https://dezhen.lu/article/1/</loc></url>
+  <url><loc>https://dezhen.lu/article/2/</loc></url>
+  <url><loc>https://dezhen.lu/article/3/</loc></url>
   <url><loc>https://dezhen.lu/article/4/</loc></url>
   <url><loc>https://dezhen.lu/article/5/</loc></url>
+  <url><loc>https://dezhen.lu/research/</loc></url>
+  <url><loc>https://dezhen.lu/research/1/</loc></url>
+  <url><loc>https://dezhen.lu/research/2/</loc></url>
+  <url><loc>https://dezhen.lu/research/3/</loc></url>
+  <url><loc>https://dezhen.lu/research/4/</loc></url>
+  <url><loc>https://dezhen.lu/research/5/</loc></url>
   <url><loc>https://dezhen.lu/research/6/</loc></url>
   <url><loc>https://dezhen.lu/research/7/</loc></url>
   <url><loc>https://dezhen.lu/research/8/</loc></url>
@@ -21,6 +31,8 @@
   <url><loc>https://dezhen.lu/research/21/</loc></url>
   <url><loc>https://dezhen.lu/research/22/</loc></url>
   <url><loc>https://dezhen.lu/research/23/</loc></url>
+  <url><loc>https://dezhen.lu/contrib/</loc></url>
+  <url><loc>https://dezhen.lu/friend/</loc></url>
   <url><loc>https://dezhen.lu/cv/en</loc></url>
   <url><loc>https://dezhen.lu/cv/zh</loc></url>
 </urlset>

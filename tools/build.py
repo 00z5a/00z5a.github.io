@@ -9,24 +9,30 @@ Pages answers a request for x.html with a redirect to x, which would cost every 
 Derived from them, and written by this script:
   plain.html   the page with every essay's text put back and without <script> and <base>: what a reader without
                scripts is sent to (the "Read the full text" link under an essay's title)
-  COPIES       404.html and the other SPA fallbacks: copies of index.html that differ from it in one line, the canonical link,
-               which names the address the copy is served at (research/3/index.html: https://dezhen.lu/research/3/); 404.html has none
-               (the share-card stubs article/4, article/5 and research/6.. are not copies: they are edited by hand)
+  COPIES       the SPA fallbacks: copies of index.html that differ from it in two lines, the canonical link and og:url, which
+               name the address the copy is served at (research/3/index.html: https://dezhen.lu/research/3/)
+
+Not derived, only checked (check_404): 404.html is written by hand, an independent page, since no route of the page relies on
+it (every address the page can show has its own index.html, so the page never needs the host's 404 to open one). The share-card
+stubs article/4, article/5 and research/6.. are edited by hand as well; img/og-home.png is made by tools/og.py.
 
 usage:  python3 -I tools/build.py            write them
         python3 -I tools/build.py --check    change nothing; exit 1 if one of them is out of date
 """
 import os
 import re
+import struct
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-COPIES = ['404.html', 'research/index.html', 'research/1/index.html', 'research/2/index.html', 'research/3/index.html',
+COPIES = ['research/index.html', 'research/1/index.html', 'research/2/index.html', 'research/3/index.html',
           'research/4/index.html', 'research/5/index.html', 'friend/index.html', 'contrib/index.html', 'article/index.html',
           'article/1/index.html', 'article/2/index.html', 'article/3/index.html']
 
 SITE = 'https://dezhen.lu/'
 CANON = '<link rel="canonical" href="%s">\n' % SITE
+OGURL = '<meta property="og:url" content="%s">\n' % SITE
+CARD = 'img/og-home.png'  # the home page's share card (tools/og.py)
 
 LAZY = re.compile(r'<article id="(a-[^"]+)"([^>]*?) data-lazy="af/([^"]+)\.htm"([^>]*)>(.*?)</article>'
                   r'<p class="pl"[^>]*><a href="plain\.html#[^"]+">[^<]*</a></p>', re.S)
@@ -62,14 +68,53 @@ def plain(full):
 
 
 def as_copy(index, path):
-    """index.html as the fallback at `path`: the same page, with its canonical link naming the copy's own address (a page
-    that is not the home page must not call the home page its original), or none for 404.html (it answers 404).
-    The page's script does not touch the link, so the one drawn after loading is the one in the file."""
+    """index.html as the fallback at `path`: the same page, with its canonical link and its og:url naming the copy's own
+    address (a page that is not the home page must not call the home page its original or its share address).
+    The page's script does not touch them, so the ones drawn after loading are the ones in the file."""
     assert index.count(CANON) == 1, 'the canonical link is not as expected'
-    if path == '404.html':
-        return index.replace(CANON, '')
+    assert index.count(OGURL) == 1, 'the og:url line is not as expected'
     assert path.endswith('/index.html'), path
-    return index.replace(CANON, '<link rel="canonical" href="%s%s">\n' % (SITE, path[:-len('index.html')]))
+    url = SITE + path[:-len('index.html')]
+    return index.replace(CANON, CANON.replace(SITE, url)).replace(OGURL, OGURL.replace(SITE, url))
+
+
+def check_static(index):
+    """What is written by hand or by another tool must still be what the pages rely on. Returns what is wrong."""
+    bad = []
+    if not os.path.exists(os.path.join(ROOT, '404.html')):
+        return ['404.html is missing']
+    s = read('404.html')
+    for need, why in (('<meta name="robots" content="noindex">', 'it is not marked noindex'), ('Page not found', 'it does not say so'),
+                      ('<html lang="en">', 'it has no language')):
+        if need not in s:
+            bad.append('404.html: ' + why)
+    if 'rel="canonical"' in s or 'property="og:' in s or '<base' in s:
+        bad.append('404.html: it names an address of its own (canonical, og:) or a <base>; it is served at any address')
+    if s == index or '<script src' in s:
+        bad.append('404.html: it is not independent of the page')
+    for u in re.findall(r'(?:href|src)="([^"]*)"', s) + re.findall(r'url\(([^)"\']+)\)', s):
+        if u.startswith(('http:', 'https:', 'data:', 'mailto:', '#')):
+            continue
+        if not u.startswith('/'):
+            bad.append('404.html: %r is not from the root, and it is served at any depth' % u)
+            continue
+        p = os.path.join(ROOT, u.lstrip('/'))
+        if not any(os.path.exists(x) for x in (p, p + '.html', os.path.join(p, 'index.html'))):
+            bad.append('404.html: %r is not a file' % u)
+    p = os.path.join(ROOT, CARD)
+    if not os.path.exists(p):
+        bad.append(CARD + ' is missing')
+    else:
+        with open(p, 'rb') as f:
+            head = f.read(24)
+        if head[:8] != b'\x89PNG\r\n\x1a\n' or struct.unpack('>II', head[16:24]) != (1200, 630):
+            bad.append(CARD + ' is not a 1200 x 630 PNG')
+        if os.path.getsize(p) > 300 * 1024:
+            bad.append(CARD + ' is over 300 KB')
+    for k in ('og:image', 'twitter:image'):
+        if '<meta %s="%s" content="%s%s">' % ('property' if k[0] == 'o' else 'name', k, SITE, CARD) not in index:
+            bad.append('index.html: %s does not name %s' % (k, CARD))
+    return bad
 
 
 def main(check):
@@ -92,8 +137,13 @@ def main(check):
     if frag != named:
         print('af/ and the placeholders disagree:', sorted(set(frag) ^ set(named)))
         return 1
+    wrong = check_static(index)
+    if wrong:
+        print('not as the pages rely on it:\n  ' + '\n  '.join(wrong))
+        return 1
     if check:
-        print('out of date: ' + ', '.join(bad) if bad else 'in step (%d derived files, %d essay texts)' % (len(want), len(frag)))
+        print('out of date: ' + ', '.join(bad) if bad else 'in step (%d derived files, %d essay texts; 404.html and the card checked)'
+              % (len(want), len(frag)))
         return 1 if bad else 0
     print('wrote %d, unchanged %d' % (len(bad), len(want) - len(bad)))
     return 0

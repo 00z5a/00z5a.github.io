@@ -7,6 +7,21 @@
 <title>/0z5a</title>
 <meta name="google-site-verification" content="B0ZjazmIWuQQq2z3Q1FkCpqzIQkgoFYTri9JxGTagi8"><meta name="description" content="0z5a: an angel studying aesthetics, linguistics and theology. Building AI infrastructure: communication, kernels and scheduling. University of Tübingen.">
 <link rel="canonical" href="https://dezhen.lu/research/1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="/0z5a">
+<meta property="og:url" content="https://dezhen.lu/research/1/">
+<meta property="og:title" content="/0z5a">
+<meta property="og:description" content="0z5a: an angel studying aesthetics, linguistics and theology. Building AI infrastructure: communication, kernels and scheduling. University of Tübingen.">
+<meta property="og:image" content="https://dezhen.lu/img/og-home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The title, /0z5a, in large aqua pixel letters on black, and under it in white its description: 0z5a: an angel studying aesthetics, linguistics and theology. Building AI infrastructure: communication, kernels and scheduling. University of Tübingen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="/0z5a">
+<meta name="twitter:description" content="0z5a: an angel studying aesthetics, linguistics and theology. Building AI infrastructure: communication, kernels and scheduling. University of Tübingen.">
+<meta name="twitter:image" content="https://dezhen.lu/img/og-home.png">
+<meta name="twitter:image:alt" content="The title, /0z5a, in large aqua pixel letters on black, and under it in white its description: 0z5a: an angel studying aesthetics, linguistics and theology. Building AI infrastructure: communication, kernels and scheduling. University of Tübingen.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -639,6 +654,14 @@ html:not(.js) #ptext article[data-full]::after{content:"The full text is on arXi
 html:not(.js) #ptext article[data-full][data-ax]::after{content:"The full text is on alphaXiv, at the link above."}
 /* (a rule of its own: an engine that does not know :has() drops the whole of it, and only it) */
 html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:not(.js):has(.at:target) #nojs{display:none!important}
+/* A link in a list is a target of its own: on a narrow screen it is 24px high at least (WCAG 2.2, 2.5.8). The affiliation lines
+   are 24px apart, the padding making each link as tall as its line; the papers' links take the same room by padding and give it
+   back by margin, so nothing moves. The hover tint stays the size of the text. */
+@media (max-width:699px){
+.aff,.me .aff{line-height:24px}
+.aff a,.me .aff a{padding-block:6px;background-clip:content-box}
+.pap .m a{padding-block:6px;margin-block:-6px;background-clip:content-box}
+}
 </style>
 <script>/* On a touch screen the page's viewport heights (--vu, one hundredth of it) are taken once and again only when the width changes:
    an in-app browser (QQ, WeChat) hides its own title bar by resizing the page, and the hero, the desk's margins and the foot,
@@ -770,7 +793,7 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
 <div id="vig" aria-hidden="true"></div><div id="grade" aria-hidden="true"></div>
 <div id="post" hidden>
   <canvas id="sand" aria-hidden="true"></canvas>
-  <nav id="pmenu" aria-label="文章"><a href="#articles">/0z5a</a><button id="ppause" type="button"><i class="ico"></i></button></nav>
+  <nav id="pmenu" aria-label="文章"><a href="#articles">/0z5a</a><button id="ppause" type="button" aria-label="Play"><i class="ico"></i></button></nav>
   <main id="ptext">
     <a class="at" id="revelation" href="#articles">/0z5a</a><article id="a-revelation" lang="en" hidden><!-- Text: King James Version, public domain. The other languages (revelation-zh/ja/de.json): Chinese Union Version, simplified script with new punctuation (eBible.org cmn-cu89s); 文語訳, the Taisho revision of 1917 (Wikisource); Luther 1912 (eBible.org deu1912); all public domain. Plates: Gustave Doré, The Last Judgment and The New Jerusalem (1866), wood engravings, public domain (Wikimedia Commons), shown as they are. --><h1 tabindex="-1">Revelation 19–22</h1>
       <h2>19</h2>
@@ -1632,7 +1655,7 @@ function setLang(){
   if(dirOpen=='articles')cjk(dwin.querySelector('ul'));
   if(/^(zh|ja|ko)$/.test(LANG))$$('[data-t=bio]').forEach(e=>wrapRuns(e,/[A-Za-z0-9]+/g,'lt'));
   $('#pmenu').setAttribute('aria-label',tr('art'));
-  const pp=$('#ppause');if(pp.dataset.s)pp.setAttribute('aria-label',tr(pp.dataset.s));
+  const pp=$('#ppause');pp.setAttribute('aria-label',tr(pp.dataset.s||'play'));
   $$('[data-more]').forEach(b=>{b.textContent=tr('more')});$('#cue').setAttribute('aria-label',tr('down'));$('#top').setAttribute('aria-label',tr('up'));$('#mail').setAttribute('aria-label',tr('mail'));$('#frk').setAttribute('aria-label',tr('friends'));
   $('#uni').href=LANG=='de'?'https://uni-tuebingen.de/':'https://uni-tuebingen.de/en/';
   $$('#marks [data-b]').forEach(a=>a.setAttribute('aria-label',tr('b_'+a.dataset.b)));$('#marks').setAttribute('aria-label',tr('bld'));
