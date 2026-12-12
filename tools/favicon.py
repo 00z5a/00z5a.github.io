@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the favicon from the page's own pixel face (fonts/fp.woff2): no outside artwork.
 
-The icon is "/0", the first two glyphs of the title /0z5a, in the light theme's aqua (--line) on white, one pixel of
+The icon is "/0", the first two glyphs of the title /0z5a, in the signature aqua (#2ba6de) on white, one pixel of
 the face to one pixel of the icon on a 16 x 16 grid, so it stays sharp at 16, 32 and 48 pixels.
 
 Written:  favicon.svg           the same pixels as vector rects (browsers that take SVG icons)
@@ -27,7 +27,7 @@ TEXT = '/0'
 UNIT = 100  # one pixel of the face, in font units
 GRID = 16  # the icon is GRID x GRID pixels
 RADIUS = 3  # corner radius on that grid (not for the touch icon: iOS masks that one)
-AQUA = (0x4f, 0xb9, 0xc9)  # --line, the aqua the light theme puts on white
+AQUA = (0x2b, 0xa6, 0xde)  # the aqua of the signature
 VOID = (255, 255, 255)
 SS = 8  # supersampling, so that only the rounded corners are anti-aliased: pixel edges stay on the grid
 
