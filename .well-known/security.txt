@@ -1,7 +1,9 @@
 # Security contact for dezhen.lu (RFC 9116)
 # Please report website security issues by email to the address below.
+# OpenPGP fingerprint: DA33 D8B6 FA5C 9B5B A672  937D 6C61 2EC7 C4EC 66B3
 
 Contact: mailto:security@dezhen.lu
+Encryption: https://dezhen.lu/pgp.asc
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en, zh
 Canonical: https://dezhen.lu/.well-known/security.txt
