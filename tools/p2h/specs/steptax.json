@@ -51,6 +51,14 @@
   [
    "(</su[bp]>)(?=[=≈≤≥])",
    "\\1 "
+  ],
+  [
+   "codingassistant",
+   "coding-assistant"
+  ],
+  [
+   "repeatto-repeat",
+   "repeat-to-repeat"
   ]
  ],
  "float_at": {
