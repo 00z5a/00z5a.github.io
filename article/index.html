@@ -2408,7 +2408,7 @@ function frame(now){
   }
   /* Even at rest the swing and the motes move, so the scene is drawn on every frame the display shows: 60 fps at 60 Hz, 120 at 120 Hz.
      Only a display faster than about 160 Hz has frames skipped. The marks move only with the camera, so at rest they are placed again only now and then. */
-  if(!moving&&!dirty&&RM||now-drawn<(moving||dirty?40:82))return;
+  if(!moving&&!dirty&&RM||now-drawn<(moving||dirty?30:82))return;
   const fresh=moving||dirty;drawn=now;dirty=false;
   /* Adaptive quality while moving (scrolling or the opening slide): resolution steps down rather than frames being dropped, at 60 or 120 Hz alike.
      The step is taken before this frame is drawn: resizing the canvas blanks it, and drawn after, that blank showed as a black frame mid-scroll. */
