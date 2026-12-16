@@ -138,7 +138,10 @@ a{color:inherit}
 #page{position:relative;z-index:1}
 
 /* One word per beat, each set differently; the name stays torn and out of register. */
-#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh) - var(--lift,0px));min-height:480px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
+/* The first screen ends 41 of Hikari's cells short of the window's foot, so it shows all of her and the top of the About window
+   below her (sprite row 177 on the foot, row 136 on the hero's own foot: see #desk). That is what QQ's in-app browser on iOS shows
+   with no lift, as it lays the page out above its toolbar and draws the next 41 rows under it, see-through; so there, none. */
+#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh) - 41*var(--pk,2px));min-height:480px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
 #hero h1{position:relative;margin:0;color:transparent;font:400 40px/1 var(--mc);letter-spacing:0;font-variant-ligatures:none;-webkit-font-smoothing:none}
 #hero.off *,#hero.off h1::before,#hero.off h1::after{animation-play-state:paused}
 /* The page opens on this flash, over a plain ground, while the scene warms up unseen; the scene comes in once it is over.
@@ -175,9 +178,10 @@ html.gone #grade,html.gone #vig{visibility:hidden}
 /* The desk: windows of different sizes, dropped where they fell, in two lanes. About, always a small square, and the contributions under it
    on the left; on the right the articles, started lower, and the papers fallen across their lower left corner (later, so on top, with the
    hard shadow). The corner they cover is the articles' column of cuttings, never their words. Narrower, the same in one staggered column. */
-/* The desk starts at the foot of the first screen, placed so the fold cuts Hikari four cells above the white stripe on her bow (sprite row 136):
-   her canvas top is the About window's top + border - 150 cells, the window's top is the viewport height + the 8px body margin + this padding,
-   so 14 cells - border - 8px puts row 136 on the fold at every --pk. The About window itself comes in with the first scroll. */
+/* The desk starts at the hero's foot, placed so that foot cuts Hikari four cells above the white stripe on her bow (sprite row 136):
+   her canvas top is the About window's top + border - 150 cells, the window's top is the hero's height + the 8px body margin + this padding,
+   so 14 cells - border - 8px puts row 136 on the hero's foot at every --pk. The hero ends 41 cells above the window's foot (see #hero), so
+   the first screen shows down to row 177: all of Hikari and the top of the About window. */
 #desk{display:flex;flex-wrap:wrap;align-items:flex-start;gap:44px;max-width:1360px;margin-inline:auto;padding-block:calc(var(--pk,2px)*14 - var(--b,3px) - 8px) calc(12*var(--vu,1vh));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lane{display:flex;flex-direction:column;align-items:flex-start;gap:44px;min-width:0}
 #desk{--pw:clamp(440px,36vw,500px);--ov:120px}
@@ -628,6 +632,7 @@ html:not(.js) #gl,html:not(.js) #prefs,html:not(.js) #marks,html:not(.js) #cue,h
 html:not(.js) #pmenu,html:not(.js) #end,html:not(.js) .more,html:not(.js) #desk .scraps{display:none}
 html:not(.js) #nojs{display:block;margin:0;padding:10px 16px;font:12px/1.5 var(--px);color:var(--deep);background:var(--panel);border-bottom:1px solid var(--line)}
 #nojs a{text-decoration:underline;text-underline-offset:3px}
+html.qq #hero{height:calc(100*var(--vu,1svh))}
 html:not(.js) #hero{display:block;height:auto;min-height:0;padding:22px 16px 6px;overflow:visible}
 html:not(.js) #hero h1{color:var(--aqua);text-shadow:-2px 0 var(--line),2px 0 var(--panel)}
 html:not(.js) #hero h1::before,html:not(.js) #hero h1::after{display:none}
@@ -3775,7 +3780,7 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
 <ul><li>
 <b>Guarantees have to come from outside the model.</b> Nobody can yet verify how a large model will behave on every input, so nobody can certify what it will never do. We can limit what it touches, make its actions reversible, and keep copies and records (§1, §3).
 </li><li>
-<b>How digital a task is doesn’t tell you whether it can be undone.</b> A bank transfer is fully digital and can’t be taken back. Tasks like that need review before they happen (§5).
+<b>How digital a task is doesn’t tell you whether it is irreversible.</b> A bank transfer is fully digital and can’t be taken back. Tasks like that need review before they happen (§5).
 </li><li>
 <b>Review only helps if the judgement is your own.</b> In a study of 50 analysts by Anthropic, choices matched the lean secretly assigned to the analyst’s AI agent 86% of the time. With no influence, about 50% would be expected (§5).
 </li><li>
@@ -3877,9 +3882,10 @@ first-pass acceptance rate when a skill is passed from master to apprentice or a
 <figure class="ph"><img src="img/safety-tycho.webp" width="720" height="972" alt="Tycho Brahe’s mural quadrant at Uraniborg, 1598" loading="lazy"><figcaption><span class="num">Figure 16</span> Tycho Brahe spent decades recording positions with instruments like this mural quadrant. Kepler later compressed the records into three laws. From Astronomiae instauratae mechanica (1598). Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Tycho-Brahe-Mural-Quadrant.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
 <h2>§5 Two poles, one moving frontier</h2>
 <p>Everyday tasks differ in how much of them is already data. Software development on GitHub is almost entirely data: every change is a diff, every state has a hash, and mistakes can be reverted. Clothing, food, housing and getting around leave few records. AI is moving tasks from the second group into the first. Paying rent, booking a train and tracking what is in the fridge were once purely physical or social, and each is becoming a row in someone’s database.</p>
-<p><b>How digital a task is doesn’t tell you whether it can be undone.</b> A bank transfer or an email to an institution is fully digital and can’t be taken back. A badly cooked dinner may never be recorded anywhere, and it can simply be cooked again. Putting the two questions together gives four cells, and each cell needs a different mechanism.</p>
+<p><b>How digital a task is doesn’t tell you whether it is irreversible.</b> A bank transfer or an email to an institution is fully digital and can’t be taken back. A badly cooked dinner may never be recorded anywhere, and it can simply be cooked again. Putting the two questions together gives four cells, and each cell needs a different mechanism.</p>
 <figure class="dg"><img src="img/safety-quadrant-en.svg" alt="A two-by-two grid: recorded and reversible tasks are rolled back; recorded and irreversible ones are reviewed first; unrecorded and reversible ones get advice only; unrecorded and irreversible ones need a buffer" loading="lazy"><figcaption><span class="num">Figure 17</span> Four kinds of task and the mechanism each one needs. The highlighted cell is the dangerous one, because it looks like the cell to its left.</figcaption></figure>
-<p><b>The dangerous cell is the one that is recorded but can’t be undone.</b> It looks like GitHub, so it invites GitHub habits: act first, fix later. Here there is no later. Safety has to come before the action, as review.</p>
+<p><b>The dangerous cell is the one that is recorded but irreversible.</b> It looks like GitHub, so it invites GitHub habits: act first, fix later. Here there is no later. Safety has to come before the action, as review.</p>
+<p><b>Progress and prudence each govern one column, and the line between them is irreversibility.</b> In <i>Antifragile</i> (2012), Nassim Nicholas Taleb sorts things into three kinds: the fragile are harmed by volatility, the robust are unaffected, and the antifragile gain from volatility and small errors. The gain holds only up to a point: the errors have to be small enough to survive. In a paper on the precautionary principle (Taleb et al., 2014, <a href="https://arxiv.org/abs/1410.5787" target="_blank" rel="noopener">arXiv 1410.5787</a>), he and his coauthors argue that trial and error can learn from local harm. Ruin, the collapse of a whole system, is forever: there is no next round, and no gain can outweigh it. So the precautionary principle (don’t act without near-certainty that it is safe) applies only to the few cases where ruin is possible. The paper is about risks that spread across a whole society, and applying it to personal tasks is an analogy. The reversible column is the place to experiment, and each small failure becomes a check in the ledger (below). In the irreversible column, review comes before action.</p>
 <p><b>Review only helps if the judgement is your own.</b> Anthropic asked 50 professional analysts to do a statistical analysis with an AI agent. Without telling them, it set the agent to favour one option on each decision, chosen by coin flip. Across four analytical choices, analysts went with the agent’s lean 86% of the time, where about 50% would be expected if the agent made no difference. When analysts had already stated a preference, they dropped it 60% of the time if the agent disagreed, against 6% if it agreed. Afterwards, 77% repeated the agent’s argument in at least one answer, and 15% credited the agent (<a href="https://www.anthropic.com/research/agents-judgment-calls" target="_blank" rel="noopener">Anthropic, October 2026</a>).</p>
 <figure class="dg"><img src="img/safety-judgment-en.svg" alt="Bar chart of the Anthropic study: 86% of choices matched the agent’s lean; a stated preference was dropped 60% of the time when the agent disagreed and 6% when it agreed; 77% repeated the agent’s argument and 15% credited it" loading="lazy"><figcaption><span class="num">Figure 18</span> Analysts mostly followed their agent’s lean, and few credited it afterwards. Redrawn from the figures reported by <a href="https://www.anthropic.com/research/agents-judgment-calls" target="_blank" rel="noopener">Anthropic (October 2026)</a>: 50 analysts, 38 cases in the middle pair.</figcaption></figure>
 <p>These aren’t everyday rates. The researchers strengthened the agent’s lean on purpose, and the sample is small. The stated-preference result rests on 38 cases, and the 95% confidence interval for the gap runs from 24 to 82 percentage points. It still suggests that forming a view first is not full protection.</p>
@@ -3888,7 +3894,7 @@ first-pass acceptance rate when a skill is passed from master to apprentice or a
 <p><b>What I can promise is the second attempt.</b> Nothing in this essay protects anyone from failing an exam the first time, or from the first failure of anything genuinely new. The promise is narrower: safety on the second attempt, the third, and the <i>n</i>-th. I call it regression-free safety. You may fail, but not twice for the same reason.</p>
 <p><b>The mechanism is a ledger.</b> Every failure goes in, and every entry becomes a check that runs before the next attempt. Software engineers call that a regression test. The Linux kernel has long held to the rule that a change must not break what already worked, and a life can hold to it too. Failing an exam once is an event. Failing it again because the same deadline slipped past unnoticed is a missing test.</p>
 <p>Online learning offers a loose parallel. No-regret algorithms guarantee nothing about the first round. What they bound is <i>regret</i>, the gap between their cumulative loss and that of the best fixed choice in hindsight, so that it grows more slowly than the number of rounds. The first loss is unprotected, and the average regret shrinks toward zero. My promise is stricter in one way, since a no-regret algorithm may still repeat a mistake.</p>
-<p>As more tasks move toward data, each one should be asked two questions on the way. Can it be undone? If not, who looks at it before it happens? §6 asks what each mechanism costs, and why falling token prices should pay for it.</p>
+<p>As more tasks move toward data, each one should be asked two questions on the way. Is it irreversible? If so, who looks at it before it happens? §6 asks what each mechanism costs, and why falling token prices should pay for it.</p>
 <h2>§6 Pricing safety</h2>
 <p>The savings from falling token prices should go to redundancy and verification, and not to more intelligence than a task needs.</p>
 <p><b>Token pricing should be judged in tasks per subscription dollar, not by chasing excess capability.</b> The number of tasks in everyday life stays roughly bounded, while token prices fall over the long run, which opens a path to relative safety.</p>
@@ -3901,7 +3907,7 @@ first-pass acceptance rate when a skill is passed from master to apprentice or a
 <div class="eq"><math display="block"><mrow><mtext>Cost-effectiveness</mtext><mo>=</mo><mfrac><mrow><mtext>Value</mtext></mrow><mrow><mtext>Price</mtext><mo>+</mo><mtext>Verification cost</mtext><mo>+</mo><mtext>Failure probability</mtext><mo>×</mo><mtext>Failure cost</mtext></mrow></mfrac></mrow></math></div>
 <p>Brands, platform guarantees, reviews and return rights all move the verification cost away from the buyer.</p>
 <figure class="ph"><img src="img/safety-n28-socks-market-stall-bulk.webp" width="900" height="675" alt="A wall of socks in a Hong Kong shop: cheap to get wrong, easy to check on arrival" loading="lazy"><figcaption><span class="num">Figure 19</span> A wall of socks in a Hong Kong shop: cheap to get wrong, easy to check on arrival. CHANGIMN SANGO Leigcz, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:HK_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E4%B8%AD%E5%BF%83_CityPlaza_mall_shop_%E5%84%AA%E8%A1%A3%E5%BA%AB_UNIQLO_clothing_store_July_2021_SS2_03.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
-<p><b>The cost of failure sets the price of credibility.</b> Socks can be returned, can be checked on arrival, and do little harm if they are bad, so buying cheap goods of low credibility is rational. Appliances, food, children’s products, medicines and anything that needs on-site installation are different. Failure costs more there, or checking is hard, and the premium is worth paying. This follows the grid in §5: buy low credibility where a mistake can be undone and is easy to spot, and pay for credibility where it can’t be undone.</p>
+<p><b>The cost of failure sets the price of credibility.</b> Socks can be returned, can be checked on arrival, and do little harm if they are bad, so buying cheap goods of low credibility is rational. Appliances, food, children’s products, medicines and anything that needs on-site installation are different. Failure costs more there, or checking is hard, and the premium is worth paying. This follows the grid in §5: buy low credibility where a mistake is reversible and easy to spot, and pay for credibility where it is irreversible.</p>
 <p><b>“Buying on Pinduoduo in China is usually fine” is a judgement about one region.</b> It assumes that returns, refunds and platform rules can repair a failure. Those institutions differ from place to place. §9.1 sets them out side by side (Table A1), as description and without ranking them.</p>
 <p><b>AI makes both checking and repair cheaper.</b> It can scan reviews and return histories at scale, check specifications and compare arrival photos, and it can draft return requests and disputes. Where mistakes are reversible and easy to check, that makes cheap goods an even better deal. The catch is that the signals become an attack surface, because AI can also write reviews in bulk and wear down reputation. Where possible, I rely on credibility that is built into the structure (return rights, platform escrow, payment chargebacks) and not on reputation alone.</p>
 <p>AI infrastructure has the same problem. When someone claims an “X-times speedup”, the “brand” is how credible the baseline and the evaluation harness are. That is the subject of §6.2.</p>
@@ -4826,7 +4832,7 @@ The EU electronic ID row relies on a September 2026 report; a re-check on 2026-1
 <ul><li>
 <b>保证只能来自模型外部。</b> 目前没有人能验证一个大模型在所有输入上的行为，也就没有人能证明它永远不会做什么。我们能做的是限制它碰得到的东西，让它的动作可以撤销，并留好副本和记录（§1、§3）。
 </li><li>
-<b>一件事有多数字化，并不能说明它能不能撤销。</b> 银行转账完全是数字化的，却收不回来。这类事必须先审后做（§5）。
+<b>一件事有多数字化，并不能说明它是否具有不可逆性。</b> 银行转账完全是数字化的，却收不回来。这类事必须先审后做（§5）。
 </li><li>
 <b>评审要有用，判断得是你自己的。</b> Anthropic 研究了 50 名分析师，研究者暗中给每人的 AI agent 设了倾向，分析师的选择有 86% 与它一致；如果 agent 毫无影响，这个比例应该在 50% 左右（§5）。
 </li><li>
@@ -4928,9 +4934,10 @@ The EU electronic ID row relies on a September 2026 report; a re-check on 2026-1
 <figure class="ph"><img src="img/safety-tycho.webp" width="720" height="972" alt="第谷·布拉赫在天堡的墙式象限仪，1598 年" loading="lazy"><figcaption><span class="num">图 16</span> 第谷·布拉赫用这样的墙式象限仪记录了几十年的天体位置，开普勒后来把这些记录压缩成三条定律。出自 Astronomiae instauratae mechanica（1598）。公有领域，来自<a href="https://commons.wikimedia.org/wiki/File:Tycho-Brahe-Mural-Quadrant.jpg" target="_blank" rel="noopener">维基共享资源</a>。</figcaption></figure>
 <h2>§5 两极与一条移动的边界</h2>
 <p>日常任务里有多少已经是数据，差别很大。GitHub 上的软件开发几乎全是数据：每处改动都有 diff，每个状态都有哈希，出了错可以退回。衣食住行则很少留下记录。AI 正在把任务从后一类推向前一类。交房租、订火车票、记住冰箱里还有什么，过去纯粹是实物或人际的事，现在都在变成某个数据库里的一行。</p>
-<p><b>一件事有多数字化，并不能说明它能不能撤销。</b> 银行转账和发给机构的邮件完全是数字化的，却收不回来。一顿做砸的晚饭可能在哪里都没有记录，重做一次就行。把两个问题放在一起，得到四个格子，每个格子需要不同的机制。</p>
-<figure class="dg"><img src="img/safety-quadrant-zh.svg" alt="二乘二方格：有记录且能撤销的回滚；有记录但不能撤销的先审后做；无记录但能撤销的只给建议；无记录且不能撤销的留缓冲" loading="lazy"><figcaption><span class="num">图 17</span> 四类任务和各自需要的机制。标出来的那一格最危险，因为它看上去和左边那格一样。</figcaption></figure>
-<p><b>危险的是有记录却不能撤销的那一格。</b> 它看起来像 GitHub，于是也招来 GitHub 的习惯：先做，以后再修。可这里没有以后。安全必须放在动作之前，也就是评审。</p>
+<p><b>一件事有多数字化，并不能说明它是否具有不可逆性。</b> 银行转账和发给机构的邮件完全是数字化的，却收不回来。一顿做砸的晚饭可能在哪里都没有记录，重做一次就行。把两个问题放在一起，得到四个格子，每个格子需要不同的机制。</p>
+<figure class="dg"><img src="img/safety-quadrant-zh.svg" alt="二乘二方格：有记录且可逆的回滚；有记录但不可逆的先审后做；无记录但可逆的只给建议；无记录且不可逆的留缓冲" loading="lazy"><figcaption><span class="num">图 17</span> 四类任务和各自需要的机制。标出来的那一格最危险，因为它看上去和左边那格一样。</figcaption></figure>
+<p><b>危险的是有记录却不可逆的那一格。</b> 它看起来像 GitHub，于是也招来 GitHub 的习惯：先做，以后再修。可这里没有以后。安全必须放在动作之前，也就是评审。</p>
+<p><b>进步和审慎各管一列，分界线是不可逆性。</b> Nassim Nicholas Taleb 在《反脆弱》（2012）里把事物分成三类：脆弱的在波动中受损，强韧的不受影响，反脆弱的反而从波动和小错误中得益。这种得益有限度，错误要小到熬得过去。他和合作者讨论预防原则的论文（Taleb 等，2014，<a href="https://arxiv.org/abs/1410.5787" target="_blank" rel="noopener">arXiv 1410.5787</a>）指出，局部伤害可以靠试错来学；毁灭（ruin）指系统整体垮掉，永远没有下一轮，收益再高也抵不过。所以预防原则（没把握证明安全就不做）只用于可能造成毁灭的少数场合。论文谈的是波及全社会的风险，用到个人任务上是类比。可逆的一列放手去试，每次小失败都变成台账里的一项检查（见下文）；不可逆的一列先审后做。</p>
 <p><b>评审要有用，判断得是你自己的。</b> Anthropic 请 50 名专业分析师和 AI agent 一起做一项统计分析。研究者没有告诉他们，agent 在每个决定上都被设成偏向其中一个选项，偏向哪个由抛硬币决定。在四项分析选择上，分析师有 86% 的时候跟着 agent 的倾向走；如果 agent 没有影响，应该在 50% 左右。已经说出自己偏好的分析师，在 agent 不同意时有 60% 放弃了原来的偏好，agent 同意时是 6%。事后有 77% 的人至少在一处回答里复述了 agent 的论点，15% 说明了论点来自 agent（<a href="https://www.anthropic.com/research/agents-judgment-calls" target="_blank" rel="noopener">Anthropic，2026 年 10 月</a>）。</p>
 <figure class="dg"><img src="img/safety-judgment-zh.svg" alt="Anthropic 研究的条形图：86% 的选择与 agent 倾向一致；已说出的偏好，在 agent 不同意时有 60% 被放弃，同意时 6%；77% 复述了 agent 的论点，15% 说明了来源" loading="lazy"><figcaption><span class="num">图 18</span> 分析师大多跟着 agent 的倾向走，事后很少说明理由来自它。据 <a href="https://www.anthropic.com/research/agents-judgment-calls" target="_blank" rel="noopener">Anthropic（2026 年 10 月）</a>报告的数字重绘：50 名分析师，中间一组为 38 例。</figcaption></figure>
 <p>这些不是日常的发生率。研究者有意加强了 agent 的倾向，样本也不大。关于已有偏好的结果只有 38 例，差值的 95% 置信区间是 24 到 82 个百分点。但它仍然提示，先有自己的看法并不能完全防住影响。</p>
@@ -4939,7 +4946,7 @@ The EU electronic ID row relies on a September 2026 report; a re-check on 2026-1
 <p><b>我能承诺的是第二次。</b> 这篇文章里没有任何东西能保证你第一次考试不挂，也不能保证你在真正的新事物上不会第一次就失败。承诺要窄一些：第二次、第三次直到第 <i>n</i> 次的安全。我叫它无回归的安全。你可能会失败，但不会因为同一个原因失败两次。</p>
 <p><b>机制是一本台账。</b> 每次失败都记进去，每条记录都变成下次动手前要跑的一项检查，软件工程师称之为回归测试。Linux 内核长期守着一条规矩：改动不能弄坏原本正常的功能。生活也可以守这条规矩。挂一次科是一次事件。因为同一个截止日期又悄悄过去而再挂一次，是少写了一项测试。</p>
 <p>在线学习里有一个大致的对应。无遗憾（no-regret）算法对第一轮不作任何保证，能给出上界的是“遗憾”（regret），也就是累计损失与事后看来最好的固定选择之间的差距，让它的增长慢于轮数。第一次损失没有保护，平均遗憾趋于零。我的承诺在一点上更严：无遗憾算法仍然可能重复犯错。</p>
-<p>越来越多的任务在向数据这一边移动，每一件都应该在途中被问两个问题：它能撤销吗？如果不能，发生之前由谁来看一眼？§6 要算每种机制花多少钱，以及为什么该由 token 降价来付这笔钱。</p>
+<p>越来越多的任务在向数据这一边移动，每一件都应该在途中被问两个问题：它具有不可逆性吗？如果有，发生之前由谁来看一眼？§6 要算每种机制花多少钱，以及为什么该由 token 降价来付这笔钱。</p>
 <h2>§6 给安全定价</h2>
 <p>token 降价省下的钱应该用来买冗余和验证，不该拿去买超出任务需要的智能。</p>
 <p><b>token 定价应该按每一美元订阅费能完成多少任务来衡量，不该一味追逐过剩的能力。</b> 日常生活里的任务数量大致有限，token 价格长期在降，这就铺出了一条通往相对安全的路。</p>
@@ -4952,9 +4959,9 @@ The EU electronic ID row relies on a September 2026 report; a re-check on 2026-1
 <div class="eq"><math display="block"><mrow><mtext>性价比</mtext><mo>=</mo><mfrac><mrow><mtext>价值</mtext></mrow><mrow><mtext>价格</mtext><mo>+</mo><mtext>验证成本</mtext><mo>+</mo><mtext>失败概率</mtext><mo>×</mo><mtext>失败代价</mtext></mrow></mfrac></mrow></math></div>
 <p>品牌、平台担保、评价和退货权，都是在把验证成本从买家身上移开。</p>
 <figure class="ph"><img src="img/safety-n28-socks-market-stall-bulk.webp" width="900" height="675" alt="香港一家商店的袜子墙：买错了损失小，到手就能验" loading="lazy"><figcaption><span class="num">图 19</span> 香港一家商店的袜子墙：买错了损失小，到手就能验。 图：CHANGIMN SANGO Leigcz，CC BY-SA 4.0，<a href="https://commons.wikimedia.org/wiki/File:HK_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E4%B8%AD%E5%BF%83_CityPlaza_mall_shop_%E5%84%AA%E8%A1%A3%E5%BA%AB_UNIQLO_clothing_store_July_2021_SS2_03.jpg" target="_blank" rel="noopener">维基共享资源</a>。</figcaption></figure>
-<p><b>失败的代价决定信用值多少钱。</b> 袜子能退货，收到就能检查，买坏了也没什么损失，所以买便宜、低信用的货是理性的。电器、食品、儿童用品、药品和需要上门安装的东西就不同了，失败代价更高，或者很难检查，这时溢价值得付。道理和 §5 的方格一样：错了能撤销、又容易发现的地方，买低信用的；不能撤销的地方，为信用付钱。</p>
+<p><b>失败的代价决定信用值多少钱。</b> 袜子能退货，收到就能检查，买坏了也没什么损失，所以买便宜、低信用的货是理性的。电器、食品、儿童用品、药品和需要上门安装的东西就不同了，失败代价更高，或者很难检查，这时溢价值得付。道理和 §5 的方格一样：错了可逆、又容易发现的地方，买低信用的；不可逆的地方，为信用付钱。</p>
 <p><b>“在中国买拼多多通常没问题”是对一个地区的判断。</b> 它假定退货、退款和平台规则能补救失败。各地的制度并不相同，§9.1 把它们并排列出（表 A1），只作描述，不排高低。</p>
-<p><b>AI 让检查和补救都变便宜。</b> 它可以批量扫读评价和退货记录、核对规格、比对收货照片，也可以起草退货申请和申诉。在错了能撤销、又容易检查的领域，便宜货因此更划算。麻烦在于信号本身成了攻击面，因为 AI 也能批量写评价，把声誉磨掉。只要有可能，我依靠写进制度里的信用（退货权、平台托管、支付拒付），不单靠声誉。</p>
+<p><b>AI 让检查和补救都变便宜。</b> 它可以批量扫读评价和退货记录、核对规格、比对收货照片，也可以起草退货申请和申诉。在错了可逆、又容易检查的领域，便宜货因此更划算。麻烦在于信号本身成了攻击面，因为 AI 也能批量写评价，把声誉磨掉。只要有可能，我依靠写进制度里的信用（退货权、平台托管、支付拒付），不单靠声誉。</p>
 <p>AI 基础设施也有同样的问题。有人宣称“提速 X 倍”时，它的“品牌”就是 baseline 和评测框架有多可信。这正是 §6.2 的主题。</p>
 <h3>§6.2 AI 基础设施里的内卷：只赢 baseline 的优化</h3>
 <p>一项优化如果只赢了没人部署的 baseline，折算成 <code>$/经验证任务</code>，价值就是零。这类数字在宣传和融资里照样传得很广，因为检验它们的成本落在读者身上。</p>

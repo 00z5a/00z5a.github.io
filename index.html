@@ -145,7 +145,10 @@ a{color:inherit}
 #page{position:relative;z-index:1}
 
 /* One word per beat, each set differently; the name stays torn and out of register. */
-#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh) - var(--lift,0px));min-height:480px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
+/* The first screen ends 41 of Hikari's cells short of the window's foot, so it shows all of her and the top of the About window
+   below her (sprite row 177 on the foot, row 136 on the hero's own foot: see #desk). That is what QQ's in-app browser on iOS shows
+   with no lift, as it lays the page out above its toolbar and draws the next 41 rows under it, see-through; so there, none. */
+#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh) - 41*var(--pk,2px));min-height:480px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
 #hero h1{position:relative;margin:0;color:transparent;font:400 40px/1 var(--mc);letter-spacing:0;font-variant-ligatures:none;-webkit-font-smoothing:none}
 #hero.off *,#hero.off h1::before,#hero.off h1::after{animation-play-state:paused}
 /* The page opens on this flash, over a plain ground, while the scene warms up unseen; the scene comes in once it is over.
@@ -182,9 +185,10 @@ html.gone #grade,html.gone #vig{visibility:hidden}
 /* The desk: windows of different sizes, dropped where they fell, in two lanes. About, always a small square, and the contributions under it
    on the left; on the right the articles, started lower, and the papers fallen across their lower left corner (later, so on top, with the
    hard shadow). The corner they cover is the articles' column of cuttings, never their words. Narrower, the same in one staggered column. */
-/* The desk starts at the foot of the first screen, placed so the fold cuts Hikari four cells above the white stripe on her bow (sprite row 136):
-   her canvas top is the About window's top + border - 150 cells, the window's top is the viewport height + the 8px body margin + this padding,
-   so 14 cells - border - 8px puts row 136 on the fold at every --pk. The About window itself comes in with the first scroll. */
+/* The desk starts at the hero's foot, placed so that foot cuts Hikari four cells above the white stripe on her bow (sprite row 136):
+   her canvas top is the About window's top + border - 150 cells, the window's top is the hero's height + the 8px body margin + this padding,
+   so 14 cells - border - 8px puts row 136 on the hero's foot at every --pk. The hero ends 41 cells above the window's foot (see #hero), so
+   the first screen shows down to row 177: all of Hikari and the top of the About window. */
 #desk{display:flex;flex-wrap:wrap;align-items:flex-start;gap:44px;max-width:1360px;margin-inline:auto;padding-block:calc(var(--pk,2px)*14 - var(--b,3px) - 8px) calc(12*var(--vu,1vh));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lane{display:flex;flex-direction:column;align-items:flex-start;gap:44px;min-width:0}
 #desk{--pw:clamp(440px,36vw,500px);--ov:120px}
@@ -635,6 +639,7 @@ html:not(.js) #gl,html:not(.js) #prefs,html:not(.js) #marks,html:not(.js) #cue,h
 html:not(.js) #pmenu,html:not(.js) #end,html:not(.js) .more,html:not(.js) #desk .scraps{display:none}
 html:not(.js) #nojs{display:block;margin:0;padding:10px 16px;font:12px/1.5 var(--px);color:var(--deep);background:var(--panel);border-bottom:1px solid var(--line)}
 #nojs a{text-decoration:underline;text-underline-offset:3px}
+html.qq #hero{height:calc(100*var(--vu,1svh))}
 html:not(.js) #hero{display:block;height:auto;min-height:0;padding:22px 16px 6px;overflow:visible}
 html:not(.js) #hero h1{color:var(--aqua);text-shadow:-2px 0 var(--line),2px 0 var(--panel)}
 html:not(.js) #hero h1::before,html:not(.js) #hero h1::after{display:none}
@@ -681,10 +686,8 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
    and the foot, sized from the viewport, would jump with it at every turn of the scroll. At the top only the first screen shows, so the
    height it settles at there is the one to fit: WeChat brings in its toolbar after the page has loaded, and a height taken before that
    puts the fold, and Hikari's head, under the toolbar. A mouse-driven window follows its height as before.
-   --lift: where the page runs to the screen's bottom edge with no toolbar of the browser's own (X's in-app browser; the edge is
-   known by a bottom safe-area inset, which is 0 above a toolbar), the first screen ends 62px short of it, where it ends above the
-   toolbar in QQ or Safari, so the same part of Hikari shows on the first screen. Taken with --vu, so it does not move mid-scroll. */
-(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;const p=document.createElement('i');p.style.cssText='position:fixed;left:0;bottom:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';r.appendChild(p);let w=-1,h=-1;const f=()=>{if(innerHeight&&(innerWidth!=w||!t.matches||scrollY<=0&&innerHeight!=h)){w=innerWidth;h=innerHeight;r.style.setProperty('--vu',h/100+'px');r.style.setProperty('--lift',(parseFloat(getComputedStyle(p).paddingBottom)>0?62:0)+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
+   On iOS QQ (its in-app browser) the class qq: see #hero. */
+(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;r.classList.toggle('qq',/iP(hone|ad|od)/.test(navigator.userAgent)&&/\bQQ\//.test(navigator.userAgent));let w=-1,h=-1;const f=()=>{if(innerHeight&&(innerWidth!=w||!t.matches||scrollY<=0&&innerHeight!=h)){w=innerWidth;h=innerHeight;r.style.setProperty('--vu',h/100+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
 </script>
 <script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;const u=/^\/article\/\d+\/([a-z]{2})\/?$/.exec(location.pathname);if(u){const k=u[1]=='jp'?'ja':u[1];if(L[k])l=k}if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
 
