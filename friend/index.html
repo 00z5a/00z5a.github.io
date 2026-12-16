@@ -2413,9 +2413,10 @@ function frame(now){
     else if(flashed())intro=Math.min(1,intro+Math.min(dt,1/30)/INTRO);
     dirty=true;
   }
-  /* Even at rest the swing and the motes move, so the scene is drawn on every frame the display shows: 60 fps at 60 Hz, 120 at 120 Hz.
-     Only a display faster than about 160 Hz has frames skipped. The marks move only with the camera, so at rest they are placed again only now and then. */
-  if(!moving&&!dirty&&RM||now-drawn<(moving||dirty?30:82))return;
+  /* Moving (scrolling, the opening slide) the scene is drawn on every frame of a 60 Hz display and on every second one of a 120 Hz display: 60 fps.
+     At rest only the pixel art's own twelve steps a second change, so it is drawn about twelve times a second; a drawn frame in between would be the same picture again.
+     The marks move only with the camera, so at rest they are placed again only now and then. */
+  if(!moving&&!dirty&&RM||now-drawn<(moving||dirty?14:82))return;
   const fresh=moving||dirty;drawn=now;dirty=false;
   /* Adaptive quality while moving (scrolling or the opening slide): resolution steps down rather than frames being dropped, at 60 or 120 Hz alike.
      The step is taken before this frame is drawn: resizing the canvas blanks it, and drawn after, that blank showed as a black frame mid-scroll. */
