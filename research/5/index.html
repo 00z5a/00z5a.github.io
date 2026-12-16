@@ -676,10 +676,12 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
 .pgp a{padding-block:6px;background-clip:content-box}
 }
 </style>
-<script>/* On a touch screen the page's viewport heights (--vu, one hundredth of it) are taken once and again only when the width changes:
-   an in-app browser (QQ, WeChat) hides its own title bar by resizing the page, and the hero, the desk's margins and the foot,
-   sized from the viewport, would jump with it at every turn of the scroll. A mouse-driven window follows its height as before. */
-(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;let w=-1;const f=()=>{if(innerHeight&&(innerWidth!=w||!t.matches)){w=innerWidth;r.style.setProperty('--vu',innerHeight/100+'px')}};f();addEventListener('resize',f)})();
+<script>/* On a touch screen the page's viewport heights (--vu, one hundredth of it) are taken again only when the width changes, or while the
+   page is at its very top: an in-app browser (QQ, WeChat) hides its own title bar by resizing the page, and the hero, the desk's margins
+   and the foot, sized from the viewport, would jump with it at every turn of the scroll. At the top only the first screen shows, so the
+   height it settles at there is the one to fit: WeChat brings in its toolbar after the page has loaded, and a height taken before that
+   puts the fold, and Hikari's head, under the toolbar. A mouse-driven window follows its height as before. */
+(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;let w=-1,h=-1;const f=()=>{if(innerHeight&&(innerWidth!=w||!t.matches||scrollY<=0&&innerHeight!=h)){w=innerWidth;h=innerHeight;r.style.setProperty('--vu',h/100+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
 </script>
 <script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;const u=/^\/article\/\d+\/([a-z]{2})\/?$/.exec(location.pathname);if(u){const k=u[1]=='jp'?'ja':u[1];if(L[k])l=k}if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
 
