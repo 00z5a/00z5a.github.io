@@ -175,7 +175,9 @@ html.gone #grade,html.gone #vig{visibility:hidden}
 /* The desk: windows of different sizes, dropped where they fell, in two lanes. About, always a small square, and the contributions under it
    on the left; on the right the articles, started lower, and the papers fallen across their lower left corner (later, so on top, with the
    hard shadow). The corner they cover is the articles' column of cuttings, never their words. Narrower, the same in one staggered column. */
-#desk{display:flex;flex-wrap:wrap;align-items:flex-start;gap:44px;max-width:1360px;margin-inline:auto;padding-block:calc(10*var(--vu,1vh)) calc(12*var(--vu,1vh));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* The desk starts right at the foot of the first screen: About Me, the top window, lies just below the fold, so Hikari on its bar stands up from
+   the bottom edge of the opening view (head at about three fifths of the height) and the window itself comes in with the first scroll. */
+#desk{display:flex;flex-wrap:wrap;align-items:flex-start;gap:44px;max-width:1360px;margin-inline:auto;padding-block:0 calc(12*var(--vu,1vh));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lane{display:flex;flex-direction:column;align-items:flex-start;gap:44px;min-width:0}
 #desk{--pw:clamp(440px,36vw,500px);--ov:120px}
 /* The left lane is as wide as the contributions; sized from its children, the about text would stretch it to its longest line. */
@@ -566,7 +568,7 @@ html.post #pmenu{padding-right:calc(max(8px,env(safe-area-inset-right,0px)) + 80
 #top.on{opacity:1;visibility:visible;transition:opacity .9s ease .7s,visibility 0s linear 0s}
 
 @media (max-width:1179px){
-  #desk{--pw:min(500px,64%);flex-direction:column;align-items:stretch;gap:52px;padding-block:calc(8*var(--vu,1vh)) calc(12*var(--vu,1vh));max-width:760px}
+  #desk{--pw:min(500px,64%);flex-direction:column;align-items:stretch;gap:52px;padding-block:0 calc(12*var(--vu,1vh));max-width:760px}
   .lane{display:contents}
   #about{order:1}
   #articles{order:2;width:min(440px,calc(100% - var(--pw) + var(--ov)));min-height:0;margin:0 0 0 calc(var(--pw) - var(--ov))}
