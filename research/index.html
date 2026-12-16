@@ -2382,7 +2382,7 @@ const foot=()=>{
   FOOT.set(Math.round(cur*64),t);setTint(t);
 };
 /* Time-based damping, so the path feels identical at 60, 90 and 120 Hz. */
-let cur=Math.min(1,sy/maxScroll),last=0,tAcc=0,drawn=-1e9,rest=0,base=1e9,acc=0,n=0,step=0,late=0,bad=0,was=1e9,probe=0;
+let cur=Math.min(1,sy/maxScroll),last=0,tAcc=0,drawn=-1e9,rest=0,base=1e9,acc=0,n=0,step=0,late=0,bad=0,was=1e9,probe=0,div=1;
 /* Faint i marks over the four real buildings, each a link to its page, placed with the scene's own camera. The Church of the Light's sits on its end wall, above the cross: over the roof it would always lie under the papers.
    Hidden when behind the eye, off screen, too near, under a window, or once the eye is inside the Church of the Light, whose walls would hide them. */
 const MK=[['girona',[-36,46,-51]]].map(([k,p])=>[document.querySelector(`#marks [data-b="${k}"]`),p]);
@@ -2414,20 +2414,27 @@ function frame(now){
     else if(flashed())intro=Math.min(1,intro+Math.min(dt,1/30)/INTRO);
     dirty=true;
   }
-  /* Moving (scrolling, the opening slide) the scene is drawn on every frame of a 60 Hz display and on every second one of a 120 Hz display: 60 fps.
-     At rest only the pixel art's own twelve steps a second change, so it is drawn about twelve times a second; a drawn frame in between would be the same picture again.
-     The marks move only with the camera, so at rest they are placed again only now and then. */
-  if(!moving&&!dirty&&RM||now-drawn<(moving||dirty?14:82))return;
-  const fresh=moving||dirty;drawn=now;dirty=false;
-  /* Adaptive quality while moving (scrolling or the opening slide): resolution steps down rather than frames being dropped, at 60 or 120 Hz alike.
+  /* Moving (scrolling, the opening slide) the scene is drawn on every frame the display gives, at whatever rate it runs: 60, 120, 144, 240 Hz.
+     When the device cannot draw that fast, it is drawn on every second, third or fourth frame instead (div), so frames stay evenly spaced,
+     never below 60 a second. At rest only the pixel art's own twelve steps a second change, so it is drawn about twelve times a second;
+     a drawn frame in between would be the same picture again. The marks move only with the camera, so at rest they are placed again only now and then. */
+  if(!moving&&!dirty&&(RM||now-drawn<82))return;
+  const T=base*div;if((moving||dirty)&&now-drawn<T-base/2)return;
+  const fresh=moving||dirty,gap=now-drawn;drawn=now;dirty=false;
+  /* Adaptive quality while moving (scrolling or the opening slide): first the resolution steps down, then, if frames still come late on a display
+     faster than 60 Hz, the scene is drawn on one frame fewer in each run (div). Lateness is measured between drawn frames, against the goal T.
      The step is taken before this frame is drawn: resizing the canvas blanks it, and drawn after, that blank showed as a black frame mid-scroll. */
   if(moving||intro<1&&warm>=3){
-    acc+=ms;n++;if(ms>base*1.5)late++;
-    if(n==45){const avg=acc/n,l=late;acc=0;n=0;late=0;
-      /* The average lets two frames in five come late; at 60 Hz that is left as it was. At 90 Hz and more, six late frames in the 45, two windows
-         running, step down as well, and go on doing so only while the step before brought fewer: what resolution does not cure is left alone. */
-      bad=base<12&&l>=6&&l<was?bad+1:0;
-      if((avg>base*1.4||bad==2)&&base<40&&scale>.9){if(bad==2){was=l;bad=0}scale=Math.max(.9,scale*.82);fit(true);step++}
+    if(gap<50){acc+=gap;n++;if(gap>T*1.5)late++}
+    if(n>=45&&acc>=500){const avg=acc/n,l=late;acc=0;n=0;late=0;
+      /* The average lets two frames in five come late; at 60 Hz that is left as it was. Faster than that, six late frames in a window, two windows
+         running, step down as well, and go on doing so only while the step before brought fewer: what a step does not cure is left alone. */
+      bad=T<12&&l>=6&&l<was?bad+1:0;
+      if((avg>T*1.4||bad==2)&&T<40){
+        if(bad==2){was=l;bad=0}
+        if(scale>.9){scale=Math.max(.9,scale*.82);fit(true);step++}
+        else if(base*(div+1)<17.5)div++;
+      }
     }
   }
   const e=camera(cur,cv.width,cv.height),time=RM?+STILL||0:tAcc;
