@@ -92,10 +92,6 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--void:#000;--ivory:#f2fbff;--fg:var(--aqua);--fga:60%;--vig:rgba(0,8,34,.46);--sh1:rgba(0,0,0,.55);--sh2:rgba(0,0,0,.4);--dockfg:#fff;--docksh:rgba(0,8,40,.62);color-scheme:dark}}
 :root[data-theme=dark]{--void:#000;--ivory:#f2fbff;--fg:var(--aqua);--fga:60%;--vig:rgba(0,8,34,.46);--sh1:rgba(0,0,0,.55);--sh2:rgba(0,0,0,.4);--dockfg:#fff;--docksh:rgba(0,8,40,.62);color-scheme:dark}
 html{background:var(--void)}
-/* While the scene shows, the page ground under it is the colour the scene has at its foot (set from the frame, --gbg): a phone's toolbar
-   sliding away, or Safari's bar floating over the bottom, then uncovers that colour rather than a black or white strip. */
-html.glon:not(.post):not(.dir){background:var(--gbg,var(--void))}
-html.glon:not(.post):not(.dir) body{background:transparent}
 /* A Japanese page sets its pixel type in the Japanese cut, so kanji take their Japanese forms. */
 /* Monocraft lacks ế and ệ; these two are drawn from its own ê, acute and full stop, so "Tiếng Việt" in the language menu is wholly Monocraft. */
 @font-face{font-family:MCP;src:url(data:font/woff2;base64,d09GMk9UVE8AAAHEAAkAAAAAA1AAAAGAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYIeBmAAPAE2AiQDCAQGBWwHIButAiA+DU+GhE/rJMecj0SWNBPqTVFI0MKNFWGLN/MjeIeLDf757rX7ZialFfxAObFQsGkoQgFuFSULtmJLiymdMHa39UABe+KBRZy6bWJMJkOzWQzv53g5iIejJZkFYfBucDCM49a02ACw4YSDLjiVGsfxCfEm20JDbrWSYYe5+ekIGTYZHaEsn/eW7gMOcDac8BA7b+plZbdgOrHQex4lGCVyGmTuck1WGk20uZe3bcQVRdFexyVYLxlS5N1qxWGUx5/4S1tNl8/uPPafWF5Pn7KiYKI8yUqX1hQrHUE2VeLEjX/ia3IlVe4a7f5TLXUD1REmL/cp+dXg//LpVvYqUYPrn3M0eP4iwF7sDY31KNj+ageOS5rQOZ36qyenb2uGb8HAtlmLtnR48JdiSBoSXOZzIQBAQNjBGVudg9a1AX++L/VXN8QsA1Fw94scpoYXKLgDwBAscFoCQCJAAIyACEsTQvL2cWnEea/A/A3rq6NzhxOBqYuYYVqejYXMAQA=) format("woff2");font-display:swap;size-adjust:75%;unicode-range:U+1EBF,U+1EC7}
@@ -2377,24 +2373,6 @@ fit(true);measure();
 addEventListener('theme',()=>{gl.clearColor(THM.K[0],THM.K[1],THM.K[2],1);dirty=true});
 
 
-/* The colour at the scene's foot, for the page ground under it (see --gbg), on touch screens only, where toolbars come and go. One row of
-   the frame just drawn: the first the canvas box does not show (the buffer is as tall as the largest viewport), so what a sliding toolbar
-   would uncover; averaged across, and darkened as the vignette darkens the foot. Reading the frame back waits for the GPU, so it is done
-   only when the scene has come to rest, never while it moves: each reading is kept by scroll position, and while moving the nearest kept
-   one is used. (Kept per theme and buffer width.) */
-const TOUCH=matchMedia('(pointer:coarse)').matches,FOOT=new Map();let tinted=-1e9,tint='',footW=0,still=0;
-addEventListener('theme',()=>FOOT.clear());
-const setTint=t=>{if(t&&t!=tint){tint=t;root.style.setProperty('--gbg',t)}};
-const footNear=()=>{const b=Math.round(cur*64);for(let d=0;d<=64;d++){const t=FOOT.get(b-d)||FOOT.get(b+d);if(t)return t}};
-const foot=()=>{
-  if(footW!=cv.width){FOOT.clear();footW=cv.width}
-  const W=cv.width,shown=Math.round(cv.clientHeight*W/Math.max(1,cv.clientWidth)),y=Math.max(0,Math.min(cv.height-1,cv.height-shown-1)),px=new Uint8Array(W*4);
-  gl.readPixels(0,y,W,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
-  let r=0,g=0,b=0,k=0;for(let i=0;i<W;i+=4){r+=px[i*4];g+=px[i*4+1];b+=px[i*4+2];k++}
-  const v=(getComputedStyle(root).getPropertyValue('--vig').match(/[\d.]+/g)||[0,0,0,0]).map(Number),a=(v[3]||0)*.6;
-  const c=[r,g,b].map((x,i)=>Math.round(x/k*(1-a)+v[i]*a)),t=`rgb(${c})`;
-  FOOT.set(Math.round(cur*64),t);setTint(t);
-};
 /* Time-based damping, so the path feels identical at 60, 90 and 120 Hz. */
 let cur=Math.min(1,sy/maxScroll),last=0,tAcc=0,drawn=-1e9,rest=0,base=1e9,acc=0,n=0,step=0,late=0,bad=0,was=1e9,probe=0,div=1;
 /* Faint i marks over the four real buildings, each a link to its page, placed with the scene's own camera. The Church of the Light's sits on its end wall, above the cross: over the roof it would always lie under the papers.
@@ -2454,7 +2432,6 @@ function frame(now){
   const e=camera(cur,cv.width,cv.height),time=RM?+STILL||0:tAcc;
   if(fresh||++rest%8==0)placeMarks();
   PIX.frame(M,e,Math.floor(time*12)/12);
-  if(TOUCH&&glon){if(moving){still=0;setTint(footNear())}else if(++still==12||now-tinted>4000){foot();tinted=now}}
   if(!glon&&(intro>=1||warm>=3&&flashed())){glon=true;root.classList.add('glon')}
 }
 requestAnimationFrame(frame);

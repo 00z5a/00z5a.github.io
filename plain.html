@@ -85,10 +85,6 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--void:#000;--ivory:#f2fbff;--fg:var(--aqua);--fga:60%;--vig:rgba(0,8,34,.46);--sh1:rgba(0,0,0,.55);--sh2:rgba(0,0,0,.4);--dockfg:#fff;--docksh:rgba(0,8,40,.62);color-scheme:dark}}
 :root[data-theme=dark]{--void:#000;--ivory:#f2fbff;--fg:var(--aqua);--fga:60%;--vig:rgba(0,8,34,.46);--sh1:rgba(0,0,0,.55);--sh2:rgba(0,0,0,.4);--dockfg:#fff;--docksh:rgba(0,8,40,.62);color-scheme:dark}
 html{background:var(--void)}
-/* While the scene shows, the page ground under it is the colour the scene has at its foot (set from the frame, --gbg): a phone's toolbar
-   sliding away, or Safari's bar floating over the bottom, then uncovers that colour rather than a black or white strip. */
-html.glon:not(.post):not(.dir){background:var(--gbg,var(--void))}
-html.glon:not(.post):not(.dir) body{background:transparent}
 /* A Japanese page sets its pixel type in the Japanese cut, so kanji take their Japanese forms. */
 /* Monocraft lacks ế and ệ; these two are drawn from its own ê, acute and full stop, so "Tiếng Việt" in the language menu is wholly Monocraft. */
 @font-face{font-family:MCP;src:url(data:font/woff2;base64,d09GMk9UVE8AAAHEAAkAAAAAA1AAAAGAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYIeBmAAPAE2AiQDCAQGBWwHIButAiA+DU+GhE/rJMecj0SWNBPqTVFI0MKNFWGLN/MjeIeLDf757rX7ZialFfxAObFQsGkoQgFuFSULtmJLiymdMHa39UABe+KBRZy6bWJMJkOzWQzv53g5iIejJZkFYfBucDCM49a02ACw4YSDLjiVGsfxCfEm20JDbrWSYYe5+ekIGTYZHaEsn/eW7gMOcDac8BA7b+plZbdgOrHQex4lGCVyGmTuck1WGk20uZe3bcQVRdFexyVYLxlS5N1qxWGUx5/4S1tNl8/uPPafWF5Pn7KiYKI8yUqX1hQrHUE2VeLEjX/ia3IlVe4a7f5TLXUD1REmL/cp+dXg//LpVvYqUYPrn3M0eP4iwF7sDY31KNj+ageOS5rQOZ36qyenb2uGb8HAtlmLtnR48JdiSBoSXOZzIQBAQNjBGVudg9a1AX++L/VXN8QsA1Fw94scpoYXKLgDwBAscFoCQCJAAIyACEsTQvL2cWnEea/A/A3rq6NzhxOBqYuYYVqejYXMAQA=) format("woff2");font-display:swap;size-adjust:75%;unicode-range:U+1EBF,U+1EC7}
