@@ -138,7 +138,7 @@ a{color:inherit}
 #page{position:relative;z-index:1}
 
 /* One word per beat, each set differently; the name stays torn and out of register. */
-#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh));min-height:480px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
+#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh) - var(--lift,0px));min-height:480px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
 #hero h1{position:relative;margin:0;color:transparent;font:400 40px/1 var(--mc);letter-spacing:0;font-variant-ligatures:none;-webkit-font-smoothing:none}
 #hero.off *,#hero.off h1::before,#hero.off h1::after{animation-play-state:paused}
 /* The page opens on this flash, over a plain ground, while the scene warms up unseen; the scene comes in once it is over.

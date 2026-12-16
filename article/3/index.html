@@ -145,7 +145,7 @@ a{color:inherit}
 #page{position:relative;z-index:1}
 
 /* One word per beat, each set differently; the name stays torn and out of register. */
-#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh));min-height:480px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
+#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh) - var(--lift,0px));min-height:480px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
 #hero h1{position:relative;margin:0;color:transparent;font:400 40px/1 var(--mc);letter-spacing:0;font-variant-ligatures:none;-webkit-font-smoothing:none}
 #hero.off *,#hero.off h1::before,#hero.off h1::after{animation-play-state:paused}
 /* The page opens on this flash, over a plain ground, while the scene warms up unseen; the scene comes in once it is over.
@@ -680,8 +680,11 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
    page is at its very top: an in-app browser (QQ, WeChat) hides its own title bar by resizing the page, and the hero, the desk's margins
    and the foot, sized from the viewport, would jump with it at every turn of the scroll. At the top only the first screen shows, so the
    height it settles at there is the one to fit: WeChat brings in its toolbar after the page has loaded, and a height taken before that
-   puts the fold, and Hikari's head, under the toolbar. A mouse-driven window follows its height as before. */
-(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;let w=-1,h=-1;const f=()=>{if(innerHeight&&(innerWidth!=w||!t.matches||scrollY<=0&&innerHeight!=h)){w=innerWidth;h=innerHeight;r.style.setProperty('--vu',h/100+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
+   puts the fold, and Hikari's head, under the toolbar. A mouse-driven window follows its height as before.
+   --lift: where the page runs to the screen's bottom edge with no toolbar of the browser's own (X's in-app browser; the edge is
+   known by a bottom safe-area inset, which is 0 above a toolbar), the first screen ends 62px short of it, where it ends above the
+   toolbar in QQ or Safari, so the same part of Hikari shows on the first screen. Taken with --vu, so it does not move mid-scroll. */
+(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;const p=document.createElement('i');p.style.cssText='position:fixed;left:0;bottom:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';r.appendChild(p);let w=-1,h=-1;const f=()=>{if(innerHeight&&(innerWidth!=w||!t.matches||scrollY<=0&&innerHeight!=h)){w=innerWidth;h=innerHeight;r.style.setProperty('--vu',h/100+'px');r.style.setProperty('--lift',(parseFloat(getComputedStyle(p).paddingBottom)>0?62:0)+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
 </script>
 <script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;const u=/^\/article\/\d+\/([a-z]{2})\/?$/.exec(location.pathname);if(u){const k=u[1]=='jp'?'ja':u[1];if(L[k])l=k}if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
 
