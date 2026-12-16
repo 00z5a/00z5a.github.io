@@ -32,7 +32,7 @@ COPIES = ['research/index.html', 'research/1/index.html', 'research/2/index.html
 SITE = 'https://dezhen.lu/'
 
 # every essay also answers at article/n/<language>/ (jp is Japanese): a small page that puts index.html in its own place
-ESSAYS = {1: 'revelation', 2: 'grace', 3: 'girona', 4: 'phenomena', 5: 'kami'}
+ESSAYS = {1: 'revelation', 2: 'grace', 3: 'girona', 4: 'phenomena', 5: 'kami', 6: 'safety'}
 LANGS = 'en zh jp de he fr es ko la ru pt nl vi th hi'.split()
 CANON = '<link rel="canonical" href="%s">\n' % SITE
 OGURL = '<meta property="og:url" content="%s">\n' % SITE
