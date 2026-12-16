@@ -12,6 +12,8 @@
 #about{overflow:visible!important;contain:none!important}
 /* 零光 213×165 格，每格 --pk（≈场景像素的 4/3，取整到设备像素）；最下面约 16 格是搭在窗沿上的袖子，盖住标题栏的上边 */
 #peek{position:absolute;right:calc(var(--k)*-6);bottom:calc(100% - var(--pk)*15);width:calc(var(--pk)*213);height:calc(var(--pk)*165);image-rendering:pixelated;pointer-events:none;z-index:2}
+/* 手机：人物小一档、靠左（帧左侧有 24 格空白） */
+@media (max-width:699px){#peek{right:auto;left:calc(8px - var(--pk)*24)}}
 html[data-theme=dark]{--inkc:#dff6ff;--papc:#04081a}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]){--inkc:#dff6ff;--papc:#04081a}}
 .more a{background:var(--papc)!important;border:var(--b) solid var(--inkc)!important;box-shadow:none!important;color:var(--inkc)!important}

@@ -2339,8 +2339,9 @@ let scale=Math.min(devicePixelRatio||1,small?1.75:2),cssW=0,cssH=0,dirty=true,ma
 const LVH=document.createElement('i');LVH.style.cssText='position:absolute;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';document.body.appendChild(LVH);
 function fit(force){
   const w=innerWidth,h=Math.max(innerHeight,LVH.offsetHeight||0),dp=devicePixelRatio||1;if(!force&&w==cssW&&h<=cssH)return;
-  cssW=w;cssH=h;const K=Math.max(1,Math.round(h*dp/(PX.rows||(w<h?640:540))));scale=dp/K;cv.width=Math.ceil(w*scale);cv.height=Math.ceil(h*scale);
-  cv.style.cssText=`width:${cv.width/scale}px;height:${cv.height/scale}px;inset:0 auto auto 0;object-fit:fill`;root.style.setProperty('--k',1/scale+'px');root.style.setProperty('--pk',Math.min(Math.round(K*4/3),Math.floor(w*dp*.92/213))/dp+'px');PIX.size(cv.width,cv.height);dirty=true;
+  /* 手机上同一宽度只定一次像素格：地址栏收放改变高度时，边框和人物不跟着跳 */
+  const K=w<700&&w==cssW?fit.k:Math.max(1,Math.round(h*dp/(PX.rows||(w<h?640:540))));fit.k=K;cssW=w;cssH=h;scale=dp/K;cv.width=Math.ceil(w*scale);cv.height=Math.ceil(h*scale);
+  cv.style.cssText=`width:${cv.width/scale}px;height:${cv.height/scale}px;inset:0 auto auto 0;object-fit:fill`;root.style.setProperty('--k',1/scale+'px');root.style.setProperty('--pk',(w<700?Math.max(1,Math.floor(w*dp*.8/213)):Math.min(Math.round(K*4/3),Math.floor(w*dp*.92/213)))/dp+'px');PIX.size(cv.width,cv.height);dirty=true;
 }
 /* (on a touch screen, against the tallest viewport seen at this width: a toolbar coming and going must not shift the camera's place) */
 const COARSE=matchMedia('(pointer:coarse)');let vhW=-1,vhMax=0;

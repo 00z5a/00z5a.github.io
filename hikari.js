@@ -31,9 +31,13 @@ function tick(now){
   const k=f==WIND||f==SINK?1:asleep?6:3;if(f!=cur||n%k==0)api.show(f,(line+1)%3);
 }
 im.onload=()=>{api.show(OPEN);requestAnimationFrame(tick)};im.src='hikari-peek.png';
-addEventListener('pointermove',e=>{ptr=[e.clientX,e.clientY];wake()},{passive:true});
-addEventListener('pointerdown',e=>{wake();const r=cv.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)wind()},{passive:true});
+/* 触屏上手指划过是在翻页，不是在看她：不记指针（否则松手后她停在歪头、转眼的帧上，像挪了位置），快速翻页也不起风。
+   点她起风放在 pointerup：翻页时浏览器发的是 pointercancel，不会误触 */
+const touch=matchMedia('(pointer:coarse)');
+addEventListener('pointermove',e=>{if(e.pointerType!='touch')ptr=[e.clientX,e.clientY];wake()},{passive:true});
+addEventListener('pointerdown',()=>wake(),{passive:true});
+addEventListener('pointerup',e=>{wake();const r=cv.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)wind()},{passive:true});
 let ly=scrollY,lt=0;
-addEventListener('scroll',()=>{const now=performance.now();wake();if(now-lt<50)return;if(lt&&Math.abs(scrollY-ly)/(now-lt)>3.5)wind();ly=scrollY;lt=now},{passive:true});
+addEventListener('scroll',()=>{const now=performance.now();wake();if(now-lt<50)return;if(!touch.matches&&lt&&Math.abs(scrollY-ly)/(now-lt)>3.5)wind();ly=scrollY;lt=now},{passive:true});
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting}).observe(cv);
 })();
