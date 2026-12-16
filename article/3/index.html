@@ -515,7 +515,7 @@ html.post #post{opacity:1;transition-delay:.42s}
 #lbx{all:unset;position:fixed;z-index:91;left:max(8px,env(safe-area-inset-left,0px));top:calc(6px + env(safe-area-inset-top,0px));width:44px;height:44px;display:grid;place-items:center;color:var(--fg);cursor:pointer}
 #lbx svg{width:21px;height:21px;shape-rendering:crispEdges}
 #lbx:focus-visible{outline:1px solid var(--fg)}
-#ptext .ph img,#ptext .plate img{cursor:zoom-in}
+#ptext .ph img,#ptext .plate img,#ptext figure.dg img{cursor:zoom-in}
 #pmenu{position:fixed;z-index:2;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;padding:6px max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));pointer-events:none}
 #pmenu>*{all:unset;cursor:pointer;pointer-events:auto;box-sizing:border-box;padding:14px 8px;font:400 18px/1 var(--px);color:var(--fg);-webkit-font-smoothing:none;font-variant-ligatures:none}
 #pmenu>:focus-visible{outline:1px solid var(--fg)}
@@ -1532,7 +1532,7 @@ const LB=(()=>{const d=document.createElement('div');d.id='lb';d.hidden=true;d.s
     im.style.width=Math.round(Math.max(r.width*2,Math.min(im.naturalWidth,r.width*3)))+'px';d.classList.add('z');
     const r2=im.getBoundingClientRect();d.scrollLeft+=r2.left+fx*r2.width-e.clientX;d.scrollTop+=r2.top+fy*r2.height-e.clientY});
   addEventListener('keydown',e=>{if(e.key=='Escape'&&!d.hidden){e.stopPropagation();shut()}},true);
-  $('#ptext').addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.ph img,.plate img');if(!i)return;const src=i.currentSrc||i.src||i.dataset.src;if(src){e.preventDefault();open(src,i.alt)}});
+  $('#ptext').addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.ph img,.plate img,figure.dg img');if(!i)return;const src=i.currentSrc||i.src||i.dataset.src;if(src){e.preventDefault();open(src,i.alt)}});
   return{shut}})();
 /* Addresses. On the site itself (its head carries <base href="/" data-paths>) every article, paper and list has a path of its own:
    /article/n in the order the articles were added, /research/n in the order the papers went up on arXiv (so a new one takes the next
