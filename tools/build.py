@@ -30,6 +30,10 @@ COPIES = ['research/index.html', 'research/1/index.html', 'research/2/index.html
           'article/1/index.html', 'article/2/index.html', 'article/3/index.html']
 
 SITE = 'https://dezhen.lu/'
+
+# every essay also answers at article/n/<language>/ (jp is Japanese): a small page that puts index.html in its own place
+ESSAYS = {1: 'revelation', 2: 'grace', 3: 'girona', 4: 'phenomena', 5: 'kami'}
+LANGS = 'en zh jp de he fr es ko la ru pt nl vi th hi'.split()
 CANON = '<link rel="canonical" href="%s">\n' % SITE
 OGURL = '<meta property="og:url" content="%s">\n' % SITE
 CARD = 'img/og-home.png'  # the home page's share card (tools/og.py)
@@ -78,6 +82,25 @@ def as_copy(index, path):
     return index.replace(CANON, CANON.replace(SITE, url)).replace(OGURL, OGURL.replace(SITE, url))
 
 
+def lang_stub(n, key, code):
+    """The page at article/n/code/: article/n's share card where it has one of its own, and the loader of article/4."""
+    url = '%sarticle/%d/%s/' % (SITE, n, code)
+    own = 'article/%d/index.html' % n
+    s = read(own) if os.path.exists(os.path.join(ROOT, own)) else ''
+    if '<script data-loader>' in s:
+        return s.replace('%sarticle/%d/"' % (SITE, n), url + '"')
+    loader = re.search(r'<script data-loader>.*?</script>\n', read('article/4/index.html'), re.S).group(0)
+    assert loader.count("f='/#phenomena'") == 1, 'the loader is not as expected'
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<base href="/" data-paths>\n'
+            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>/0z5a</title>\n'
+            '<link rel="canonical" href="%s">\n<meta property="og:url" content="%s">\n'
+            '<meta property="og:image" content="%s%s">\n'
+            '<style>html{background:#fff}@media (prefers-color-scheme:dark){html{background:#000}}html[data-theme=light]{background:#fff}html[data-theme=dark]{background:#000}</style>\n'
+            % (url, url, SITE, CARD)
+            + loader.replace("f='/#phenomena'", "f='/#%s'" % key)
+            + '</head>\n<body><noscript><p><a href="/#%s">/0z5a</a></p></noscript></body>\n</html>\n' % key)
+
+
 def check_static(index):
     """What is written by hand or by another tool must still be what the pages rely on. Returns what is wrong."""
     bad = []
@@ -122,6 +145,9 @@ def main(check):
     want = {'plain.html': plain(join(index))}
     for c in COPIES:
         want[c] = as_copy(index, c)
+    for n, key in ESSAYS.items():
+        for code in LANGS:
+            want['article/%d/%s/index.html' % (n, code)] = lang_stub(n, key, code)
     bad = []
     for p, text in want.items():
         path = os.path.join(ROOT, p)
@@ -130,6 +156,7 @@ def main(check):
             continue
         bad.append(p)
         if not check:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, 'w', encoding='utf-8', newline='') as f:
                 f.write(text)
     frag = sorted(f for f in os.listdir(os.path.join(ROOT, 'af')) if f.endswith('.htm'))

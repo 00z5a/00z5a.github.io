@@ -674,7 +674,7 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
    sized from the viewport, would jump with it at every turn of the scroll. A mouse-driven window follows its height as before. */
 (()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;let w=-1;const f=()=>{if(innerHeight&&(innerWidth!=w||!t.matches)){w=innerWidth;r.style.setProperty('--vu',innerHeight/100+'px')}};f();addEventListener('resize',f)})();
 </script>
-<script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
+<script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;const u=/^\/article\/\d+\/([a-z]{2})\/?$/.exec(location.pathname);if(u){const k=u[1]=='jp'?'ja':u[1];if(L[k])l=k}if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
 
 <canvas id="gl" aria-hidden="true"></canvas>
 <p id="nojs">The plain page: every window and list reads as it is, and the full text of every essay is on <a href="plain.html">plain.html</a>. The scene, the language key and the reading effects need a current browser with JavaScript on.</p>
@@ -1536,7 +1536,8 @@ const ROUTES={'article/1':'revelation','article/2':'grace','article/3':'girona',
   'article':'all-articles','research':'all-papers','contrib':'all-contrib','friend':'all-friends'},
   RK=Object.fromEntries(Object.entries(ROUTES).map(([q,k])=>[k,q])),PATHS=!!document.querySelector('base[data-paths]'),
   pth=h=>h.replace(/^\/+|\/+$/g,''),
-  rkey=()=>{if(PATHS){const q=ROUTES[pth(location.pathname)];if(q)return q}return location.hash.slice(1)},
+  bare=h=>pth(h).replace(/^(article\/\d+)\/[a-z]{2}$/,'$1'),
+  rkey=()=>{if(PATHS){const q=ROUTES[bare(location.pathname)];if(q)return q}return location.hash.slice(1)},
   HOME=()=>PATHS?'/':location.pathname+location.search;
 /* The links that name a route become its path (a text fetched later gets the same pass when it is put in). A translation links its sister's
    anchor (#girona-hi): the language is the reader's own, so that is the route of #girona. */
@@ -1544,7 +1545,7 @@ const fixLinks=r=>{if(PATHS)r.querySelectorAll('a[href^="#"]').forEach(a=>{const
 function go(k){
   if(!PATHS){location.hash=k;return}
   const to=RK[k]?'/'+RK[k]:'/';
-  if(pth(location.pathname)!==pth(to)||location.hash)history.pushState(null,'',to);
+  if(bare(location.pathname)!==pth(to)||location.hash)history.pushState(null,'',to);
   route();
   if(!RK[k]&&k){const t=document.getElementById(k);if(t)t.scrollIntoView()}
 }
@@ -1622,6 +1623,8 @@ function fitMath(a){
 let fmT=0;addEventListener('resize',()=>{clearTimeout(fmT);fmT=setTimeout(()=>{const a=[...arts].find(x=>!x.hidden);if(a&&a.dataset.full)fitMath(a)},250)},{passive:true});
 function route(){
   const id=rkey();
+  /* an essay's address ends in the reader's language: /article/1/zh, /en, /jp (Japanese) */
+  if(PATHS&&/^article\/\d+$/.test(RK[id]||'')){const to='/'+RK[id]+'/'+(LANG=='ja'?'jp':LANG);if(location.pathname!==to)history.replaceState(history.state,'',to+location.search+location.hash)}
   if(DIRS[id]){closePost();openDir(id);return}
   let a=document.getElementById('a-'+id);const had=!!a;
   if(a&&ALT.has(LANG)){
