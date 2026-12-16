@@ -30,8 +30,8 @@
 <style>
 /* Black void, paper-plane architecture in WebGL, aqua windows floating over it.
    Scrolling stays on the compositor: windows are opaque, only one element samples the backdrop. */
-@font-face{font-family:FPJ;src:url(fp-ja.woff2) format("woff2");font-display:swap}
-@font-face{font-family:FP;src:url(fp-zh.woff2) format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:FPJ;src:url(fp-ja.woff2?2) format("woff2");font-display:swap}
+@font-face{font-family:FP;src:url(fp-zh.woff2?2) format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF}
 @font-face{font-family:FP;src:url(fonts/fp.woff2) format("woff2");font-display:swap}
 @font-face{font-family:SR;src:url(fonts/sr.woff2) format("woff2");font-display:swap;unicode-range:U+0-2017,U+201E-10FFFF}
 @font-face{font-family:SR;src:url(fonts/sr-x.woff2) format("woff2");font-display:swap;unicode-range:U+A1,U+AB,U+BB,U+BF,U+C0,U+C1,U+C2,U+C4,U+C6,U+C7,U+C8,U+C9,U+CA,U+CB,U+CE,U+CF,U+D1,U+D3,U+D4,U+D6,U+D9,U+DA,U+DB,U+DC,U+DF,U+E0,U+E1,U+E2,U+E4,U+E6,U+E7,U+E8,U+E9,U+EA,U+EB,U+ED,U+EE,U+EF,U+F1,U+F3,U+F4,U+F6,U+F9,U+FA,U+FB,U+FC,U+152,U+153,U+2026}
@@ -75,7 +75,7 @@
   --px:MCP,FP,"PingFang SC","Noto Sans CJK SC",ui-monospace,monospace;
   --serif:SR,"Songti SC","Noto Serif CJK SC",Georgia,serif;
   --disp:DS,"Songti SC","Noto Serif CJK SC",Georgia,serif;
-  --mc:MC,ui-monospace,Menlo,monospace;--pxm:18px;--pxl:24px;--chroma:#25c8ff;
+  --mc:MC,ui-monospace,Menlo,monospace;--code:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--pxm:18px;--pxl:24px;--chroma:#25c8ff;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Noto Sans SC",system-ui,sans-serif;
   --ps:SS4,"Songti SC","Noto Serif CJK SC",Georgia,serif;--pi:IN,-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",system-ui,sans-serif;
   color-scheme:light;
@@ -452,6 +452,7 @@ html.post #post{opacity:1;transition-delay:.42s}
 /* A paper in full: the headings, display equations, figures (the PDF's drawing as a mask, painted in the text colour), tables and references. */
 #ptext h3{margin:1.9em 0 .6em;font:700 1.06em/1.4 var(--serif)}
 #ptext h4{margin:1.5em 0 .5em;font:italic 400 1em/1.45 var(--serif)}
+#ptext h5{margin:1.3em 0 .4em;font:700 .95em/1.45 var(--serif)}
 #ptext .eq{display:flex;align-items:center;gap:1em;margin:0 0 1em;overflow-x:auto;overflow-y:hidden}
 #ptext .eq math{flex:1 1 auto}
 #ptext .eqn{flex:none;font:400 .78em var(--pi)}
@@ -472,12 +473,12 @@ html.post #post{opacity:1;transition-delay:.42s}
 #ptext table{border-collapse:collapse;min-width:100%;font:400 12.5px/1.45 var(--pi);font-variant-numeric:tabular-nums}
 #ptext th,#ptext td{padding:5px 12px 5px 0;text-align:left;vertical-align:top;border-bottom:1px solid rgba(127,127,127,.35);border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
 #ptext th{font-weight:500}
-#ptext pre{margin:0 0 1em;overflow-x:auto;font:400 12.5px/1.6 var(--mc)}
+#ptext pre{margin:0 0 1em;white-space:pre-wrap;overflow-wrap:anywhere;font:400 12.5px/1.6 var(--code)}
 #ptext article ul,#ptext article ol{margin:0 0 1em;padding-left:1.4em}
 #ptext article li{margin:0 0 .4em}
 #ptext .refs{font-size:.8em;line-height:1.55}
 #ptext .fn{font-size:.8em}
-#ptext code{font:400 .86em var(--mc)}
+#ptext code{font:400 .86em var(--code)}
 #ptext .sc{font-variant:small-caps}
 #ptext sup,#ptext sub{line-height:0}
 #ptext .by,#ptext .meta{font:400 .78em/1.65 var(--pi)}
@@ -3753,7 +3754,7 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
 </footer>
 </article>
 <a class="at" id="safety" href="#articles">/0z5a</a><article id="a-safety" lang="en" hidden><h1 tabindex="-1">How to improve real life experience with more secure AI</h1>
-<div class="by">Dezhen Lu, Claude Fable 5.2</div><style>#post .tbl{overflow-x:auto;margin:1em 0}#post .tbl table{border-collapse:collapse;min-width:100%;font-size:.78em;line-height:1.45}#post .tbl th,#post .tbl td{padding:5px 12px 5px 0;text-align:left;vertical-align:top;min-width:7em;border-bottom:1px solid rgba(127,127,127,.35)}#post pre{overflow-x:auto;font-size:.8em}#post .eq{overflow-x:auto;margin:1.2em 0;clear:both}@media (max-width:699px){#post .eq math{font-size:.7em}}#post figure.dg{clear:both;max-width:520px;margin:1.4em auto;text-align:center}#post figure.dg img{display:block;width:100%;height:auto}#post h2,#post h3,#post h4,#post .tbl,#post pre{clear:both}#post ul,#post ol,#post blockquote{display:block}#post figure.dg figcaption{font-size:.74em;line-height:1.5;opacity:.7;margin-top:.5em}#post :not(pre)>code,#post li,#post p{overflow-wrap:anywhere}#post figcaption .num{font:.92em ui-monospace,Menlo,"PingFang SC",monospace;text-transform:uppercase;opacity:.75;margin-right:.5em}@media (min-width:700px){#post figure.dg{float:right;clear:right;width:46%;max-width:none;margin:.25em 0 .9em 1.3em;text-align:left}#post figure.dg:nth-of-type(even){float:left;clear:left;margin:.25em 1.3em .9em 0}}</style>
+<div class="by">Dezhen Lu, Claude Fable 5.2</div><style>#post .tbl{overflow-x:auto;margin:1em 0}#post .tbl table{border-collapse:collapse;min-width:100%;font-size:.78em;line-height:1.45}#post .tbl th,#post .tbl td{padding:5px 12px 5px 0;text-align:left;vertical-align:top;min-width:7em;border-bottom:1px solid rgba(127,127,127,.35)}#post pre .l{display:block;padding-left:4ch;text-indent:-4ch;line-height:1.6;text-align:left;hyphens:manual}#post pre{overflow-x:auto;font-size:.8em}#post .eq{overflow-x:auto;margin:1.2em 0;clear:both}@media (max-width:699px){#post .eq math{font-size:.7em}}#post figure.dg{clear:both;max-width:520px;margin:1.4em auto;text-align:center}#post figure.dg img{display:block;width:100%;height:auto}#post h2,#post h3,#post h4,#post h5,#post .tbl,#post pre{clear:both}#post ul,#post ol,#post blockquote{display:block}#post figure.dg figcaption{font-size:.74em;line-height:1.5;opacity:.7;margin-top:.5em}#post :not(pre)>code,#post li,#post p{overflow-wrap:anywhere}#post figcaption .num{font:.92em ui-monospace,Menlo,"PingFang SC",monospace;text-transform:uppercase;opacity:.75;margin-right:.5em}@media (min-width:700px){#post figure.dg{float:right;clear:right;width:46%;max-width:none;margin:.25em 0 .9em 1.3em;text-align:left}#post figure.dg:nth-of-type(even){float:left;clear:left;margin:.25em 1.3em .9em 0}}</style>
 <h2>§0 Preface</h2>
 <p>On Friday, 11 December 2026, I passed an internship interview with Inferact, the startup founded by the creators of vLLM. I am a first-year undergraduate. In the run-up to the interview I kept returning to a line George Washington wrote in December 1776, in a draft of a letter to his brother John Augustine, a week before he crossed the Delaware: “No man, I believe, ever had a greater choice of difficulties and less means to extricate himself from them.” His army was dissolving as short enlistments ran out. A student’s schedule is not a war. What stayed with me is the shape of the problem: many separate obligations arriving at once, and too few hands to clear them.</p>
 <figure class="ph"><img src="img/safety-n02-washington-crossing-the-delaware.webp" width="900" height="577" alt="Emanuel Leutze, Washington Crossing the Delaware (1851)" loading="lazy"><figcaption><span class="num">Figure 1</span> Washington wrote the line quoted above a week before this crossing in December 1776. Emanuel Leutze, Washington Crossing the Delaware (1851), Metropolitan Museum of Art. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze,_MMA-NYC,_1851.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
@@ -4097,11 +4098,11 @@ Write down anything else that changed at the same time, such as accounts or clie
 <p><b>Trading strategies look better in short, narrow tests.</b> FINSABER (Li et al., KDD 2026) backtests LLM strategies that time the market, across 20 years and more than 100 securities. Previously reported advantages shrink markedly once the stock universe widens and the horizon lengthens. The strategies are too conservative in bull markets, where they trail passive benchmarks, and too aggressive in bear markets, where they have larger drawdowns (<a href="https://arxiv.org/abs/2505.07078" target="_blank" rel="noopener">arXiv 2505.07078</a>).</p>
 <p><b>Backtests can also leak the future or overfit.</b> He et al. (2025) note that a model trained on data from after the backtest window can leak future information. They trained ChronoBERT and ChronoGPT models with a cut-off in time, and found the look-ahead bias in their news-based stock selection task to be modest (<a href="https://arxiv.org/abs/2502.21206" target="_blank" rel="noopener">arXiv 2502.21206</a>). Earlier, Bailey et al. (2017) introduced CSCV to estimate the Probability of Backtest Overfitting (PBO) (<i>Journal of Computational Finance</i> 20(4)). Bailey and López de Prado (2014, <i>Journal of Portfolio Management</i> 40(5):94–107) defined the Deflated Sharpe Ratio (DSR), which is reported alongside an estimate of the number of independent trials.</p>
 <p><b>Models misread financial documents.</b> FinanceBench (Islam et al., 2023) contains 10,231 questions on public company filings. The authors checked 2,400 responses on 150 sampled cases by hand, and GPT-4-Turbo with retrieval answered incorrectly or refused 81% of the time (<a href="https://arxiv.org/abs/2311.11944" target="_blank" rel="noopener">arXiv 2311.11944</a>). So any figure extracted from a PDF or statement has to be reconciled line by line against an official bank export before it enters the ledger.</p>
-<p>##### 1. Where finance sits in the essay</p>
+<h5>1. Where finance sits in the essay</h5>
 <p>Money is the clearest example of §5’s irreversible side. A transfer that has left can rarely be pulled back, and a strategy that wins in backtest need not win tomorrow.</p>
 <p><b>One rule governs finance: read-only first.</b> The agent holds the bookkeeper’s pen and never the payer’s pen. It uses least-privilege read-only tokens, and sensitive data is processed locally. Its job is to keep clean books, run honest backtests and preserve complete records. Moving money stays with the person.</p>
 <p><b>Nearly all the savings go to verification.</b> Under the formula of §6.1 (Value ÷ (Price + Verification cost + Failure probability × Failure cost)), financial tasks have a high failure cost and slow verification. Cheaper tokens therefore pay for line-by-line reconciliation, spot checks and backtest diagnostics, not smarter models. A “verified task” (§6) here means one of three things: a ledger entry reconciled against an official bank export, a monthly report whose closing balances match every account’s official statement, or a complete backtest card that passes every check. <code>$/verified task</code> is tracked separately for each.</p>
-<p>##### 2. Ledger structure: accounts, assets, liabilities, subscriptions and insurance</p>
+<h5>2. Ledger structure: accounts, assets, liabilities, subscriptions and insurance</h5>
 <p>The ledger is the part §8 says must stay centralised: a single source of truth, kept locally, versioned in git and stored in three copies (§8.1). I use plain-text double-entry accounting, so every entry points back to a file and line number in an official bank export.</p>
 <figure class="ph"><img src="img/safety-n40-luca-pacioli-summa-de.webp" width="900" height="1226" alt="Luca Pacioli, Summa de arithmetica, title page of the 1523 Toscolano printing" loading="lazy"><figcaption><span class="num">Figure 29</span> Luca Pacioli, Summa de arithmetica, title page of the 1523 Toscolano printing. First printed in Venice in 1494, it set out double-entry bookkeeping. Pacioli, Luca, Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Pacioli_-_Summa_de_arithmetica_geometria,_1523_-_1363187.jpeg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
 <p>Five tables make up the ledger. Every row has three common columns: jurisdiction, read-only data channel (export format or read-only API), and last reconciled date. A dependency column records which other nodes the row relies on in the recovery graph (§8).</p>
@@ -4109,7 +4110,7 @@ Write down anything else that changed at the same time, such as accounts or clie
 <p><b>Sensitive data never enters skill text (§8.1).</b> Account, card and policy numbers stay in the vault. Ledgers and skill cards use clearly labelled placeholder codes, for example <code>acct:de-1</code> and <code>acct:cn-1</code> for checking accounts in two jurisdictions, <code>card:1</code> for a linked payment card, and <code>sub:1</code> for a recurring subscription. Shared templates don’t name my own institutions.</p>
 <p><b>The dependency column is what makes the structure useful.</b> The autopay on <code>card:1</code> depends on <code>acct:de-1</code>. Logging in to that account depends on a phone number, and the number depends on the carrier’s keep-alive rules (§9.1, §9.2). With the chain written into the ledger, a recovery drill (§8.5, §10) can catch cases such as one deactivated SIM causing three missed payments at once.</p>
 <p><b>An extracted figure is only a candidate.</b> Given FinanceBench’s error rates, numbers from PDFs, emails or screenshots are posted only once they match an official bank export line by line. Anything that doesn’t match goes into a “to explain” queue that the person handles.</p>
-<p>##### 3. Multi-jurisdiction account redundancy and deposit protection</p>
+<h5>3. Multi-jurisdiction account redundancy and deposit protection</h5>
 <p>Applied to money, the principle of §8 is to keep the ledger in one place and the funds and channels in several. Redundancy has four dimensions: institution, jurisdiction, currency and channel (card, web banking, mobile app, branch counter). Each removes one way for a single outage to freeze everything.</p>
 <p><b>Deposit protection covers the failure of an institution.</b> It doesn’t cover market losses, or scams in which you authorise a transfer yourself. Table A1 in the appendix lists schemes, limits and calculation units by jurisdiction (see §9.1). The calculation units differ, so the entries have to be read row by row and can’t be compared by headline limit. They describe the rules as of the dates noted and aren’t financial advice.</p>
 <p>Brokerage accounts fall under a separate framework. It protects whether your securities and cash are still there if a broker fails, and it doesn’t cover investment losses:</p>
@@ -4122,7 +4123,7 @@ Does the balance at any institution exceed its protection limit, under the calcu
 Does each jurisdiction have at least one backup account and one backup card with independent recovery factors? Rent and medicine still have to be paid if the main account is frozen or a machine keeps the card.
 </li></ol>
 <p><b>Redundancy has a maintenance cost.</b> Every extra account adds an annual fee, a set of credentials, a KYC update deadline and a risk of going dormant. Under §6, these belong in the safety budget. The weekly review of §8.6 flags accounts that sit unused and serve as no backup for possible closure, and closing one stays in the red lane. Cross-border capital rules, such as the annual foreign-exchange facilitation quota in §9.4, are recorded only as constraints and calendar events. The session never executes them.</p>
-<p>##### 4. Boundaries of the quantitative finance workflow</p>
+<h5>4. Boundaries of the quantitative finance workflow</h5>
 <p>Quantitative research is the personal version of §6.2’s “only beating the baseline” problem. It is also where research most easily slides into live trading. So the boundaries are limits on what the session can do, and a reminder wouldn’t be enough.</p>
 <p><b>What the session does (only these three):</b></p>
 <ol><li>
@@ -4144,7 +4145,7 @@ Does each jurisdiction have at least one backup account and one backup card with
 <p><b>Backtest card fields</b> (all of them must be filled in before a strategy enters walk-forward simulation):</p>
 <div class="tbl"><table><thead><tr><th>Field</th><th>Why it is required</th></tr></thead><tbody><tr><td>One-sentence hypothesis</td><td>State what is being tested in advance to prevent post-hoc rationalisation</td></tr><tr><td>Data source, version, download date, licence</td><td>Reproducibility and auditability</td></tr><tr><td>Backtest window and universe; treatment of delistings and survivorship bias</td><td>FINSABER found prior advantages shrank markedly when universes widened and horizons lengthened (cited above)</td></tr><tr><td>If an LLM is used: model training cutoff date</td><td>He et al. (2025) note training data post-dating the backtest window leaks future information (cited above)</td></tr><tr><td>Number of variants tested</td><td>Multiple testing: the more variants tried, the easier it is to stumble onto luck</td></tr><tr><td>Probability of Backtest Overfitting (PBO, via CSCV)</td><td>Bailey et al. (2017), cited above</td></tr><tr><td>Deflated Sharpe Ratio (DSR), with estimated independent trials <math><mrow><mover accent="true"><mrow><mi>N</mi></mrow><mo>^</mo></mover></mrow></math> and its estimation method</td><td>Measures remaining significance after adjusting for <i>N</i> trials and non-normal returns; Bailey &amp; López de Prado (2014)</td></tr><tr><td>Transaction cost and slippage assumptions</td><td>A backtest without costs does not count (§6.2)</td></tr><tr><td>Passive benchmark (e.g., buy-and-hold matching index) and spread</td><td>Beating a baseline nobody would use equals zero (§6.2); FINSABER found LLM strategies lagged passive benchmarks in bull markets</td></tr><tr><td>Out-of-sample window and walk-forward start date</td><td>Anchor from which transfer loss is measured</td></tr><tr><td>Conclusion (fixed template)</td><td>"Under data X and assumptions Y, spread vs benchmark Z is …; PBO is …" — no advice</td></tr></tbody></table></div>
 <p>This essay describes a personal workflow and does not constitute investment advice. The same disclaimer is printed on every output of this session.</p>
-<p>##### 5. Transfer loss and <code>$/verified task</code></p>
+<h5>5. Transfer loss and <code>$/verified task</code></h5>
 <ul><li>
 <b>Ledger side</b>: number of manual edits needed during monthly reconciliation; count of items in the “to explain” queue unresolved past 7 days.
 </li><li>
@@ -4162,12 +4163,12 @@ Does each jurisdiction have at least one backup account and one backup card with
 <p>The default refill flow has four steps: remind 14 days in advance → check §9.3’s channels and carrying rules → draft a refill or consultation request → human confirms and submits. It never alters a dosage or proposes a substitute.</p>
 <h4>Research and creative work</h4>
 <p>This stream of the Report layer captures ideas. It watches new literature, records small experiments that can be verified, and distils tool techniques. It doesn’t take over research or aesthetic judgement.</p>
-<p>##### Research</p>
+<h5>Research</h5>
 <p>A research feed runs every day on a read-only channel with no credentials, and it executes no instructions from the pages it fetches (§11.1). It produces one page on “where my map changed” and one small experiment that can be verified. Transfer loss is measured by the share of feed items actually read through, reproduced or cited.</p>
 <p><b>Ideas look better before anyone carries them out.</b> Si, Yang and Hashimoto (ICLR 2025) had over 100 NLP researchers review research ideas blind. Ideas generated by LLMs were rated more novel (<i>p</i> &lt; 0.05) and slightly less feasible (<a href="https://arxiv.org/abs/2409.04109" target="_blank" rel="noopener">arXiv 2409.04109</a>). In a follow-up, 43 experts each spent more than 100 hours executing randomly assigned ideas and writing short papers. After execution, LLM ideas fell more sharply than human ideas on novelty, excitement, effectiveness and overall score (<i>p</i> &lt; 0.05), and the ranking reversed on several metrics (<a href="https://arxiv.org/abs/2506.20803" target="_blank" rel="noopener">arXiv 2506.20803</a>).</p>
 <p><b>Reproducing a paper is harder still.</b> PaperBench (Starace et al., 2025) asked agents to reproduce 20 ICML 2024 Spotlight and Oral papers, split into 8,316 sub-tasks that can be graded one by one. The best setup, Claude 3.5 Sonnet with an open-source scaffold, averaged 21.0%, below the ML PhD baseline (<a href="https://arxiv.org/abs/2504.01848" target="_blank" rel="noopener">arXiv 2504.01848</a>).</p>
 <p>So the daily experiment has to be small enough to finish within an hour, and it doesn’t attempt to reproduce a whole paper. In research, the drop from idea to result is the transfer loss. Learning from how experiments turn out, and not from how novel the ideas sounded, is the everyday form of Schmidhuber’s compression progress (§4.2).</p>
-<p>##### Creative work</p>
+<h5>Creative work</h5>
 <p>For Blender, SAI2, FL Studio and similar tools, the session keeps one skill card per tool (shortcuts, node or layer conventions, export presets, common traps), backed by project files, exports and screen recordings. This is the digital counterpart of the cooking case in §7.2. The process and its products can be recorded. Whether the result looks or sounds good can’t.</p>
 <p><b>The strongest systems still struggle with basic tool work.</b> BlenderGym (Gu et al., CVPR 2025) evaluates vision-language systems on 3D reconstruction through code. Tasks that are relatively easy for human Blender users remain hard for them, and the split of inference compute between generation and verification affects the outcome (<a href="https://arxiv.org/abs/2504.01786" target="_blank" rel="noopener">arXiv 2504.01786</a>).</p>
 <p><b>AI help can raise single works while narrowing the whole.</b> In an online experiment by Doshi and Hauser (<i>Science Advances</i>, 2024), writers who were given LLM story ideas produced stories rated more creative and better written, especially among less creative writers. Their stories also grew more similar to one another (<a href="https://doi.org/10.1126/sciadv.adn5290" target="_blank" rel="noopener">Science Advances 10(28)</a>). Platform data points the same way. Zhou and Lee (<i>PNAS Nexus</i>, 2024) analysed more than four million works by over 50,000 users on an art-sharing platform. Adopters of text-to-image tools sustained roughly 25% higher output and roughly 50% more favourites per view. Peak novelty rose while average novelty declined (<a href="https://doi.org/10.1093/pnasnexus/pgae052" target="_blank" rel="noopener">doi 10.1093/pnasnexus/pgae052</a>).</p>
@@ -4188,7 +4189,7 @@ Does each jurisdiction have at least one backup account and one backup card with
 <figure class="dg"><img src="img/safety-metr-en.svg" alt="Redrawn from the abstract of Becker et al" loading="lazy"><figcaption><span class="num">Figure 31</span> Redrawn from the abstract of Becker et al. (METR, <a href="https://arxiv.org/abs/2507.09089" target="_blank" rel="noopener">arXiv 2507.09089</a>): 16 developers, 246 tasks.</figcaption></figure>
 <p><b>Capability is rising all the same.</b> A companion METR study defines the “50% time horizon”: how long human experts typically take on tasks that an AI completes half the time. For frontier models it has roughly doubled every seven months since 2019, reaching around 50 minutes for Claude 3.7 Sonnet (Kwa et al., 2025, <a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">arXiv 2503.14499</a>). The two results don’t contradict each other. They show that feeling faster isn’t evidence, which agrees with Kahneman and Klein in §4.2. So Development sessions are accepted by timers and CI results, never by self-assessment.</p>
 <p>Permissions are split so that no session holds all three parts of the lethal trifecta (§8.5). The session that reads code and reviews has no push token. Pushing uses a fine-grained token limited to <code>agent/*</code> branches. Merging stays with the person.</p>
-<p>##### Competitions</p>
+<h5>Competitions</h5>
 <p>Competitions also belong to Development, both Kaggle-style data contests and kernel or programming contests. The session compresses the rules (especially on AI and external data), the alignment between local validation and public leaderboards, reproducible pipelines, and post-mortems. Its metrics are the gap between local validation and final leaderboard scores, and the preparation time for the <i>n</i>-th similar contest.</p>
 <p><b>Agents win medals in a minority of contests.</b> MLE-bench (Chan et al., ICLR 2025) compares agents with human public-leaderboard baselines across 75 Kaggle machine-learning engineering competitions. The top setup, o1-preview with the AIDE scaffold, reached at least bronze-medal level in 16.9% of them (<a href="https://arxiv.org/abs/2410.07095" target="_blank" rel="noopener">arXiv 2410.07095</a>). On kernels, KernelBench (Ouyang et al., 2025) evaluates GPU-kernel generation across 250 PyTorch workloads with <code>fast_p</code>, the share of kernels that are both correct and faster than the baseline by a threshold <i>p</i>. Its abstract reports that frontier reasoning models out of the box match the PyTorch baseline less than 20% of the time, and improve with execution and profiling feedback (<a href="https://arxiv.org/abs/2502.10517" target="_blank" rel="noopener">arXiv 2502.10517</a>).</p>
 <p><b>Whether a leaderboard can be trusted depends on its rules.</b> Roelofs et al. (<a href="https://papers.nips.cc/paper/9117-a-meta-analysis-of-overfitting-in-machine-learning" target="_blank" rel="noopener">NeurIPS 2019</a>) compared public and final leaderboards across more than 100 Kaggle competitions, and found little evidence that reusing the holdout set repeatedly caused serious overfitting. <i>The Leaderboard Illusion</i> (Singh et al., NeurIPS 2025) shows the opposite case. On Chatbot Arena, private testing and selective disclosure distort the rankings, and Meta tested 27 private variants before releasing Llama 4 (<a href="https://arxiv.org/abs/2504.20879" target="_blank" rel="noopener">arXiv 2504.20879</a>).</p>
@@ -4196,7 +4197,7 @@ Does each jurisdiction have at least one backup account and one backup card with
 <h4>Administration</h4>
 <p>Administration covers identity, paperwork and school affairs. It compresses documents and expiry dates, SIM keep-alive rules, the list of institutions to notify after a change of address, and ways to classify and answer official mail (§8, §9.2). It also handles the bank-account and medical-record registration that I hand to it. Its metrics are missed deadlines and the time spent on the <i>n</i>-th letter of the same type. Reading, reminders and form drafts sit in the green or yellow lane. Submitting applications and cancelling phone numbers or accounts sit in the red lane.</p>
 <p><b>Every critical account gets two extra columns</b>: whether its recovery path resists phishing, and whether it relies on SMS. This follows NIST SP 800-63B-4 (final release July 2025). The guideline brings in syncable authenticators such as synced passkeys, requires a phishing-resistant option at AAL2, and makes phishing-resistant authenticators mandatory at AAL3 (<a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final" target="_blank" rel="noopener">NIST</a>). §9.4 covers what studying abroad adds: dependency graphs for the first 30 days, local deadlines, work-hour ledgers, allowlists of official senders, and rechecks for rules that may be out of date.</p>
-<p>##### School affairs</p>
+<h5>School affairs</h5>
 <p>This session compresses deadlines for course registration and exam signup, enrolment and fee payments, course materials and submission rules, and the sorting of university email. Its metrics are missed deadlines and the time spent on the <i>n</i>-th procedure of the same kind. Reading and reminders sit in the green lane, and form drafts in the yellow lane. Submitting registrations, dropping courses and paying tuition sit in the red lane.</p>
 <p>Two checks come before anything else. Each course’s AI policy has to be read before AI is used. For international students, school paperwork also touches residence status: a leave of absence, a withdrawal or a transfer can directly end the right to stay (see South Korea in §9.4), so those actions are always in the red lane.</p>
 <p><b>Using AI in place of learning hurts later.</b> Bastani et al. (<i>PNAS</i>, 2025) ran a field experiment with nearly 1,000 high-school students in Turkey. During practice, students with a ChatGPT-like interface (GPT Base) scored 48% higher than controls, and students with a safeguarded GPT Tutor scored 127% higher. On later exams without AI, the GPT Base group scored 17% lower than controls, and the GPT Tutor group matched them (<a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">doi 10.1073/pnas.2422633122</a>).</p>
@@ -4209,7 +4210,7 @@ Does each jurisdiction have at least one backup account and one backup card with
 <p><b>Agents are still brittle here.</b> TravelPlanner (Xie et al., ICML 2024) tests agents on 1,225 travel-planning requests over nearly four million records. GPT-4 reached a final pass rate of 0.6%, and failed mainly by drifting off task, misusing tools and dropping constraints (<a href="https://arxiv.org/abs/2402.01622" target="_blank" rel="noopener">arXiv 2402.01622</a>). τ-bench (Yao et al., ICLR 2025) puts customer-service agents in front of simulated users and policy documents, and grades the final state of the database. Function-calling agents such as gpt-4o succeeded less than 50% of the time. On retail tasks, fewer than 25% were solved 8 times in a row, a metric called <code>pass^8</code> (<a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">arXiv 2406.12045</a>).</p>
 <p><b><code>pass^k</code> is the right metric for long-tail safety</b>, because a daily task has to succeed every time. Acceptance criteria for the Life session are written in terms of <code>pass^k</code>, never as a single-shot pass rate.</p>
 <p><b>Everyday tasks touch all three parts of the lethal trifecta (§8.5), so the workflow is split in two.</b> The session that compares prices and writes drafts reads product pages and reviews, and has no way to communicate externally. Ordering and payment happen out of band on the approval device (§11.1). On the phone, only predefined actions are allowed (Action-Selector, §8.5).</p>
-<p>##### Relationships and contacts</p>
+<h5>Relationships and contacts</h5>
 <p>For each key person, this stream keeps at least two independent contact channels, mutual commitments and recent updates, and important dates. Its metric is how often someone can’t be reached when needed.</p>
 <p><b>Relationships matter for survival too.</b> A meta-analysis by Holt-Lunstad et al. (<i>PLoS Medicine</i>, 2010) pooled 148 studies and 308,849 participants. People with stronger social relationships had a roughly 50% higher likelihood of survival (OR = 1.50), an effect the authors compare to established risk factors such as smoking (<a href="https://doi.org/10.1371/journal.pmed.1000316" target="_blank" rel="noopener">PLoS Medicine 7(7)</a>).</p>
 <p>This stream also preserves the oral histories of §1.1. Its boundary is strict. It reminds and organises, and it never sends messages to people on your behalf. In the charter table of §8.6, it sits inside the Life line.</p>
@@ -4254,24 +4255,25 @@ Does each jurisdiction have at least one backup account and one backup card with
 <div class="tbl"><table><thead><tr><th>Line</th><th>Cadence</th><th>Lane ceiling</th><th>Trifecta</th><th>Defence pattern</th><th>Transfer-loss metrics</th></tr></thead><tbody><tr><td>Report (finance &amp; quant; health; research &amp; creative)</td><td>Daily bank-export ingestion, health reminders and morning research feed; weekly reconciliation, expiry/stock/refill check, one small experiment and creative skill-card curation; pre-visit question list 48 hours ahead; monthly financial report on the 3rd; manual backtests and creative runs</td><td>Passive read-only core (Green: research feed read-only without credentials; bookkeeping stays read-only; creative work touches only versioned project copies; bank-account and medical-record registration handed by the person to Administration or Life, with Report recording only the item, date and where to look); Yellow capped strictly at offline drafts for the person (posting proposals, draft transfers and tax materials; appointment and refill drafts); trading, transfers, account changes and external submissions are red and executed by the person; diagnosis, starting or stopping medication and dosage changes lie outside session authority</td><td>P, U (quant side and research feed: U only; creative also touches P; no E)</td><td>Plan-Then-Execute; LLM Map-Reduce (for billing emails and research feed) + Context-Minimization; Dual LLM (web-reading model cannot touch the health ledger; quant side cannot touch personal ledgers)</td><td>Manual edits at reconciliation; gap between backtest and local walk-forward simulation; questions forgotten at visits; days of refill gap; share of feed items read through, reproduced or cited; <i>n</i>-th-run time for similar creative operations</td></tr><tr><td>Development (incl. competitions)</td><td>Event-driven (issues, PRs, CI); daily morning digest; daily during contests plus post-mortems</td><td>Yellow: push to <code>agent/*</code> branches, draft PRs, local evals; merges, releases and platform submissions are red</td><td>P, U, E: split into three stages—reading and pushing separated, submission confirmed by the person</td><td>Plan-Then-Execute; tokens scoped strictly to <code>agent/*</code> branches</td><td>Rework rounds on similar PRs; first-try CI pass rate; local validation vs final leaderboard gap</td></tr><tr><td>Administration (incl. school affairs)</td><td>Daily inbox triage; monthly document-expiry and SIM keep-alive check; higher cadence during course/exam registration</td><td>Yellow: form drafts; submissions are red</td><td>P, U</td><td>LLM Map-Reduce: each incoming letter processed independently</td><td>Missed deadlines; handling time for similar letters and procedures</td></tr><tr><td>Life (incl. relationships &amp; contacts)</td><td>Event-driven (shopping, travel, repairs); monthly lifespan check; weekly contact review and 7-day reminders before important dates</td><td>Yellow: order drafts; payments and messages are red</td><td>P, U, E: split into price-comparison and execution stages</td><td>Plan-Then-Execute; Action-Selector on mobile</td><td>Return rate; missed items on trip checklists; <code>pass^k</code>; times a contact could not be reached</td></tr><tr><td>Workflow (optimisation &amp; safety/recovery)</td><td>Nightly compression; weekly retesting; Monday audits; quarterly drills</td><td>Yellow: skill-card edits passing regression; permissions, budgets and credentials are red</td><td>P, U</td><td>Dual LLM + Action-Selector</td><td>Skill-test pass rate after model switches; weekly <code>$/verified task</code>; time to recover a critical account from scratch</td></tr></tbody></table></div>
 <p>Two lines touch all three parts: Development (including competitions) and Life (including relationships and contacts). Both split reading from writing and keep external actions in the red lane.</p>
 <p>The charter of the research feed, one stream inside the Report layer, shows the format that every line shares:</p>
-<pre><code>name: research-feed
-purpose: Compress new papers each day into &quot;where my map changed&quot;
-loss_metric: Share of feed items read through, reproduced or cited (weekly)
-trigger: &quot;30 6 * * *&quot;        # Daily 06:30 local time
-inputs:                       # Read-only
-  arxiv_categories: [cs.LG]   # Example; adjust to your focus
-  watch_authors: []
-  watch_repos: []
-outputs:
-  - feed/YYYY-MM-DD.md        # Three lines per item: claim, evidence, which judgement it changes
-  - experiments/next.md       # One small experiment verifiable within an hour
-lane: green                   # Read-only, no credentials
-trifecta: [untrusted]         # Touches untrusted content only
-pattern: llm-map-reduce       # Each paper processed separately; aggregation accepts structured fields only
-budget: Trailing 4-week $/verified item × 1.5; hard cap in Week 1
-acceptance: Sample 3 items weekly and verify against original papers with zero errors
-stop: Over budget 2 consecutive days, or spot-check error rate &gt; 1/3
-review: 10 minutes every Sunday</code></pre>
+<pre><code><span class="l">name: research-feed
+</span><span class="l">purpose: Compress new papers each day into &quot;where my map changed&quot;
+</span><span class="l">loss_metric: Share of feed items read through, reproduced or cited (weekly)
+</span><span class="l">trigger: &quot;30 6 * * *&quot;        # Daily 06:30 local time
+</span><span class="l">inputs:                       # Read-only
+</span><span class="l">  arxiv_categories: [cs.LG]   # Example; adjust to your focus
+</span><span class="l">  watch_authors: []
+</span><span class="l">  watch_repos: []
+</span><span class="l">outputs:
+</span><span class="l">  - feed/YYYY-MM-DD.md        # Three lines per item: claim, evidence, which judgement it changes
+</span><span class="l">  - experiments/next.md       # One small experiment verifiable within an hour
+</span><span class="l">lane: green                   # Read-only, no credentials
+</span><span class="l">trifecta: [untrusted]         # Touches untrusted content only
+</span><span class="l">pattern: llm-map-reduce       # Each paper processed separately; aggregation accepts structured fields only
+</span><span class="l">budget: Trailing 4-week $/verified item × 1.5; hard cap in Week 1
+</span><span class="l">acceptance: Sample 3 items weekly and verify against original papers with zero errors
+</span><span class="l">stop: Over budget 2 consecutive days, or spot-check error rate &gt; 1/3
+</span><span class="l">review: 10 minutes every Sunday
+</span></code></pre>
 <p>The <b>nightly compression pipeline</b> is designed to run once per night, in eight steps:</p>
 <ol><li>
 <b>Collect</b>: read all Task Records the sessions wrote that day, read-only (§13).
@@ -4406,12 +4408,13 @@ Even with elevated permissions, payments, account creation, passwords and verifi
 <p>Give every new session a charter with fixed fields: name, what experience and metrics it compresses, trigger method, read-only inputs, outputs, gates (green, yellow, red), budget, acceptance criteria and stop conditions. Cross-line requests go only through inbox files. When the same class of error happens twice, turn it into a check.</p>
 <p><b>Keep expansion slow.</b> Add the next line only after the currently active lines pass acceptance for two consecutive weeks. If any line oversteps its authority or budget, roll back to the previous week’s configuration. In the weekly review, delete any skill card that has gone unused for four weeks.</p>
 <p>A minimal directory tree looks like this:</p>
-<pre><code>project_root/
-  rules_file
-  first_line/
-    card
-    inbox/
-  skill_cards/</code></pre>
+<pre><code><span class="l">project_root/
+</span><span class="l">  rules_file
+</span><span class="l">  first_line/
+</span><span class="l">    card
+</span><span class="l">    inbox/
+</span><span class="l">  skill_cards/
+</span></code></pre>
 <p>Five steps to get started:</p>
 <ol><li>
 Create the minimal directory, and write your first rules file and first card.
@@ -4611,20 +4614,21 @@ The EU electronic ID row relies on a September 2026 report; a re-check on 2026-1
 <figure class="ph"><img src="img/safety-n64-zairyu-card-sample-japan.webp" width="900" height="573" alt="Specimen of Japan’s residence card (zairyū card)" loading="lazy"><figcaption><span class="num">Figure 53</span> Specimen of Japan’s residence card (zairyū card). Iwate Prefecture Government website, CC BY 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Japanese_Residence_Card_Sample.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>
 <h4>Study-abroad charter overlay</h4>
 <p>Studying abroad does not spawn a separate session; it applies a shared overlay across the Administration and Report lines in §8.6's charter format:</p>
-<pre><code>name: study-abroad-overlay
-applies_to: [administration, report]
-jurisdictions: {home: CN, host: DE}        # Example; adjust to your route
-deadlines:                                  # Drawn from Tables A6-A8; swap per host country
-  address_registration: 14d                 # DE 2 wks; JP 14d; NL 5d
-  id_card: null                             # HK 30d; KR 90d; MO special stay permit within 90d of entry (cap: course end vs permit expiry - 90d; mainland permit practice unverified); FR VLS-TS within 3 mos
-  permit_renewal: &quot;expiry - local_processing_time - buffer&quot;
-work_hours_ledger:
-  unit: &quot;per calendar year: 140 full / 280 half days&quot;   # JP: &lt;=28h in any rolling 7d; FR: 964h/yr
-  warn_at: 0.8                              # Alert at 80% of cap
-sender_allowlist: []                        # Only trusted senders for payment/doc notices; e.g., Japan ISA: no-reply&#64;service-dgft.com
-red_flags: [demand_secrecy, transfer_to_safe_account, screen_sharing, install_specified_app, cut_contact_with_family]
-rule_staleness_months: 6                    # Re-verify source pages older than 6 months
-red_lane: [submit_application, payment, cancel_number_or_account, leave_of_absence_or_withdrawal]</code></pre>
+<pre><code><span class="l">name: study-abroad-overlay
+</span><span class="l">applies_to: [administration, report]
+</span><span class="l">jurisdictions: {home: CN, host: DE}        # Example; adjust to your route
+</span><span class="l">deadlines:                                  # Drawn from Tables A6-A8; swap per host country
+</span><span class="l">  address_registration: 14d                 # DE 2 wks; JP 14d; NL 5d
+</span><span class="l">  id_card: null                             # HK 30d; KR 90d; MO special stay permit within 90d of entry (cap: course end vs permit expiry - 90d; mainland permit practice unverified); FR VLS-TS within 3 mos
+</span><span class="l">  permit_renewal: &quot;expiry - local_processing_time - buffer&quot;
+</span><span class="l">work_hours_ledger:
+</span><span class="l">  unit: &quot;per calendar year: 140 full / 280 half days&quot;   # JP: &lt;=28h in any rolling 7d; FR: 964h/yr
+</span><span class="l">  warn_at: 0.8                              # Alert at 80% of cap
+</span><span class="l">sender_allowlist: []                        # Only trusted senders for payment/doc notices; e.g., Japan ISA: no-reply&#64;service-dgft.com
+</span><span class="l">red_flags: [demand_secrecy, transfer_to_safe_account, screen_sharing, install_specified_app, cut_contact_with_family]
+</span><span class="l">rule_staleness_months: 6                    # Re-verify source pages older than 6 months
+</span><span class="l">red_lane: [submit_application, payment, cancel_number_or_account, leave_of_absence_or_withdrawal]
+</span></code></pre>
 <h2>§10 Proving robustness</h2>
 <p>Absolute safety cannot be proved; relative safety can be tested through drills and metrics, not verbal assurances.</p>
 <p>To test whether real life holds up under this framework, run quarterly drills (chaos or game days) that break one node at a time and test whether the recovery path actually works. Track six core quantities: Recovery Time Objective (RTO) and Recovery Point Objective (RPO) for each critical function; the share of critical dependencies with a verified recovery path; the backup restore-drill pass rate (an untested backup is not a backup); the same-cause repeat failure rate; <code>$/verified task</code>; and recovered hours of attention. Every drill or real incident produces a record, a blameless post-mortem and a regression test (§5). Evidence consists of drill records and metric curves, never self-assessment.</p>
@@ -4801,7 +4805,7 @@ red_lane: [submit_application, payment, cancel_number_or_account, leave_of_absen
 <footer class="src"><p id="fn-en-unknowns"><b>1</b> Compare Donald Rumsfeld's known/unknown matrix and Frank Knight's distinction between measurable risk and unmeasurable uncertainty.</p><p id="fn-en-us-social"><b>2</b> Since 2025-06-18, the US Department of State has required F, M and J visa applicants to set all social media accounts to public for "online presence" vetting; updated 2026-03-25 to expand vetting to additional visa categories.</p><p id="fn-en-us-ds"><b>3</b> On 2026-07-17, DHS published a final rule proposing fixed admission periods to replace Duration of Status (D/S), matching the I-20 programme length up to 4 years and reducing the F-1 post-completion grace period from 60 days to 30 days, with an original effective date of 2026-09-15. On 2026-09-14, the US District Court for the District of Massachusetts issued a nationwide preliminary injunction that left the D/S framework temporarily intact. Pages read stopped in September 2026; subsequent developments were not checked.</p></footer>
 </article>
 <a class="at" id="safety-zh" href="#articles">/0z5a</a><article id="a-safety-zh" lang="zh-Hans" hidden><h1 tabindex="-1">如何用更安全的 AI 改善真实生活体验</h1>
-<div class="by">Dezhen Lu, Claude Fable 5.2</div><style>#post .tbl{overflow-x:auto;margin:1em 0}#post .tbl table{border-collapse:collapse;min-width:100%;font-size:.78em;line-height:1.45}#post .tbl th,#post .tbl td{padding:5px 12px 5px 0;text-align:left;vertical-align:top;min-width:7em;border-bottom:1px solid rgba(127,127,127,.35)}#post pre{overflow-x:auto;font-size:.8em}#post .eq{overflow-x:auto;margin:1.2em 0;clear:both}@media (max-width:699px){#post .eq math{font-size:.7em}}#post figure.dg{clear:both;max-width:520px;margin:1.4em auto;text-align:center}#post figure.dg img{display:block;width:100%;height:auto}#post h2,#post h3,#post h4,#post .tbl,#post pre{clear:both}#post ul,#post ol,#post blockquote{display:block}#post figure.dg figcaption{font-size:.74em;line-height:1.5;opacity:.7;margin-top:.5em}#post :not(pre)>code,#post li,#post p{overflow-wrap:anywhere}#post figcaption .num{font:.92em ui-monospace,Menlo,"PingFang SC",monospace;text-transform:uppercase;opacity:.75;margin-right:.5em}@media (min-width:700px){#post figure.dg{float:right;clear:right;width:46%;max-width:none;margin:.25em 0 .9em 1.3em;text-align:left}#post figure.dg:nth-of-type(even){float:left;clear:left;margin:.25em 1.3em .9em 0}}</style>
+<div class="by">Dezhen Lu, Claude Fable 5.2</div><style>#post .tbl{overflow-x:auto;margin:1em 0}#post .tbl table{border-collapse:collapse;min-width:100%;font-size:.78em;line-height:1.45}#post .tbl th,#post .tbl td{padding:5px 12px 5px 0;text-align:left;vertical-align:top;min-width:7em;border-bottom:1px solid rgba(127,127,127,.35)}#post pre .l{display:block;padding-left:4ch;text-indent:-4ch;line-height:1.6;text-align:left;hyphens:manual}#post pre{overflow-x:auto;font-size:.8em}#post .eq{overflow-x:auto;margin:1.2em 0;clear:both}@media (max-width:699px){#post .eq math{font-size:.7em}}#post figure.dg{clear:both;max-width:520px;margin:1.4em auto;text-align:center}#post figure.dg img{display:block;width:100%;height:auto}#post h2,#post h3,#post h4,#post h5,#post .tbl,#post pre{clear:both}#post ul,#post ol,#post blockquote{display:block}#post figure.dg figcaption{font-size:.74em;line-height:1.5;opacity:.7;margin-top:.5em}#post :not(pre)>code,#post li,#post p{overflow-wrap:anywhere}#post figcaption .num{font:.92em ui-monospace,Menlo,"PingFang SC",monospace;text-transform:uppercase;opacity:.75;margin-right:.5em}@media (min-width:700px){#post figure.dg{float:right;clear:right;width:46%;max-width:none;margin:.25em 0 .9em 1.3em;text-align:left}#post figure.dg:nth-of-type(even){float:left;clear:left;margin:.25em 1.3em .9em 0}}</style>
 <h2>§0 前言</h2>
 <p>2026 年 12 月 11 日，星期五，我通过了 Inferact 的实习面试。这是 vLLM 的创始人办的一家初创公司，我是大一本科生。准备面试的那些天，我反复想起乔治·华盛顿 1776 年 12 月的一句话，写在给弟弟约翰·奥古斯丁的一封信的草稿里，当时离他横渡特拉华河还有一周：“我相信，从未有人面临过比这更多的困境，而脱身的手段却如此之少。”当时他的军队正因短期服役期满而瓦解。学生的日程表不是战争。留在我脑子里的是这个问题的形状：许多互不相干的事同时压过来，人手远远不够。</p>
 <figure class="ph"><img src="img/safety-n02-washington-crossing-the-delaware.webp" width="900" height="577" alt="埃马努埃尔·洛伊茨《华盛顿横渡特拉华河》（1851）" loading="lazy"><figcaption><span class="num">图 1</span> 1776 年 12 月的这次渡河前一周，华盛顿写下了上面那句话。埃马努埃尔·洛伊茨《华盛顿横渡特拉华河》（1851），大都会艺术博物馆藏。公有领域，来自<a href="https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze,_MMA-NYC,_1851.jpg" target="_blank" rel="noopener">维基共享资源</a>。</figcaption></figure>
@@ -5145,11 +5149,11 @@ baseline 是人们真正在部署的那个吗？
 <p><b>交易策略在时间短、范围窄的测试里看起来更好。</b> FINSABER（Li 等，KDD 2026）在 20 年、100 多只证券上回测了用 LLM 择时的策略。一旦扩大股票池、拉长时间，此前报告的优势就明显缩小。这些策略在牛市里太保守，落后于被动基准；在熊市里太激进，回撤更大（<a href="https://arxiv.org/abs/2505.07078" target="_blank" rel="noopener">arXiv 2505.07078</a>）。</p>
 <p><b>回测还可能泄漏未来，或者过拟合。</b> He 等（2025）指出，模型如果用了回测窗口之后的数据来训练，就会泄漏未来的信息。他们训练了按时间截断的 ChronoBERT 和 ChronoGPT，发现在他们的新闻选股任务里，前视偏差不大（<a href="https://arxiv.org/abs/2502.21206" target="_blank" rel="noopener">arXiv 2502.21206</a>）。更早的时候，Bailey 等（2017）提出用 CSCV 估计回测过拟合概率（PBO）（<i>Journal of Computational Finance</i> 20(4)）。Bailey 与 López de Prado（2014，<i>Journal of Portfolio Management</i> 40(5):94–107）定义了通缩夏普比率（DSR），报告时要同时给出独立试验次数的估计。</p>
 <p><b>模型会读错财务文件。</b> FinanceBench（Islam 等，2023）收录了 10,231 个关于上市公司财报的问题。作者人工检查了 150 个抽样案例的 2,400 个回答，带检索的 GPT-4-Turbo 有 81% 答错或拒答（<a href="https://arxiv.org/abs/2311.11944" target="_blank" rel="noopener">arXiv 2311.11944</a>）。所以，从 PDF 或账单里抽出来的数字，入账前都要和银行官方导出的流水逐笔核对。</p>
-<p>##### 1. 财务在全文里的位置</p>
+<h5>1. 财务在全文里的位置</h5>
 <p>钱是 §5 里不可逆一侧最清楚的例子。转出去的钱很难再追回来，回测里赢的策略，明天也不一定赢。</p>
 <p><b>财务只守一条规矩：只读优先。</b> agent 拿的是记账的笔，永远不是付款的笔。它用权限最小的只读令牌，敏感数据在本地处理。它的工作是把账记清楚，把回测做诚实，把记录留完整。动钱的事留给人。</p>
 <p><b>省下的钱几乎都用来做验证。</b> 按 §6.1 的公式（价值 ÷ (价格 + 验证成本 + 失败概率 × 失败代价)），财务任务的失败代价高，验证又慢。所以便宜下来的 token 用在逐笔对账、抽查和回测检验上，不用来换更聪明的模型。“经验证任务”（§6）在这里指三样东西之一：一笔和银行官方导出流水对上的台账记录，一份期末余额与每个账户官方对账单一致的月报，或者一张字段齐全、通过所有检查的回测卡。三者的 <code>$/经验证任务</code> 分开记。</p>
-<p>##### 2. 台账结构：账户、资产、负债、订阅与保险</p>
+<h5>2. 台账结构：账户、资产、负债、订阅与保险</h5>
 <p>台账就是 §8 说必须集中的那部分：唯一的事实来源，存在本地，用 git 管理版本，保留三份（§8.1）。我用纯文本的复式记账，每一笔都能追到银行官方导出流水的某个文件、某一行。</p>
 <figure class="ph"><img src="img/safety-n40-luca-pacioli-summa-de.webp" width="900" height="1226" alt="卢卡·帕乔利《算术、几何、比及比例概要》1523 年托斯科拉诺版扉页" loading="lazy"><figcaption><span class="num">图 29</span> 卢卡·帕乔利《算术、几何、比及比例概要》1523 年托斯科拉诺版扉页。该书 1494 年初版于威尼斯，系统讲述了复式记账。 图：Pacioli, Luca，公有领域，<a href="https://commons.wikimedia.org/wiki/File:Pacioli_-_Summa_de_arithmetica_geometria,_1523_-_1363187.jpeg" target="_blank" rel="noopener">维基共享资源</a>。</figcaption></figure>
 <p>台账由五张表组成。每一行都有三个公共列：法域、只读数据通道（导出格式或只读 API）、最后对账日。另有一个依赖列，记下这一行在恢复图（§8）里依赖哪些节点。</p>
@@ -5157,7 +5161,7 @@ baseline 是人们真正在部署的那个吗？
 <p><b>敏感数据绝不写进技能文本（§8.1）。</b> 账号、卡号和保单号留在密钥库里。台账和技能卡使用标识清楚的代号，例如 <code>acct:de-1</code> 和 <code>acct:cn-1</code> 是两个法域的活期账户，<code>card:1</code> 是绑定的支付卡，<code>sub:1</code> 是周期性订阅。共享模板里不写我自己用的机构名称。</p>
 <p><b>依赖列让这套结构真正有用。</b> <code>card:1</code> 的自动扣款依赖 <code>acct:de-1</code>。登录这个账户依赖一个手机号，手机号又依赖运营商的保号规则（§9.1、§9.2）。这条链写进台账以后，恢复演练（§8.5、§10）就能发现这样的情况：一张 SIM 停机，三笔还款同时逾期。</p>
 <p><b>抽取出来的数字只是候选。</b> 考虑到 FinanceBench 的错误率，来自 PDF、邮件或截图的数字，要和银行官方导出流水逐笔对上才入账。对不上的进“待解释”队列，由本人处理。</p>
-<p>##### 3. 多法域账户冗余与存款保障</p>
+<h5>3. 多法域账户冗余与存款保障</h5>
 <p>把 §8 的原则用到钱上，就是台账放在一处，资金和通道放在多处。冗余有四个维度：机构、法域、币种和通道（卡、网银、手机 app、网点柜台）。每多一个维度，一次故障冻结全部资金的可能就少一种。</p>
 <p><b>存款保障管的是机构倒闭。</b> 它不管市场亏损，也不管你自己授权转账的骗局。附录的表 A1 按法域列出了保障机制、上限和计算单位（见 §9.1）。各地的计算单位不同，所以要一行一行地读，不能直接拿标称上限比大小。表里写的是标注日期当天的规定，不构成理财建议。</p>
 <p>证券账户适用另一套框架。它保的是券商倒闭时你的证券和现金还在不在，不保投资亏损：</p>
@@ -5170,7 +5174,7 @@ baseline 是人们真正在部署的那个吗？
 每个法域是不是至少有一个备用账户和一张备用卡，而且恢复因子彼此独立？主账户被冻结或卡被机器吞掉时，房租和药费还是要付。
 </li></ol>
 <p><b>冗余有维护成本。</b> 每多一个账户，就多一份年费、一组凭据、一个 KYC 更新期限，以及一重休眠风险。按 §6，这些算进安全预算。§8.6 的周复盘会标出长期闲置、又不起备份作用的账户，考虑注销，而注销仍在红闸。跨境资金规则（例如 §9.4 提到的年度购汇便利化额度）只记作约束和日历事件，session 从不执行。</p>
-<p>##### 4. 量化金融工作流的边界</p>
+<h5>4. 量化金融工作流的边界</h5>
 <p>量化研究是 §6.2“只赢 baseline”问题的个人版本，也是研究最容易滑向实盘的地方。所以边界要落在 session 能做什么上，光写一句提醒是不够的。</p>
 <p><b>这个 session 做什么（只做这三件事）：</b></p>
 <ol><li>
@@ -5192,7 +5196,7 @@ baseline 是人们真正在部署的那个吗？
 <p><b>回测卡字段</b>（全部填齐，策略才能进入前推模拟）：</p>
 <div class="tbl"><table><thead><tr><th>字段</th><th>为什么必须填写</th></tr></thead><tbody><tr><td>一句话假设</td><td>事先写明要验证什么，避免事后找补</td></tr><tr><td>数据源、版本、下载日、许可</td><td>保证可复现与可审计</td></tr><tr><td>回测区间与标的范围；退市与幸存者偏差的处理方式</td><td>FINSABER 发现，扩大股票池、拉长区间后，此前报告的优势明显缩小（前文已引）</td></tr><tr><td>若用到 LLM：模型的训练截止日</td><td>He 等（2025）指出，晚于回测窗口的训练数据会泄漏未来信息（前文已引）</td></tr><tr><td>测试过的变体数量</td><td>多重检验：试得越多，越容易撞上纯属运气的策略</td></tr><tr><td>回测过拟合概率（PBO，经由 CSCV 估计）</td><td>Bailey 等（2017），前文已引</td></tr><tr><td>通缩夏普比率（DSR），附估计独立试验数 <math><mrow><mover accent="true"><mrow><mi>N</mi></mrow><mo>^</mo></mover></mrow></math> 及其估法</td><td>衡量在扣除 <i>N</i> 次试验与非正态收益后还剩多少显著性；Bailey &amp; López de Prado（2014）</td></tr><tr><td>交易成本与滑点假设</td><td>不含成本的回测不算数（§6.2）</td></tr><tr><td>被动基准（如买入持有对应指数）及超额差值</td><td>只赢一个没人会用的基线等于零（§6.2）；FINSABER 发现 LLM 策略在牛市中落后于被动基准</td></tr><tr><td>样本外区间与前推模拟起始日</td><td>衡量传输损失的锚点</td></tr><tr><td>结论（固定模板）</td><td>“在 X 数据与 Y 假设下，相对 Z 基准的差值为……；PBO 为……”——不给建议</td></tr></tbody></table></div>
 <p>本文描述的是个人工作流，不构成投资建议。这个 session 的每份产出上都印着同样的声明。</p>
-<p>##### 5. 传输损失与 <code>$/经验证任务</code></p>
+<h5>5. 传输损失与 <code>$/经验证任务</code></h5>
 <ul><li>
 <b>台账侧</b>：每月对账时需要人工修改的条数；“待解释”队列中超过 7 天未解决的条数。
 </li><li>
@@ -5210,12 +5214,12 @@ baseline 是人们真正在部署的那个吗？
 <p>默认的续方流程分四步：提前 14 天提醒 → 核查 §9.3 的渠道与携带规则 → 起草续方或问诊请求 → 由人确认并提交。它从不调整剂量，也不建议换药。</p>
 <h4>研究与创作</h4>
 <p>报告层的这一支负责捕捉启发。它跟踪新文献，记录能验证的小实验，提炼工具技法，不代做研究判断或审美判断。</p>
-<p>##### 研究</p>
+<h5>研究</h5>
 <p>研究推流每天在只读、没有凭据的通道上运行，不执行抓来的网页里的任何指令（§11.1）。它产出一页“我的地图哪里变了”，外加一个能验证的小实验。传输损失以推流条目中实际被读完、复现或引用的比例来衡量。</p>
 <p><b>想法在有人动手之前总显得更好。</b> Si、Yang 与 Hashimoto（ICLR 2025）请一百多位 NLP 研究者盲审研究想法。LLM 生成的想法被评为更新颖（<i>p</i> &lt; 0.05），可行性略低（<a href="https://arxiv.org/abs/2409.04109" target="_blank" rel="noopener">arXiv 2409.04109</a>）。在后续研究里，43 位专家每人花 100 多小时，执行随机分配的想法并写成短文。执行之后，LLM 想法在新颖性、兴奋度、有效性和总分上都比人类想法跌得更多（<i>p</i> &lt; 0.05），有几项指标的排名还反转了（<a href="https://arxiv.org/abs/2506.20803" target="_blank" rel="noopener">arXiv 2506.20803</a>）。</p>
 <p><b>复现一篇论文更难。</b> PaperBench（Starace 等，2025）让 agent 复现 20 篇 ICML 2024 的 Spotlight 和 Oral 论文，拆成 8,316 个可以单独评分的子任务。最好的配置是 Claude 3.5 Sonnet 加开源脚手架，平均得 21.0%，低于机器学习博士的基线（<a href="https://arxiv.org/abs/2504.01848" target="_blank" rel="noopener">arXiv 2504.01848</a>）。</p>
 <p>所以每天的小实验必须小到一小时内能做完，不去复现整篇论文。在研究里，从想法到结果的落差就是传输损失。根据实验结果来学习，不看想法听起来有多新颖，就是 Schmidhuber 所说的压缩进展在日常里的样子（§4.2）。</p>
-<p>##### 创作</p>
+<h5>创作</h5>
 <p>对 Blender、SAI2、FL Studio 这类工具，session 为每款工具保留一张技能卡（快捷键、节点或图层约定、导出预设、常见的坑），用工程文件、导出物和录屏作证据。这是 §7.2 做菜那个例子的数字版。过程和成品可以记录，好不好看、好不好听不行。</p>
 <p><b>最强的系统做基本的工具操作仍然吃力。</b> BlenderGym（Gu 等，CVPR 2025）用代码做三维重建，以此评测视觉语言系统。对人类 Blender 用户来说相对容易的任务，它们仍然觉得难。推理算力在生成和验证之间怎样分配，也会影响结果（<a href="https://arxiv.org/abs/2504.01786" target="_blank" rel="noopener">arXiv 2504.01786</a>）。</p>
 <p><b>AI 的帮助能让单件作品变好，同时让整体变窄。</b> 在 Doshi 与 Hauser（<i>Science Advances</i>，2024）的在线实验里，拿到 LLM 故事点子的作者写出的故事被评为更有创意、文笔更好，原本创意较弱的作者尤其明显。这些故事彼此也更相似（<a href="https://doi.org/10.1126/sciadv.adn5290" target="_blank" rel="noopener">Science Advances 10(28)</a>）。平台数据指向同一个方向。Zhou 与 Lee（<i>PNAS Nexus</i>，2024）分析了一家美术分享平台上 50,000 多名用户的四百多万件作品。采用文生图工具的人，产量持续高出约 25%，每次浏览得到的收藏高出约 50%。最高的新颖度上升了，平均新颖度却下降了（<a href="https://doi.org/10.1093/pnasnexus/pgae052" target="_blank" rel="noopener">doi 10.1093/pnasnexus/pgae052</a>）。</p>
@@ -5236,7 +5240,7 @@ baseline 是人们真正在部署的那个吗？
 <figure class="dg"><img src="img/safety-metr-zh.svg" alt="据 Becker 等人摘要数字重绘（METR，arXiv 2507.09089）：16 名开发者，246 个任务" loading="lazy"><figcaption><span class="num">图 31</span> 据 Becker 等人摘要数字重绘（METR，<a href="https://arxiv.org/abs/2507.09089" target="_blank" rel="noopener">arXiv 2507.09089</a>）：16 名开发者，246 个任务。</figcaption></figure>
 <p><b>能力确实也在上升。</b> METR 的另一项配套研究定义了“50% 时间跨度”：AI 有一半机会完成的任务，人类专家通常要做多久。自 2019 年以来，前沿模型的这个跨度大约每七个月翻一倍，Claude 3.7 Sonnet 达到约 50 分钟（Kwa 等，2025，<a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">arXiv 2503.14499</a>）。两个结果并不矛盾。它们说明“感觉变快了”不能当证据，这和 §4.2 里 Kahneman 与 Klein 的结论一致。所以开发 session 只按计时和 CI 结果验收，从不靠自我评估。</p>
 <p>权限是拆开的，没有哪个 session 会凑齐致命三件套（§8.5）。读代码和做评审的 session 没有推送令牌。推送用的是只限 <code>agent/*</code> 分支的细粒度令牌。合并留给人。</p>
-<p>##### 比赛</p>
+<h5>比赛</h5>
 <p>比赛也归开发，包括 Kaggle 式的数据竞赛，以及算子或编程竞赛。session 压缩比赛规则（尤其是关于 AI 和外部数据的）、本地验证与公开榜单的对齐、可复现的流水线和赛后复盘。指标是本地验证分与最终榜单分的差距，以及第 <i>n</i> 次参加同类比赛的准备时间。</p>
 <p><b>agent 只在少数比赛里拿到奖牌。</b> MLE-bench（Chan 等，ICLR 2025）在 75 场 Kaggle 机器学习工程竞赛上，把 agent 和人类的公开榜基线作比较。最好的配置是 o1-preview 加 AIDE 脚手架，在 16.9% 的比赛里至少达到铜牌水平（<a href="https://arxiv.org/abs/2410.07095" target="_blank" rel="noopener">arXiv 2410.07095</a>）。在算子方面，KernelBench（Ouyang 等，2025）用 250 个 PyTorch 工作负载评测 GPU kernel 的生成，指标是 <code>fast_p</code>，即既正确、又比基线快出阈值 <i>p</i> 的比例。摘要报告，前沿推理模型开箱即用时，追平 PyTorch 基线的不到 20%，有了执行和性能剖析的反馈会好一些（<a href="https://arxiv.org/abs/2502.10517" target="_blank" rel="noopener">arXiv 2502.10517</a>）。</p>
 <p><b>榜单可不可信，取决于它的规则。</b> Roelofs 等（<a href="https://papers.nips.cc/paper/9117-a-meta-analysis-of-overfitting-in-machine-learning" target="_blank" rel="noopener">NeurIPS 2019</a>）比较了 100 多场 Kaggle 比赛的公开榜和最终榜，几乎没有发现反复使用留出集会造成严重过拟合。<i>The Leaderboard Illusion</i>（Singh 等，NeurIPS 2025）展示了相反的例子。在 Chatbot Arena 上，私下测试和选择性公开会扭曲排名，Meta 在发布 Llama 4 之前测试了 27 个私有变体（<a href="https://arxiv.org/abs/2504.20879" target="_blank" rel="noopener">arXiv 2504.20879</a>）。</p>
@@ -5244,7 +5248,7 @@ baseline 是人们真正在部署的那个吗？
 <h4>行政</h4>
 <p>行政负责身份、文书和学校事务。它压缩证件和到期日、SIM 保号规则、搬家后要通知的机构清单，以及官方来信的分类和回复办法（§8、§9.2），也处理我交给它的银行开户和就医建档。指标是错过的截止日数，以及处理第 <i>n</i> 封同类来信花的时间。读信、提醒和填表草稿在绿闸或黄闸。提交申请、注销手机号或账户在红闸。</p>
 <p><b>每个关键账号多记两列</b>：恢复路径能不能防钓鱼，以及是否依赖短信。这是按 NIST SP 800-63B-4（2025 年 7 月终版）来的。该指南纳入了可同步的认证器（例如同步的通行密钥），要求 AAL2 提供防钓鱼的选项，并在 AAL3 强制使用防钓鱼的认证器（<a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final" target="_blank" rel="noopener">NIST</a>）。留学带来的额外部分见 §9.4：落地头 30 天的依赖图、当地的期限、打工时数台账、官方发件人白名单，以及对可能过时的规则重新查证。</p>
-<p>##### 学校事务</p>
+<h5>学校事务</h5>
 <p>这个 session 压缩选课和考试报名的截止日、注册和缴费、课程资料和作业提交规则，以及学校邮件的分类。指标是错过的截止日数，以及第 <i>n</i> 次办同类手续花的时间。读取和提醒在绿闸，表格草稿在黄闸。提交报名、退课和交学费在红闸。</p>
 <p>有两项检查排在最前面。使用 AI 之前，先看每门课的 AI 规定。对国际学生来说，校内手续还牵涉居留身份：休学、退学或转学可能直接让居留失效（见 §9.4 里韩国的例子），所以这些动作永远在红闸。</p>
 <p><b>用 AI 代替学习，以后会吃亏。</b> Bastani 等（<i>PNAS</i>，2025）在土耳其近 1,000 名高中生里做了现场实验。练习时，使用类似 ChatGPT 界面（GPT Base）的学生比对照组高 48%，使用带防护的 GPT Tutor 的学生高 127%。后来考试不许用 AI，GPT Base 组比对照组低 17%，GPT Tutor 组与对照组持平（<a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">doi 10.1073/pnas.2422633122</a>）。</p>
@@ -5257,7 +5261,7 @@ baseline 是人们真正在部署的那个吗？
 <p><b>agent 在这个领域仍然很脆弱。</b> TravelPlanner（Xie 等，ICML 2024）用 1,225 个出行规划请求、近四百万条记录来测试 agent。GPT-4 的最终通过率是 0.6%，失败主要因为偏离任务、误用工具和漏掉约束（<a href="https://arxiv.org/abs/2402.01622" target="_blank" rel="noopener">arXiv 2402.01622</a>）。τ-bench（Yao 等，ICLR 2025）让客服类 agent 面对模拟用户和政策文件，按数据库的最终状态评分。gpt-4o 这类函数调用 agent 的成功率不到 50%。在零售任务上，连续 8 次都做对的不到 25%，这个指标叫 <code>pass^8</code>（<a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">arXiv 2406.12045</a>）。</p>
 <p><b>衡量长尾安全，该用的就是 <code>pass^k</code></b>，因为日常任务每次都得做对。生活 session 的验收标准一律按 <code>pass^k</code> 来写，从不用单次通过率。</p>
 <p><b>日常任务会碰到致命三件套的全部三项（§8.5），所以工作流拆成两段。</b> 负责比价和起草的 session 读商品页和评论，没有对外通信的途径。下单和付款在批准设备上带外完成（§11.1）。手机上只允许预先定义好的动作（Action-Selector，§8.5）。</p>
-<p>##### 关系与联系人</p>
+<h5>关系与联系人</h5>
 <p>对每位关键的人，这一支至少保留两条互相独立的联系渠道、彼此的约定和近况，以及重要的日子。指标是需要时联系不上的次数。</p>
 <p><b>关系也影响人能活多久。</b> Holt-Lunstad 等（<i>PLoS Medicine</i>，2010）的荟萃分析汇总了 148 项研究、308,849 名参与者。社会关系更强的人，存活的可能性高出约 50%（OR = 1.50），作者把这个效应与吸烟等公认的风险因素相比（<a href="https://doi.org/10.1371/journal.pmed.1000316" target="_blank" rel="noopener">PLoS Medicine 7(7)</a>）。</p>
 <p>这一支也保存 §1.1 所说的身边人口述通道。它的边界很严：只提醒、只整理，绝不代你给人发消息。在 §8.6 的章程总表里，它归在生活线。</p>
@@ -5302,24 +5306,25 @@ baseline 是人们真正在部署的那个吗？
 <div class="tbl"><table><thead><tr><th>线</th><th>节奏</th><th>闸道上限</th><th>三件套</th><th>防御模式</th><th>传输损失指标</th></tr></thead><tbody><tr><td>报告（财务与量化；健康；研究与创作）</td><td>每日导入银行导出流水、健康提醒与晨间研究推流；每周对账、效期/库存/续方检查、一个小实验与创作技能卡整理；就诊前 48 小时出问题清单；每月 3 日出财务月报；手动触发回测与创作任务</td><td>被动只读核心（绿闸：研究推流只读且无凭据；记账保持只读；创作只动带版本的工程副本；银行开户与就医建档登记由本人交给行政或生活，报告只记录事项、日期与查阅位置）；黄闸严格限定为给本人的离线草稿（入账提议、转账与报税材料草稿；预约与续方草稿）；交易、转账、更改账户设置与外部提交均为红闸并由本人执行；诊断、开始或停用药物及调整剂量超出 session 权限</td><td>私、不（量化侧与研究推流仅占“不”；创作亦触及“私”；无“外”）</td><td>Plan-Then-Execute；LLM Map-Reduce（用于账单邮件与研究推流）+ Context-Minimization；Dual LLM（读网页的模型碰不到健康台账；量化侧碰不到个人台账）</td><td>对账时人工改动条数；回测与本地前推模拟的落差；就诊时忘问的问题数；续方断档天数；推流条目被读完、复现或引用的比例；同类创作操作第 <i>n</i> 次耗时</td></tr><tr><td>开发（含比赛）</td><td>事件驱动（issue、PR、CI）；每日晨间汇总；赛期内每日运行加赛后复盘</td><td>黄闸：推送到 <code>agent/*</code> 分支、起草 PR、本地评测；合并、发布与向平台提交为红闸</td><td>私、不、外：拆成三段——读与推送分开，提交由本人确认</td><td>Plan-Then-Execute；令牌严格限定于 <code>agent/*</code> 分支</td><td>同类 PR 返工轮数；CI 首次通过率；本地验证分与最终榜单分的落差</td></tr><tr><td>行政（含学校事务）</td><td>每日收件分拣；每月检查证件到期与 SIM 保号；选课与考试报名期加密频率</td><td>黄闸：填表草稿；提交为红闸</td><td>私、不</td><td>LLM Map-Reduce：每封来信单独处理</td><td>错过的截止日；同类来信与手续处理耗时</td></tr><tr><td>生活（含关系与联系人）</td><td>事件驱动（购物、出行、维修）；每月寿命检查；每周联系人回顾及重要日子前 7 天提醒</td><td>黄闸：下单草稿；付款与发消息为红闸</td><td>私、不、外：拆成比价与执行两段</td><td>Plan-Then-Execute；手机端采用 Action-Selector</td><td>退货率；出行清单遗漏数；<code>pass^k</code>；联系人无法联系上的次数</td></tr><tr><td>工作流（优化与安全/恢复）</td><td>每晚压缩；每周重测；每周一审计；每季度演练</td><td>黄闸：通过回归的技能卡改动；权限、预算与凭据为红闸</td><td>私、不</td><td>Dual LLM + Action-Selector</td><td>换模型后技能测试通过率；每周 <code>$/经验证任务</code>；从零恢复关键账号耗时</td></tr></tbody></table></div>
 <p>有两条线碰到全部三项：开发（含比赛）和生活（含关系与联系人）。两条线都把读和写拆开，对外动作留在红闸。</p>
 <p>研究推流是报告层里的一支，它的章程展示了各条线共用的格式：</p>
-<pre><code>name: research-feed
-purpose: Compress new papers each day into &quot;where my map changed&quot;
-loss_metric: Share of feed items read through, reproduced or cited (weekly)
-trigger: &quot;30 6 * * *&quot;        # Daily 06:30 local time
-inputs:                       # Read-only
-  arxiv_categories: [cs.LG]   # Example; adjust to your focus
-  watch_authors: []
-  watch_repos: []
-outputs:
-  - feed/YYYY-MM-DD.md        # Three lines per item: claim, evidence, which judgement it changes
-  - experiments/next.md       # One small experiment verifiable within an hour
-lane: green                   # Read-only, no credentials
-trifecta: [untrusted]         # Touches untrusted content only
-pattern: llm-map-reduce       # Each paper processed separately; aggregation accepts structured fields only
-budget: Trailing 4-week $/verified item × 1.5; hard cap in Week 1
-acceptance: Sample 3 items weekly and verify against original papers with zero errors
-stop: Over budget 2 consecutive days, or spot-check error rate &gt; 1/3
-review: 10 minutes every Sunday</code></pre>
+<pre><code><span class="l">name: research-feed
+</span><span class="l">purpose: Compress new papers each day into &quot;where my map changed&quot;
+</span><span class="l">loss_metric: Share of feed items read through, reproduced or cited (weekly)
+</span><span class="l">trigger: &quot;30 6 * * *&quot;        # Daily 06:30 local time
+</span><span class="l">inputs:                       # Read-only
+</span><span class="l">  arxiv_categories: [cs.LG]   # Example; adjust to your focus
+</span><span class="l">  watch_authors: []
+</span><span class="l">  watch_repos: []
+</span><span class="l">outputs:
+</span><span class="l">  - feed/YYYY-MM-DD.md        # Three lines per item: claim, evidence, which judgement it changes
+</span><span class="l">  - experiments/next.md       # One small experiment verifiable within an hour
+</span><span class="l">lane: green                   # Read-only, no credentials
+</span><span class="l">trifecta: [untrusted]         # Touches untrusted content only
+</span><span class="l">pattern: llm-map-reduce       # Each paper processed separately; aggregation accepts structured fields only
+</span><span class="l">budget: Trailing 4-week $/verified item × 1.5; hard cap in Week 1
+</span><span class="l">acceptance: Sample 3 items weekly and verify against original papers with zero errors
+</span><span class="l">stop: Over budget 2 consecutive days, or spot-check error rate &gt; 1/3
+</span><span class="l">review: 10 minutes every Sunday
+</span></code></pre>
 <p><b>夜间压缩流水线</b>按设计每晚跑一次，共八步：</p>
 <ol><li>
 <b>收集</b>：只读取各 session 当天写下的全部任务记录（§13）。
@@ -5454,12 +5459,13 @@ agent 没有个人利益，也没有士气，所以我不用花力气做激励�
 <p>每个新 session 都要有一份章程，字段固定：名称，压缩什么经验和指标，触发方式，只读输入，产出，闸门（绿、黄、红），预算，验收标准，停止条件。跨线请求只走收件箱文件。同一类错误出现两次，就写成检查。</p>
 <p><b>扩展要慢。</b> 当前启用的线连续两周通过验收，才加下一条。任何一条线越权或超支，就退回上一周的配置。每周复盘时，删掉四周没用过的技能卡。</p>
 <p>最小目录树如下：</p>
-<pre><code>项目目录/
-  规矩文件
-  第一条线/
-    卡片
-    收件箱/
-  技能卡/</code></pre>
+<pre><code><span class="l">项目目录/
+</span><span class="l">  规矩文件
+</span><span class="l">  第一条线/
+</span><span class="l">    卡片
+</span><span class="l">    收件箱/
+</span><span class="l">  技能卡/
+</span></code></pre>
 <p>起步五步：</p>
 <ol><li>
 建好最小目录，写下第一份规矩文件和第一张卡片。
@@ -5659,20 +5665,21 @@ agent 没有个人利益，也没有士气，所以我不用花力气做激励�
 <figure class="ph"><img src="img/safety-n64-zairyu-card-sample-japan.webp" width="900" height="573" alt="日本在留卡样张" loading="lazy"><figcaption><span class="num">图 53</span> 日本在留卡样张。 图：Iwate Prefecture Government website，CC BY 4.0，<a href="https://commons.wikimedia.org/wiki/File:Japanese_Residence_Card_Sample.jpg" target="_blank" rel="noopener">维基共享资源</a>。</figcaption></figure>
 <h4>留学章程补丁</h4>
 <p>留学不另起一个独立 session，而是在行政与报告两条线上叠加一层共用补丁，沿用 §8.6 的章程格式：</p>
-<pre><code>name: study-abroad-overlay
-applies_to: [administration, report]
-jurisdictions: {home: CN, host: DE}        # Example; adjust to your route
-deadlines:                                  # Drawn from Tables A6-A8; swap per host country
-  address_registration: 14d                 # DE 2 wks; JP 14d; NL 5d
-  id_card: null                             # HK 30d; KR 90d; MO special stay permit within 90d of entry (cap: course end vs permit expiry - 90d; mainland permit practice unverified); FR VLS-TS within 3 mos
-  permit_renewal: &quot;expiry - local_processing_time - buffer&quot;
-work_hours_ledger:
-  unit: &quot;per calendar year: 140 full / 280 half days&quot;   # JP: &lt;=28h in any rolling 7d; FR: 964h/yr
-  warn_at: 0.8                              # Alert at 80% of cap
-sender_allowlist: []                        # Only trusted senders for payment/doc notices; e.g., Japan ISA: no-reply&#64;service-dgft.com
-red_flags: [demand_secrecy, transfer_to_safe_account, screen_sharing, install_specified_app, cut_contact_with_family]
-rule_staleness_months: 6                    # Re-verify source pages older than 6 months
-red_lane: [submit_application, payment, cancel_number_or_account, leave_of_absence_or_withdrawal]</code></pre>
+<pre><code><span class="l">name: study-abroad-overlay
+</span><span class="l">applies_to: [administration, report]
+</span><span class="l">jurisdictions: {home: CN, host: DE}        # Example; adjust to your route
+</span><span class="l">deadlines:                                  # Drawn from Tables A6-A8; swap per host country
+</span><span class="l">  address_registration: 14d                 # DE 2 wks; JP 14d; NL 5d
+</span><span class="l">  id_card: null                             # HK 30d; KR 90d; MO special stay permit within 90d of entry (cap: course end vs permit expiry - 90d; mainland permit practice unverified); FR VLS-TS within 3 mos
+</span><span class="l">  permit_renewal: &quot;expiry - local_processing_time - buffer&quot;
+</span><span class="l">work_hours_ledger:
+</span><span class="l">  unit: &quot;per calendar year: 140 full / 280 half days&quot;   # JP: &lt;=28h in any rolling 7d; FR: 964h/yr
+</span><span class="l">  warn_at: 0.8                              # Alert at 80% of cap
+</span><span class="l">sender_allowlist: []                        # Only trusted senders for payment/doc notices; e.g., Japan ISA: no-reply&#64;service-dgft.com
+</span><span class="l">red_flags: [demand_secrecy, transfer_to_safe_account, screen_sharing, install_specified_app, cut_contact_with_family]
+</span><span class="l">rule_staleness_months: 6                    # Re-verify source pages older than 6 months
+</span><span class="l">red_lane: [submit_application, payment, cancel_number_or_account, leave_of_absence_or_withdrawal]
+</span></code></pre>
 <h2>§10 证明鲁棒性</h2>
 <p>绝对安全无法证明，相对安全可以靠演练和指标来测，不靠口头保证。</p>
 <p>要测试真实生活在这套框架下是否经得住考验，可以开展季度演练（chaos 或 game day），每次破坏一个节点，测试恢复路径是否真的通。追踪六项核心指标：每个关键功能的恢复时间目标（RTO）与恢复点目标（RPO）；关键依赖中有“已验证恢复路径”的占比；备份还原演练通过率（没还原过的备份不算备份）；同因重复失败率；<code>$/经验证任务</code>；以及回收的注意力小时数。每次演练或真实事故都要产出一条记录、一次无责复盘和一个回归测试（§5）。证据由演练记录加指标曲线构成，从来不是自评。</p>

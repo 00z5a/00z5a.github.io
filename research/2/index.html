@@ -37,8 +37,8 @@
 <style>
 /* Black void, paper-plane architecture in WebGL, aqua windows floating over it.
    Scrolling stays on the compositor: windows are opaque, only one element samples the backdrop. */
-@font-face{font-family:FPJ;src:url(fp-ja.woff2) format("woff2");font-display:swap}
-@font-face{font-family:FP;src:url(fp-zh.woff2) format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:FPJ;src:url(fp-ja.woff2?2) format("woff2");font-display:swap}
+@font-face{font-family:FP;src:url(fp-zh.woff2?2) format("woff2");font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF}
 @font-face{font-family:FP;src:url(fonts/fp.woff2) format("woff2");font-display:swap}
 @font-face{font-family:SR;src:url(fonts/sr.woff2) format("woff2");font-display:swap;unicode-range:U+0-2017,U+201E-10FFFF}
 @font-face{font-family:SR;src:url(fonts/sr-x.woff2) format("woff2");font-display:swap;unicode-range:U+A1,U+AB,U+BB,U+BF,U+C0,U+C1,U+C2,U+C4,U+C6,U+C7,U+C8,U+C9,U+CA,U+CB,U+CE,U+CF,U+D1,U+D3,U+D4,U+D6,U+D9,U+DA,U+DB,U+DC,U+DF,U+E0,U+E1,U+E2,U+E4,U+E6,U+E7,U+E8,U+E9,U+EA,U+EB,U+ED,U+EE,U+EF,U+F1,U+F3,U+F4,U+F6,U+F9,U+FA,U+FB,U+FC,U+152,U+153,U+2026}
@@ -82,7 +82,7 @@
   --px:MCP,FP,"PingFang SC","Noto Sans CJK SC",ui-monospace,monospace;
   --serif:SR,"Songti SC","Noto Serif CJK SC",Georgia,serif;
   --disp:DS,"Songti SC","Noto Serif CJK SC",Georgia,serif;
-  --mc:MC,ui-monospace,Menlo,monospace;--pxm:18px;--pxl:24px;--chroma:#25c8ff;
+  --mc:MC,ui-monospace,Menlo,monospace;--code:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--pxm:18px;--pxl:24px;--chroma:#25c8ff;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Noto Sans SC",system-ui,sans-serif;
   --ps:SS4,"Songti SC","Noto Serif CJK SC",Georgia,serif;--pi:IN,-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",system-ui,sans-serif;
   color-scheme:light;
@@ -459,6 +459,7 @@ html.post #post{opacity:1;transition-delay:.42s}
 /* A paper in full: the headings, display equations, figures (the PDF's drawing as a mask, painted in the text colour), tables and references. */
 #ptext h3{margin:1.9em 0 .6em;font:700 1.06em/1.4 var(--serif)}
 #ptext h4{margin:1.5em 0 .5em;font:italic 400 1em/1.45 var(--serif)}
+#ptext h5{margin:1.3em 0 .4em;font:700 .95em/1.45 var(--serif)}
 #ptext .eq{display:flex;align-items:center;gap:1em;margin:0 0 1em;overflow-x:auto;overflow-y:hidden}
 #ptext .eq math{flex:1 1 auto}
 #ptext .eqn{flex:none;font:400 .78em var(--pi)}
@@ -479,12 +480,12 @@ html.post #post{opacity:1;transition-delay:.42s}
 #ptext table{border-collapse:collapse;min-width:100%;font:400 12.5px/1.45 var(--pi);font-variant-numeric:tabular-nums}
 #ptext th,#ptext td{padding:5px 12px 5px 0;text-align:left;vertical-align:top;border-bottom:1px solid rgba(127,127,127,.35);border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
 #ptext th{font-weight:500}
-#ptext pre{margin:0 0 1em;overflow-x:auto;font:400 12.5px/1.6 var(--mc)}
+#ptext pre{margin:0 0 1em;white-space:pre-wrap;overflow-wrap:anywhere;font:400 12.5px/1.6 var(--code)}
 #ptext article ul,#ptext article ol{margin:0 0 1em;padding-left:1.4em}
 #ptext article li{margin:0 0 .4em}
 #ptext .refs{font-size:.8em;line-height:1.55}
 #ptext .fn{font-size:.8em}
-#ptext code{font:400 .86em var(--mc)}
+#ptext code{font:400 .86em var(--code)}
 #ptext .sc{font-variant:small-caps}
 #ptext sup,#ptext sub{line-height:0}
 #ptext .by,#ptext .meta{font:400 .78em/1.65 var(--pi)}
