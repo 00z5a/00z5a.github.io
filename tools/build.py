@@ -14,7 +14,7 @@ Derived from them, and written by this script:
 
 Not derived, only checked (check_404): 404.html is written by hand, an independent page, since no route of the page relies on
 it (every address the page can show has its own index.html, so the page never needs the host's 404 to open one). The share-card
-stubs article/4, article/5 and research/6.. are edited by hand as well; img/og-home.png is made by tools/og.py.
+stubs article/4, article/5 and research/6.. are edited by hand as well; img/og-icon.png is made by tools/og.py.
 
 usage:  python3 -I tools/build.py            write them
         python3 -I tools/build.py --check    change nothing; exit 1 if one of them is out of date
@@ -36,7 +36,7 @@ ESSAYS = {1: 'revelation', 2: 'grace', 3: 'girona', 4: 'phenomena', 5: 'kami', 6
 LANGS = 'en zh jp de he fr es ko la ru pt nl vi th hi'.split()
 CANON = '<link rel="canonical" href="%s">\n' % SITE
 OGURL = '<meta property="og:url" content="%s">\n' % SITE
-CARD = 'img/og-home.png'  # the home page's share card (tools/og.py)
+CARD = 'img/og-icon.png'  # the home page's share card, the icon drawn large (tools/og.py)
 
 LAZY = re.compile(r'<article id="(a-[^"]+)"([^>]*?) data-lazy="af/([^"]+)\.htm"([^>]*)>(.*?)</article>'
                   r'<p class="pl"[^>]*><a href="plain\.html#[^"]+">[^<]*</a></p>', re.S)
@@ -130,8 +130,8 @@ def check_static(index):
     else:
         with open(p, 'rb') as f:
             head = f.read(24)
-        if head[:8] != b'\x89PNG\r\n\x1a\n' or struct.unpack('>II', head[16:24]) != (1200, 630):
-            bad.append(CARD + ' is not a 1200 x 630 PNG')
+        if head[:8] != b'\x89PNG\r\n\x1a\n' or struct.unpack('>II', head[16:24]) != (600, 600):
+            bad.append(CARD + ' is not a 600 x 600 PNG')
         if os.path.getsize(p) > 300 * 1024:
             bad.append(CARD + ' is over 300 KB')
     for k in ('og:image', 'twitter:image'):
