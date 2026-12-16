@@ -355,6 +355,8 @@ html.dir #dhome{opacity:1;visibility:visible;transition:opacity .35s ease .32s}
 #desk .win.drag,#desk .win.ov{box-shadow:8px 8px 0 var(--deep)}
 /* On a phone the hard pixel shadow goes only to the window nearest the middle of the screen. */
 @media (max-width:699px){#desk .win.ov{box-shadow:none}#desk .win.mid{box-shadow:8px 8px 0 var(--deep)}}
+/* Phones: the home Research window shows the first three papers; the rest are under "more", whose window clones the whole list. */
+@media (max-width:699px){html.js #papers>.pap>li:nth-child(n+4){display:none}}
 @media (min-width:900px) and (pointer:fine){#desk .win>.bar{cursor:var(--xcur,move)}
 #desk .win>.bar h2.go{cursor:pointer}}
 html.dragging,html.dragging *{cursor:var(--xcur,move)!important}
