@@ -4,11 +4,11 @@
  --chk:conic-gradient(var(--inkc) 25%,var(--papc) 0 50%,var(--inkc) 0 75%,var(--papc) 0) 0 0/calc(var(--k)*2) calc(var(--k)*2)}
 #vig,#grade{display:none!important}
 #gl{image-rendering:pixelated}
-/* 窗口在深色模式里也是白纸黑字，和原站一致 */
+/* 窗口在深色模式里也是白纸黑字，和原站一致；“more”打开的目录窗（#dirwin）和主页的窗一样 */
 #desk .win,#dirwin{--inkc:#111;--papc:#fff;--dots:conic-gradient(from 270deg at 50% 50%,#111 90deg,transparent 0) 0 0/calc(var(--k)*2) calc(var(--k)*2)}
-#desk .win{background:var(--papc);border:var(--b) solid var(--inkc);outline:var(--b) solid var(--papc);border-radius:0}
-#desk .win>.bar{background:var(--dots),var(--papc);border-bottom:var(--b) solid var(--inkc)}
-#desk .win>.bar h2{background:var(--papc);color:var(--inkc);padding:3px 8px;outline:var(--b) solid var(--inkc);outline-offset:0}
+#desk .win,#dirwin{background:var(--papc);border:var(--b) solid var(--inkc);outline:var(--b) solid var(--papc);border-radius:0}
+#desk .win>.bar,#dirwin>.bar{background:var(--dots),var(--papc);border-bottom:var(--b) solid var(--inkc)}
+#desk .win>.bar h2,#dirwin>.bar h2{background:var(--papc);color:var(--inkc);padding:3px 8px;outline:var(--b) solid var(--inkc);outline-offset:0}
 #about{overflow:visible!important;contain:none!important}
 /* 零光 213×165 格，每格 --pk（≈场景像素的 4/3，取整到设备像素）；最下面约 16 格是搭在窗沿上的袖子，盖住标题栏的上边 */
 #peek{position:absolute;right:calc(var(--k)*-6);bottom:calc(100% - var(--pk)*15);width:calc(var(--pk)*213);height:calc(var(--pk)*165);image-rendering:pixelated;pointer-events:none;z-index:2}
@@ -18,7 +18,7 @@ html[data-theme=dark]{--inkc:#dff6ff;--papc:#04081a}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]){--inkc:#dff6ff;--papc:#04081a}}
 .more a{background:var(--papc)!important;border:var(--b) solid var(--inkc)!important;box-shadow:none!important;color:var(--inkc)!important}
 .more a:hover{background:var(--inkc)!important;color:var(--papc)!important}
-#desk .win{box-shadow:none!important}
+#desk .win,#dirwin{box-shadow:none!important}
 #prefs button,.links .k{border-radius:0!important;background:var(--papc)!important;color:var(--inkc)!important;box-shadow:0 0 0 2px var(--inkc)!important}
 #prefs button:hover,.links a:hover .k{background:var(--inkc)!important;color:var(--papc)!important}
 #prefs button *{border-radius:0!important;background:none!important;box-shadow:none!important}

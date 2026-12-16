@@ -677,7 +677,7 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
 </script>
 <script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;const u=/^\/article\/\d+\/([a-z]{2})\/?$/.exec(location.pathname);if(u){const k=u[1]=='jp'?'ja':u[1];if(L[k])l=k}if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
 
-<link rel="stylesheet" href="pixel.css">
+<link rel="stylesheet" href="pixel.css?2">
 <script defer src="hikari.js"></script>
 <canvas id="gl" aria-hidden="true"></canvas>
 <p id="nojs">The plain page: every window and list reads as it is, and the full text of every essay is on <a href="plain.html">plain.html</a>. The scene, the language key and the reading effects need a current browser with JavaScript on.</p>
