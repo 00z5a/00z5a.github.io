@@ -12,6 +12,11 @@ Derived from them, and written by this script:
   COPIES       the SPA fallbacks: copies of index.html that differ from it in two lines, the canonical link and og:url, which
                name the address the copy is served at (research/3/index.html: https://dezhen.lu/research/3/)
 
+  X.html       beside every X/index.html: the same page, so that /X answers 200 itself. Cloudflare Pages answers /X with a 308 to /X/
+               when only X/index.html exists, and X's link-card crawler shows no card for a link that redirects with 308; with both
+               files, /X and /X/ each answer 200 (checked with wrangler pages dev). The pages name absolute addresses and have
+               <base href="/">, so being served one level up changes nothing.
+
 Not derived, only checked (check_404): 404.html is written by hand, an independent page, since no route of the page relies on
 it (every address the page can show has its own index.html, so the page never needs the host's 404 to open one). The share-card
 stubs article/4, article/5 and research/6.. are edited by hand as well; img/og-icon.png is made by tools/og.py.
@@ -148,6 +153,15 @@ def main(check):
     for n, key in ESSAYS.items():
         for code in LANGS:
             want['article/%d/%s/index.html' % (n, code)] = lang_stub(n, key, code)
+    # an address without its closing slash answers by itself, not with a redirect (the hand-edited stubs are read as they are)
+    for top, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('tools', 'node_modules')]
+        rel = os.path.relpath(top, ROOT)
+        if rel != '.' and 'index.html' in files:
+            idx = rel.replace(os.sep, '/') + '/index.html'
+            text = want[idx] if idx in want else read(idx)
+            if '<base href="/"' in text:  # the page's own addresses are all from the root; cv/index.html's are too, but needs no copy
+                want[rel.replace(os.sep, '/') + '.html'] = text
     bad = []
     for p, text in want.items():
         path = os.path.join(ROOT, p)
