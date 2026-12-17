@@ -1676,6 +1676,8 @@ const want=k=>{
   let a=document.getElementById('a-'+k);if(!a)return;
   if(ALT.has(LANG)){const z=document.getElementById('a-'+k+'-'+LANG);if(z)a=z;else if(k=='revelation'&&!artFail[LANG]){artFor(LANG);return}}
   if(a.dataset.lazy&&!a.dataset.got)lazy(a).catch(()=>{});
+  /* A paper's full text is fetched the same way, so by the time it is tapped it is usually here already. */
+  else if(a.dataset.full&&!a.dataset.got)paper(a).catch(()=>{});
 };
 {const c=navigator.connection,thrifty=!!c&&(c.saveData||/2g/.test(c.effectiveType||'')),
   key=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return'';const h=a.getAttribute('href');return h[0]=='#'?h.slice(1):h[0]=='/'?ROUTES[pth(h)]||'':''};
