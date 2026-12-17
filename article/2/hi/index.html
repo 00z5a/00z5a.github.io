@@ -4,20 +4,25 @@
 <meta charset="utf-8">
 <base href="/" data-paths>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>/0z5a</title>
+<title>Machines of Loving Grace · /0z5a</title>
 <link rel="canonical" href="https://dezhen.lu/article/2/hi/">
 <meta property="og:url" content="https://dezhen.lu/article/2/hi/">
 <meta property="og:image" content="https://dezhen.lu/img/og-icon.png">
-<style>html{background:#fff}@media (prefers-color-scheme:dark){html{background:#000}}html[data-theme=light]{background:#fff}html[data-theme=dark]{background:#000}</style>
+<style>html{background:#fff}@media (prefers-color-scheme:dark){html{background:#000}}html[data-theme=light]{background:#fff}html[data-theme=dark]{background:#000}html.ld body{display:none}#crawl{max-width:46em;margin:0 auto;padding:16px 16px 72px;font:18px/1.55 Georgia,serif}#crawl img{max-width:100%;height:auto}@media (prefers-color-scheme:dark){#crawl{color:#eee}#crawl a{color:#8cf}}</style>
 <script data-loader>/* X reads no page over 2 MB and the site's one page is about 4 MB: this address carries only its share card, then puts that page
    in its own place, at this same address. Written in the oldest JavaScript, like the gate; without the page, the plain page's anchor.
    The page is asked for with max-age=0, so the browser checks it is current (a reload of this address would not otherwise).
    The page's canonical link is swapped for this address's own: left alone, the page drawn here would name the home page as its original. */
 (function(){var d=document,f='/#grace',t=null,x,c=(d.querySelector('link[rel=canonical]')||{}).href;try{t=localStorage.getItem('theme')}catch(e){}if(t=='dark'||t=='light')d.documentElement.setAttribute('data-theme',t);
-function w(){var s=x.responseText;if(c)s=s.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+c+'">');d.open();d.write(s);d.close()}
+d.documentElement.className='ld';function w(){var s=x.responseText;if(c)s=s.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+c+'">');d.open();d.write(s);d.close()}
 try{x=new XMLHttpRequest();x.onreadystatechange=function(){if(x.readyState!=4)return;if(x.status!=200||x.responseText.indexOf('<title>/0z5a</title>')<0){location.replace(f);return}
 if(d.readyState=='loading')d.addEventListener('DOMContentLoaded',w);else w()};x.open('GET','/',true);x.setRequestHeader('Cache-Control','max-age=0');x.send()}catch(e){location.replace(f)}})();
 </script>
 </head>
-<body><noscript><p><a href="/#grace">/0z5a</a></p></noscript></body>
+<body><noscript><p><a href="/#grace">/0z5a</a></p></noscript><!--crawl-->
+<section id="crawl" lang="hi">
+<article><h1 tabindex="-1">Machines of Loving Grace</h1><div class="by">Dario Amodei</div><h2>सार</h2><p>अक्टूबर 2024 में Anthropic के मुख्य कार्यकारी <i class="pn">डारियो अमोदेई</i> ने लंबा निबंध <i>Machines of Loving Grace</i> प्रकाशित किया। जहाँ शक्तिशाली AI के बारे में ज़्यादातर बातें, उनकी अपनी भी, जोखिम के बारे में होती हैं, वहीं यहाँ वे जितना हो सके ठोस रूप में बताते हैं कि अगर जोखिमों को सँभाल लिया जाए तो क्या-क्या अच्छा हो सकता है। वे ऐसे AI की कल्पना करते हैं जो अधिकांश क्षेत्रों में किसी नोबेल पुरस्कार विजेता से अधिक बुद्धिमान हो, कई दिनों तक अपने आप काम कर सके और एक साथ लाखों प्रतियों में चल सके: “एक डेटा सेंटर में प्रतिभाओं का देश”। उनका तर्क है कि उसे सीमित करने वाली चीज़ बुद्धि नहीं, बल्कि उसके आसपास की दुनिया है: समय लेने वाले प्रयोग, वह डेटा जो अभी मौजूद ही नहीं है, भौतिक नियम, और लोग। फिर वे बारी-बारी से पाँच क्षेत्रों को लेते हैं: जीवविज्ञान और चिकित्सा, जहाँ पचास से सौ साल की प्रगति पाँच या दस साल में आ सकती है; तंत्रिका विज्ञान और मानसिक स्वास्थ्य; आर्थिक विकास और गरीबी; शांति और शासन; और काम और अर्थ। शीर्षक <i class="pn">रिचर्ड ब्रॉटिगन</i> की 1967 की एक कविता से लिया गया है।</p><h2>मैं AI इन्फ्रास्ट्रक्चर पर क्यों काम करता हूँ</h2><p>मैं मशीन लर्निंग के एल्गोरिदम में अच्छा नहीं हूँ। लंबे समय तक मैं AI से आई अपने करियर की चिंता से जूझता रहा, और एक दिन मेरे विचार और मेरे टोकन दोनों खत्म हो गए; शायद मैंने लोगों पर अच्छी छाप नहीं छोड़ी। मैं न शरीर से स्वस्थ हूँ, न मन से; लंबे समय तक मैं बस दिन काटने के लिए भी दूसरों पर निर्भर रहा, और मुझे नहीं पता कि AI के युग में मेरी राह कहाँ है।</p><p>तो फिर मुझे आगे क्या बढ़ाता है? शायद सिर्फ़ वे पल, जब कोई ऑप्टिमाइज़ेशन अपनी गति-वृद्धि का प्रतिशत दिखाता है, जब GPU के पंखे यथार्थ के अँधेरे को बटकर सच्ची रोशनी का एक धागा बना देते हैं। AI के साथ इन्फ्रास्ट्रक्चर को बेहतर बनाने ने मुझे यह अवसर दिया है।</p><p>अनुग्रह वह है जो उससे परे है जहाँ तक कोई व्यक्ति अपने बल पर पहुँच सकता है। मेरा गहरा विश्वास है कि AI के साथ इन्फ्रास्ट्रक्चर को बेहतर बनाना उसी अनुग्रह का एक रूप है: इस युग में एंड-टू-एंड लाभ मेरे लिए अनुग्रह पाने और मन को स्थिर रखने का एक महत्वपूर्ण मार्ग बन गया है।</p><h2>निबंध</h2><p>पूरा निबंध <i class="pn">अमोदेई</i> की वेबसाइट पर है। यह उनकी रचना है, इसलिए यह पृष्ठ उसकी नकल करने के बजाय उसका लिंक देता है।</p><p class="go"><a href="https://darioamodei.com/machines-of-loving-grace" target="_blank" rel="noopener">निबंध पढ़ें →</a></p><footer class="src"><p><b>स्रोत</b><i class="pn">Dario Amodei</i>, <a href="https://darioamodei.com/machines-of-loving-grace" target="_blank" rel="noopener"><i>Machines of Loving Grace</i></a>, अक्टूबर 2024। सार मेरे अपने शब्दों में है, उद्धरण नहीं।</p></footer></article>
+</section>
+
+<!--/crawl--></body>
 </html>

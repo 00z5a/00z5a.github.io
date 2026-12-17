@@ -4,20 +4,25 @@
 <meta charset="utf-8">
 <base href="/" data-paths>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>/0z5a</title>
+<title>Machines of Loving Grace · /0z5a</title>
 <link rel="canonical" href="https://dezhen.lu/article/2/he/">
 <meta property="og:url" content="https://dezhen.lu/article/2/he/">
 <meta property="og:image" content="https://dezhen.lu/img/og-icon.png">
-<style>html{background:#fff}@media (prefers-color-scheme:dark){html{background:#000}}html[data-theme=light]{background:#fff}html[data-theme=dark]{background:#000}</style>
+<style>html{background:#fff}@media (prefers-color-scheme:dark){html{background:#000}}html[data-theme=light]{background:#fff}html[data-theme=dark]{background:#000}html.ld body{display:none}#crawl{max-width:46em;margin:0 auto;padding:16px 16px 72px;font:18px/1.55 Georgia,serif}#crawl img{max-width:100%;height:auto}@media (prefers-color-scheme:dark){#crawl{color:#eee}#crawl a{color:#8cf}}</style>
 <script data-loader>/* X reads no page over 2 MB and the site's one page is about 4 MB: this address carries only its share card, then puts that page
    in its own place, at this same address. Written in the oldest JavaScript, like the gate; without the page, the plain page's anchor.
    The page is asked for with max-age=0, so the browser checks it is current (a reload of this address would not otherwise).
    The page's canonical link is swapped for this address's own: left alone, the page drawn here would name the home page as its original. */
 (function(){var d=document,f='/#grace',t=null,x,c=(d.querySelector('link[rel=canonical]')||{}).href;try{t=localStorage.getItem('theme')}catch(e){}if(t=='dark'||t=='light')d.documentElement.setAttribute('data-theme',t);
-function w(){var s=x.responseText;if(c)s=s.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+c+'">');d.open();d.write(s);d.close()}
+d.documentElement.className='ld';function w(){var s=x.responseText;if(c)s=s.replace(/<link rel="canonical"[^>]*>/,'<link rel="canonical" href="'+c+'">');d.open();d.write(s);d.close()}
 try{x=new XMLHttpRequest();x.onreadystatechange=function(){if(x.readyState!=4)return;if(x.status!=200||x.responseText.indexOf('<title>/0z5a</title>')<0){location.replace(f);return}
 if(d.readyState=='loading')d.addEventListener('DOMContentLoaded',w);else w()};x.open('GET','/',true);x.setRequestHeader('Cache-Control','max-age=0');x.send()}catch(e){location.replace(f)}})();
 </script>
 </head>
-<body><noscript><p><a href="/#grace">/0z5a</a></p></noscript></body>
+<body><noscript><p><a href="/#grace">/0z5a</a></p></noscript><!--crawl-->
+<section id="crawl" lang="he" dir="rtl">
+<article><h1 tabindex="-1">Machines of Loving Grace</h1><div class="by">Dario Amodei</div><h2>תקציר</h2><p>באוקטובר 2024 פרסם <i class="pn">דריו אמודיי</i>, מנכ״ל Anthropic, את המסה הארוכה <i>Machines of Loving Grace</i>. בעוד שרוב הדיבור על בינה מלאכותית חזקה, כולל שלו עצמו, עוסק בסיכונים, כאן הוא משרטט באופן מוחשי ככל האפשר מה עשוי להצליח אם נצליח לרסן את הסיכונים. הוא מדמיין בינה מלאכותית חכמה מזוכה פרס נובל ברוב התחומים, המסוגלת לעבוד בעצמה ימים שלמים ולרוץ במיליוני עותקים בו־זמנית: „ארץ של גאונים במרכז נתונים”. מה שמגביל אותה, הוא טוען, אינו האינטליגנציה אלא העולם שסביבה: ניסויים שדורשים זמן, נתונים שעדיין אינם קיימים, חוקי הטבע ובני אדם. לאחר מכן הוא עובר בזה אחר זה על חמישה תחומים: ביולוגיה ורפואה, שבהן חמישים עד מאה שנות התקדמות עשויות להגיע בתוך חמש או עשר; מדעי המוח ובריאות הנפש; פיתוח כלכלי ועוני; שלום וממשל; ועבודה ומשמעות. הכותרת לקוחה משירו של <i class="pn">ריצ׳רד בראוטיגן</i> משנת 1967.</p><h2>למה אני עובד על תשתיות בינה מלאכותית</h2><p>אני לא טוב באלגוריתמים של למידת מכונה. זמן רב נאבקתי בחרדה לגבי עתידי המקצועי שהביאה הבינה המלאכותית, ויום אחד נגמרו לי גם הרעיונות וגם הטוקנים; נראה שהשארתי אצל אנשים רושם לא טוב. אינני בריא בגוף ובנפש; זמן רב הייתי תלוי באחרים רק כדי לעבור את היום, ואינני יודע היכן דרכי בעידן הבינה המלאכותית.</p><p>מה, אם כן, ממשיך להניע אותי? אולי רק הרגעים שבהם אופטימיזציה מציגה את אחוז ההאצה שלה, כשמאווררי ה־GPU שוזרים את חשכת המציאות לחוט של אור אמיתי. פיתוח תשתיות בעזרת בינה מלאכותית נתן לי את ההזדמנות הזאת.</p><p>חסד הוא מה שמעבר למה שאדם יכול להשיג בכוחות עצמו. אני מאמין עמוקות ששיפור תשתיות יחד עם בינה מלאכותית הוא צורה אחת של אותו חסד: בעידן הזה, רווחים מקצה לקצה הפכו עבורי לדרך חשובה לקבל חסד ולמצוא יציבות בנפש.</p><h2>המסה</h2><p>המסה המלאה נמצאת באתר של <i class="pn">אמודיי</i>. זו יצירתו, ולכן הדף הזה מקשר אליה במקום להעתיק אותה.</p><p class="go"><a href="https://darioamodei.com/machines-of-loving-grace" target="_blank" rel="noopener">לקריאת המסה ←</a></p><footer class="src"><p><b>מקור</b><i class="pn">Dario Amodei</i>, <a href="https://darioamodei.com/machines-of-loving-grace" target="_blank" rel="noopener"><i>Machines of Loving Grace</i></a>, אוקטובר 2024. התקציר כתוב במילים שלי ואינו ציטוט.</p></footer></article>
+</section>
+
+<!--/crawl--></body>
 </html>
