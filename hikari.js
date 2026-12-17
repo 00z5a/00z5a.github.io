@@ -40,4 +40,9 @@ addEventListener('pointerup',e=>{wake();const r=cv.getBoundingClientRect();if(e.
 let ly=scrollY,lt=0;
 addEventListener('scroll',()=>{const now=performance.now();wake();if(now-lt<50)return;if(!touch.matches&&lt&&Math.abs(scrollY-ly)/(now-lt)>3.5)wind();ly=scrollY;lt=now},{passive:true});
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting}).observe(cv);
+/* 手不挡窗口标题：垂下的手臂从第 55 格起，会压到标题时整个往右挪；睡着时垂得更左，那时标题盖在上面 */
+const lab=document.getElementById('t-about');
+if(lab){lab.style.position='relative';lab.style.zIndex=3;
+  const clear=()=>{const d=lab.offsetLeft+lab.offsetWidth+4-(cv.offsetLeft+55*cv.offsetWidth/W);cv.style.translate=d>0?Math.ceil(d)+'px':''};
+  const ro=new ResizeObserver(clear);ro.observe(lab);ro.observe(cv);addEventListener('resize',clear);clear()}
 })();
