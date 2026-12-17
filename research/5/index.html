@@ -141,10 +141,10 @@ a{color:inherit}
 #page{position:relative;z-index:1}
 
 /* One word per beat, each set differently; the name stays torn and out of register. */
-/* The first screen ends 41 of Hikari's cells short of the window's foot, so it shows all of her and the top of the About window
-   below her (sprite row 177 on the foot, row 136 on the hero's own foot: see #desk). That is what QQ's in-app browser on iOS shows
-   with no lift, as it lays the page out above its toolbar and draws the next 41 rows under it, see-through; so there, none. */
-#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh) - 41*var(--pk,2px));min-height:480px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
+/* The first screen is framed as QQ's in-app browser on iOS frames it, on every device: all of Hikari, and 59px of the About window below
+   her (its title tab and the top of the name). The window's top is 14 of her cells below the hero's foot (see #desk). QQ and iPhone
+   Safari 26 lay the page out above a see-through toolbar about as tall as that whole foot, so there the hero is the full height (.qq). */
+#hero{box-sizing:border-box;height:calc(100*var(--vu,1svh) - 14*var(--pk,2px) - 59px);min-height:200px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
 #hero h1{position:relative;margin:0;color:transparent;font:400 40px/1 var(--mc);letter-spacing:0;font-variant-ligatures:none;-webkit-font-smoothing:none}
 #hero.off *,#hero.off h1::before,#hero.off h1::after{animation-play-state:paused}
 /* The page opens on this flash, over a plain ground, while the scene warms up unseen; the scene comes in once it is over.
@@ -183,8 +183,7 @@ html.gone #grade,html.gone #vig{visibility:hidden}
    hard shadow). The corner they cover is the articles' column of cuttings, never their words. Narrower, the same in one staggered column. */
 /* The desk starts at the hero's foot, placed so that foot cuts Hikari four cells above the white stripe on her bow (sprite row 136):
    her canvas top is the About window's top + border - 150 cells, the window's top is the hero's height + the 8px body margin + this padding,
-   so 14 cells - border - 8px puts row 136 on the hero's foot at every --pk. The hero ends 41 cells above the window's foot (see #hero), so
-   the first screen shows down to row 177: all of Hikari and the top of the About window. */
+   so 14 cells - border - 8px puts row 136 on the hero's foot, and the window's top 14 cells below it, at every --pk. */
 #desk{display:flex;flex-wrap:wrap;align-items:flex-start;gap:44px;max-width:1360px;margin-inline:auto;padding-block:calc(var(--pk,2px)*14 - var(--b,3px) - 8px) calc(12*var(--vu,1vh));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lane{display:flex;flex-direction:column;align-items:flex-start;gap:44px;min-width:0}
 #desk{--pw:clamp(440px,36vw,500px);--ov:120px}
@@ -298,15 +297,13 @@ html.dir #dhome{opacity:1;visibility:visible;transition:opacity .35s ease .32s}
 #dirwin .pap p,#dirwin .list a>span:first-child{font-size:var(--dl)}
 #dirwin .pap .m,#dirwin .list small,#dirwin .list .k{font-size:var(--dm)}
 #dirwin li::before{font-size:var(--dn)}
-/* The number hangs in its own column left of the entry, on the baseline of the title's first line. Friends are not numbered. */
+/* The number hangs in its own column left of the entry, on the baseline of the title's first line, in every directory. */
 #dirwin .pap li,#dirwin .list li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:max(12px,1.6vw);align-items:baseline}
 #dirwin li::before{grid-column:1;grid-row:1;margin:0}
 #dirwin li>*{grid-column:2;min-width:0}
-#dirwin[data-k=friends] li{display:block}
 /* In the articles' directory a Chinese, Japanese or Korean run inside a line is set at three quarters, so it stands as tall as the Latin beside it
    (a CJK glyph fills the whole pixel cell, Latin capitals about three quarters of it). */
 #dirwin .cj{font-size:.75em}
-#dirwin[data-k=friends] li::before{content:none}
 /* Where container units work, a directory is the homepage's Recent Research window blown up to the page: every size is the
    desk's own (title 18px, line under it 12px, rows 2px/12px, on a 333px row at 1440 wide) as a share of the window's width. */
 @supports (width:1cqw){
@@ -315,13 +312,15 @@ html.dir #dhome{opacity:1;visibility:visible;transition:opacity .35s ease .32s}
   #dirwin .pap p,#dirwin .list a>span:first-child{font-size:max(24px,calc(5.4cqw*var(--dk,1)));line-height:1}
   #dirwin .pap .m{font-size:max(16px,calc(3.6cqw*var(--dk,1)));line-height:1.15;margin-top:calc(.3cqw*var(--dk,1));gap:0 calc(4.2cqw*var(--dk,1))}
   #dirwin .list a{gap:0 calc(3.6cqw*var(--dk,1))}
-  #dirwin .list small{font-size:max(16px,calc(3.6cqw*var(--dk,1)));line-height:1.75;margin-top:0}
+  #dirwin .list small{font-size:max(16px,calc(3.6cqw*var(--dk,1)));line-height:1.15;margin-top:calc(.3cqw*var(--dk,1))}
+  /* an article's author or place goes under its title, where a paper's authors go */
+  #dirwin[data-k=articles] .list .k{grid-column:1/-1;justify-self:start;white-space:normal;line-height:1.15;margin-top:calc(.3cqw*var(--dk,1))}
+  #dirwin[data-k=articles] .toc a{display:block}
+  #dirwin[data-k=articles] .toc .k{display:block;margin:calc(.3cqw*var(--dk,1)) 0 0;text-align:start}
   #dirwin .list .k,#dirwin li::before{font-size:max(16px,calc(3.6cqw*var(--dk,1)))}
   #dirwin>.bar{min-height:calc(8.4cqw*var(--dk,1));padding:calc(1.2cqw*var(--dk,1)) calc(1.5cqw*var(--dk,1)) calc(1.2cqw*var(--dk,1)) calc(3cqw*var(--dk,1))}
   #dirwin>.bar h2{font-size:max(24px,calc(5.4cqw*var(--dk,1)))}
   :root:is(:lang(zh),:lang(ja),:lang(ko)) #dirwin>.bar h2{font-size:calc(.75*max(24px,calc(5.4cqw*var(--dk,1))));line-height:max(24px,calc(5.4cqw*var(--dk,1)))}
-  /* A friend's name has as much air above its ink as left of it: the left padding, less the quarter em the pixel face leaves above its capitals. */
-  #dirwin[data-k=friends] li{padding-top:calc(calc(3.6cqw*var(--dk,1)) - .251*max(24px,calc(5.4cqw*var(--dk,1))))}
   /* (a phone keeps the floors it was tuned to: titles 24px, lines under them 16px, the same 3:2 as the desk) */
 }
 
@@ -447,8 +446,8 @@ html.direct #post,html.direct #dir,html.direct #dirwin,html.direct #dhome,html.d
 #ptext article:not([data-full]):lang(he){--serif:SS4,"Times New Roman","Noto Serif Hebrew","Arial Hebrew",serif}
 /* No drop cap in Thai or Hindi: it would pull the first letter away from its marks and its headstroke. */
 #ptext article:not([data-full]):is(:lang(th),:lang(hi),:lang(he))>p:first-of-type::first-letter{float:none;margin:0;font:inherit;color:inherit;-webkit-initial-letter:normal;initial-letter:normal}
-#ptext article:not([data-full]) h1{font-family:var(--serif);font-weight:700;letter-spacing:0}
-#ptext article:not([data-full]) h2{font-family:var(--serif);font-weight:700;letter-spacing:0}
+#ptext article:not([data-full]) :is(h1,h3){font-family:SS4,var(--serif);font-weight:700;letter-spacing:0}
+#ptext article:not([data-full]) h2{font-family:SS4,var(--serif);font-weight:700;letter-spacing:0}
 #ptext article:not([data-full])>p:first-of-type::first-letter{float:left;margin:.05em .2em 0 0;font:400 3.2em/.8 LMD,var(--serif);color:var(--fg)}
 @supports (initial-letter:2) or (-webkit-initial-letter:2){
   #ptext article:not([data-full])>p:first-of-type::first-letter{float:none;margin:0 .75em 0 0;font-size:inherit;line-height:inherit;-webkit-initial-letter:2;initial-letter:2}
@@ -497,6 +496,15 @@ html.direct #post,html.direct #dir,html.direct #dirwin,html.direct #dhome,html.d
 #ptext .sc{font-variant:small-caps}
 #ptext sup,#ptext sub{line-height:0}
 #ptext .by,#ptext .meta{font:400 .78em/1.65 var(--pi)}
+/* one reader: a paper is set in the essays' face, size, measure and title block */
+#ptext article[data-full]{--serif:LMR,Georgia,serif;font-family:var(--serif);font-weight:400;font-size:19px}
+#ptext article[data-full] :is(h1,h2,h3){font-family:SS4,var(--serif);font-weight:700;letter-spacing:0}
+#ptext article[data-full] h2{margin:1.7em 0 .5em}
+#ptext article[data-full]>p:not([class]){-webkit-hyphens:auto;hyphens:auto}
+@media (min-width:700px){#ptext article[data-full]>p:not([class]){text-align:justify}}
+#ptext article[data-full]>.by{margin:-.4em 0 .15em}
+#ptext article[data-full] :is(.rt,.meta){font:400 14px/1.6 var(--serif);opacity:.72}
+#ptext article[data-full] .meta{margin-bottom:2em}
 #ptext .meta{margin-bottom:2em}
 #ptext article a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 #ptext .meta a{text-decoration:none}
@@ -637,7 +645,7 @@ html:not(.js) #gl,html:not(.js) #prefs,html:not(.js) #marks,html:not(.js) #cue,h
 html:not(.js) #pmenu,html:not(.js) #end,html:not(.js) .more,html:not(.js) #desk .scraps{display:none}
 html:not(.js) #nojs{display:block;margin:0;padding:10px 16px;font:12px/1.5 var(--px);color:var(--deep);background:var(--panel);border-bottom:1px solid var(--line)}
 #nojs a{text-decoration:underline;text-underline-offset:3px}
-html.qq #hero{height:calc(100*var(--vu,1svh))}
+@media (orientation:portrait){html.qq #hero{height:calc(100*var(--vu,1svh))}}
 html:not(.js) #hero{display:block;height:auto;min-height:0;padding:22px 16px 6px;overflow:visible}
 html:not(.js) #hero h1{color:var(--aqua);text-shadow:-2px 0 var(--line),2px 0 var(--panel)}
 html:not(.js) #hero h1::before,html:not(.js) #hero h1::after{display:none}
@@ -671,6 +679,7 @@ html:not(.js) .at:target+article+.pl{display:block;margin:0;padding:14px 0 72px;
 html:not(.js) #ptext article[data-full]::after{content:"The full text is on arXiv, at the link above.";display:block;margin-top:1.6em;font:italic 400 15px/1.5 var(--serif);opacity:.72}
 html:not(.js) #ptext article[data-full][data-ax]::after{content:"The full text is on alphaXiv, at the link above."}
 /* (a rule of its own: an engine that does not know :has() drops the whole of it, and only it) */
+html:not(.js) #peek{display:none}
 html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:not(.js):has(.at:target) #nojs{display:none!important}
 /* A link in a list is a target of its own: on a narrow screen it is 24px high at least (WCAG 2.2, 2.5.8). The affiliation lines
    are 24px apart, the padding making each link as tall as its line; the papers' links take the same room by padding and give it
@@ -693,7 +702,7 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
    While something sticks out sideways as the page is put together, a phone reports a zoomed-out viewport (innerWidth past the page's width,
    innerHeight grown with it) and need not say when it is over, so that ratio is taken back out.
    On iOS QQ (its in-app browser) the class qq: see #hero. */
-(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;r.classList.toggle('qq',/iP(hone|ad|od)/.test(navigator.userAgent)&&/\bQQ\//.test(navigator.userAgent));let w=-1,h=-1;const f=()=>{const c=t.matches&&r.clientWidth||innerWidth,H=innerWidth>c+1?Math.round(innerHeight*c/innerWidth):innerHeight;if(H&&(c!=w||!t.matches||scrollY<=0&&H!=h)){w=c;h=H;r.style.setProperty('--vu',H/100+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
+(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;const U=navigator.userAgent;r.classList.toggle('qq',/iP(hone|ad|od)/.test(U)&&/\bQQ\//.test(U)||/iPhone/.test(U)&&/Version\/(2[6-9]|[3-9]\d)\b.*Safari\//.test(U)&&!/CriOS|FxiOS|EdgiOS|OPiOS|OPT\//.test(U));let w=-1,h=-1;const f=()=>{const c=t.matches&&r.clientWidth||innerWidth,H=innerWidth>c+1?Math.round(innerHeight*c/innerWidth):innerHeight;if(H&&(c!=w||!t.matches||scrollY<=0&&H!=h)){w=c;h=H;r.style.setProperty('--vu',H/100+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
 </script>
 <script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');/* Opened at an article's, a paper's or a list's own address: nothing of the home page shows until route() has put that view up (see landed). */if(document.querySelector('base[data-paths]')&&/^\/(article|research|friend|contrib)(\/|\.html$|$)/.test(location.pathname)||/^#(p\d|all-|(revelation|grace|girona|phenomena|kami|safety)$)/.test(location.hash)){r.classList.add('direct');setTimeout(()=>r.classList.remove('direct'),30000)}let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;const u=/^\/article\/\d+\/([a-z]{2})\/?$/.exec(location.pathname);if(u){const k=u[1]=='jp'?'ja':u[1];if(L[k])l=k}if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
 
@@ -715,7 +724,7 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
         <p class="who">0z5a<span lang="ja">天使向量機</span></p>
         <p class="motto" lang="en">Machines of loving grace.</p>
         <p data-t="bio">An angel studying aesthetics, linguistics and theology. Building AI infrastructure: communication, kernels and scheduling.</p>
-        <p class="aff"><a id="uni" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener" data-t="uni">University of Tübingen</a><span class="sep" aria-hidden="true"> · </span><a href="https://uccl-project.github.io/" target="_blank" rel="noopener">uccl-project</a><span class="sep" aria-hidden="true"> · </span><a href="https://github.com/Supercomputing-System-AI-Lab" target="_blank" rel="noopener">Supercomputing System AI Lab</a></p>
+        <p class="aff"><a id="uni" href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener" data-t="uni">University of Tübingen</a><span class="sep" aria-hidden="true">&nbsp;· </span><a href="https://uccl-project.github.io/" target="_blank" rel="noopener">uccl-project</a><br><a href="https://github.com/Supercomputing-System-AI-Lab" target="_blank" rel="noopener">Supercomputing System AI Lab</a></p>
         <ul class="links"><li><a id="cvl" href="cv/en" target="_blank" rel="noopener" aria-label="CV" title="CV"><span class="k">CV</span></a></li><li><a href="https://github.com/00z5a" target="_blank" rel="me noopener" aria-label="GitHub"><span class="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 1h6v1h-6zM3 2h10v1h-10zM2 3h12v1h-12zM1 4h3v1h-3zM5 4h6v1h-6zM12 4h3v1h-3zM1 5h3v1h-3zM12 5h3v1h-3zM0 6h4v1h-4zM12 6h4v1h-4zM0 7h3v1h-3zM13 7h3v1h-3zM0 8h3v1h-3zM13 8h3v1h-3zM0 9h3v1h-3zM13 9h3v1h-3zM0 10h4v1h-4zM12 10h4v1h-4zM1 11h4v1h-4zM11 11h4v1h-4zM1 12h1v1h-1zM4 12h3v1h-3zM9 12h5v1h-5zM2 13h2v1h-2zM5 13h2v1h-2zM9 13h4v1h-4zM3 14h4v1h-4zM9 14h3v1h-3zM5 15h2v1h-2zM9 15h2v1h-2z"/></svg></span></a></li><li><a href="https://x.com/0z5aa" target="_blank" rel="me noopener" aria-label="X"><span class="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 1h3v1h-3zM13 1h2v1h-2zM1 2h1v1h-1zM3 2h1v1h-1zM12 2h2v1h-2zM1 3h1v1h-1zM4 3h1v1h-1zM11 3h2v1h-2zM2 4h1v1h-1zM5 4h1v1h-1zM10 4h2v1h-2zM3 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM4 6h1v1h-1zM7 6h3v1h-3zM5 7h1v1h-1zM8 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h2v1h-2zM8 9h1v1h-1zM10 9h1v1h-1zM4 10h2v1h-2zM9 10h1v1h-1zM11 10h1v1h-1zM3 11h2v1h-2zM10 11h1v1h-1zM12 11h1v1h-1zM2 12h2v1h-2zM11 12h1v1h-1zM13 12h1v1h-1zM1 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM0 14h2v1h-2zM13 14h3v1h-3z"/></svg></span></a></li><li><a href="https://openreview.net/profile?id=%7EDezhen_Lu1" target="_blank" rel="me noopener" aria-label="OpenReview"><span class="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1h9v1h-9zM2 2h1v1h-1zM10 2h2v1h-2zM2 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM10 4h4v1h-4zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h6v1h-6zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h7v1h-7zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h4v1h-4zM13 10h2v1h-2zM2 11h1v1h-1zM12 11h4v1h-4zM2 12h1v1h-1zM11 12h4v1h-4zM2 13h1v1h-1zM6 13h2v1h-2zM10 13h4v1h-4zM2 14h5v1h-5zM8 14h5v1h-5zM8 15h3v1h-3z"/></svg></span></a></li><li><a href="https://orcid.org/0009-0005-0068-5315" target="_blank" rel="me noopener" aria-label="ORCID"><span class="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7 0h2v1h-2zM4 1h8v1h-8zM3 2h10v1h-10zM2 3h2v1h-2zM6 3h8v1h-8zM1 4h3v1h-3zM6 4h1v1h-1zM11 4h4v1h-4zM1 5h6v1h-6zM8 5h3v1h-3zM12 5h3v1h-3zM1 6h3v1h-3zM6 6h1v1h-1zM8 6h4v1h-4zM13 6h2v1h-2zM0 7h4v1h-4zM6 7h1v1h-1zM8 7h4v1h-4zM13 7h3v1h-3zM0 8h4v1h-4zM6 8h1v1h-1zM8 8h4v1h-4zM13 8h3v1h-3zM1 9h3v1h-3zM6 9h1v1h-1zM8 9h4v1h-4zM13 9h2v1h-2zM1 10h3v1h-3zM6 10h1v1h-1zM8 10h4v1h-4zM13 10h2v1h-2zM1 11h3v1h-3zM6 11h1v1h-1zM8 11h3v1h-3zM12 11h3v1h-3zM2 12h2v1h-2zM6 12h1v1h-1zM11 12h3v1h-3zM3 13h10v1h-10zM4 14h8v1h-8zM7 15h2v1h-2z"/></svg></span></a></li><li><a id="frk" href="#all-friends" data-dir aria-label="Friends"><span class="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h3v3h-3zM2 6h5v1h-5zM1 7h7v5h-7zM10 3h3v3h-3zM9 7h5v1h-5zM9 8h6v4h-6z"/></svg></span></a></li></ul>
         <p class="pgp"><a href="pgp.asc" target="_blank" rel="pgpkey noopener" dir="ltr"><span>PGP DA33 D8B6 FA5C 9B5B A672</span> <span>937D 6C61 2EC7 C4EC 66B3</span></a></p>
       </div>
@@ -815,7 +824,7 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
 <nav id="marks" aria-label="Buildings"><a href="#girona" data-b="girona" class="off" aria-label="Torre Girona and MareNostrum"><span aria-hidden="true">i</span></a></nav>
 
 <!-- The friends' directory: never on the desk; "#all-friends" opens it from About. -->
-<div id="friends" hidden><div class="bar"><h2 id="all-friends">Friends</h2></div><ul class="list"><li><a href="https://runguoli.com" target="_blank" rel="noopener"><span>Runguo Li</span><small data-t="f_rl">Master's Student @ UIUC</small></a></li><li><a href="https://yangzhou1997.github.io" target="_blank" rel="noopener"><span>Yang Zhou</span><small data-t="f_yz">Assistant Professor @ UC Davis</small></a></li><li><a href="https://reqwey.xyz" target="_blank" rel="noopener"><span>Reqwey</span><small data-t="f_rq">Undergraduate Student @ SJTU</small></a></li><li><a href="https://korbi.ai" target="_blank" rel="noopener"><span>Korbinian Pöppel</span><small data-t="f_kp">ELLIS PhD Student @ JKU Linz</small></a></li><li><a href="https://stellarlane.github.io" target="_blank" rel="noopener"><span>Stellarlane</span><small data-t="f_rq">Undergraduate Student @ SJTU</small></a></li><li><a href="https://h2co3w.github.io" target="_blank" rel="noopener"><span>H2CO3w</span></a></li><li><a href="https://github.com/Candlest" target="_blank" rel="noopener"><span>Candlest</span><small data-t="f_cd">Undergraduate Student @ SYSU</small></a></li><li><a href="https://superone77.github.io" target="_blank" rel="noopener"><span>Wanqi Yang</span><small data-t="f_wy">PhD Student @ ELLIS Institute Tübingen &amp; MPI-IS</small></a></li><li><a href="https://caicaiis.cc" target="_blank" rel="noopener"><span>CAICAIIs</span></a></li><li><a href="https://monsoon-cs.moe" target="_blank" rel="noopener"><span>Monsoon</span><small data-t="f_ms">PhD Student @ UIUC</small></a></li><li><a href="https://blog.shanwer.top" target="_blank" rel="noopener"><span>Shanwer</span></a></li><li><a href="https://viperekura.xyz" target="_blank" rel="noopener"><span>ViperEkura</span></a></li><li><a href="https://isotr0py.github.io" target="_blank" rel="noopener"><span>Isotr0py</span><small data-t="f_is">vLLM Core Maintainer @ Inferact</small></a></li><li><a href="https://github.com/Chesszyh" target="_blank" rel="noopener"><span>Chesszyh</span><small data-t="f_cz">Undergraduate Student @ Tongji University</small></a></li><li><a href="https://github.com/Camellia86" target="_blank" rel="noopener"><span>Camellia86</span><small data-t="f_cm">AI Researcher @ XJTU</small></a></li></ul></div>
+<div id="friends" hidden><div class="bar"><h2 id="all-friends">Friends</h2></div><ul class="list"><li><a href="https://runguoli.com" target="_blank" rel="noopener"><span>Runguo Li</span><small data-t="f_rl">Master's Student @ UIUC</small></a></li><li><a href="https://yangzhou1997.github.io" target="_blank" rel="noopener"><span>Yang Zhou</span><small data-t="f_yz">Assistant Professor @ UC Davis</small></a></li><li><a href="https://reqwey.xyz" target="_blank" rel="noopener"><span>Reqwey</span><small data-t="f_rq">Undergraduate Student @ SJTU</small></a></li><li><a href="https://korbi.ai" target="_blank" rel="noopener"><span>Korbinian Pöppel</span><small data-t="f_kp">ELLIS PhD Student @ JKU Linz</small></a></li><li><a href="https://stellarlane.github.io" target="_blank" rel="noopener"><span>Stellarlane</span><small data-t="f_rq">Undergraduate Student @ SJTU</small></a></li><li><a href="https://h2co3w.github.io" target="_blank" rel="noopener"><span>H2CO3w</span></a></li><li><a href="https://github.com/Candlest" target="_blank" rel="noopener"><span>Candlest</span><small data-t="f_cd">Undergraduate Student @ SYSU</small></a></li><li><a href="https://superone77.github.io" target="_blank" rel="noopener"><span>Wanqi Yang</span><small data-t="f_wy">PhD Student @ ELLIS Institute Tübingen &amp; MPI-IS</small></a></li><li><a href="https://caicaiis.cc" target="_blank" rel="noopener"><span>CAICAIIs</span></a></li><li><a href="https://monsoon-cs.moe" target="_blank" rel="noopener"><span>Monsoon</span><small data-t="f_ms">PhD Student @ UIUC</small></a></li><li><a href="https://blog.shanwer.top" target="_blank" rel="noopener"><span>Shanwer</span></a></li><li><a href="https://isotr0py.github.io" target="_blank" rel="noopener"><span>Isotr0py</span><small data-t="f_is">vLLM Core Maintainer @ Inferact</small></a></li><li><a href="https://github.com/Chesszyh" target="_blank" rel="noopener"><span>Chesszyh</span><small data-t="f_cz">Undergraduate Student @ Tongji University</small></a></li><li><a href="https://github.com/Camellia86" target="_blank" rel="noopener"><span>Camellia86</span><small data-t="f_cm">AI Researcher @ XJTU</small></a></li></ul></div>
 
 <a id="dhome" href="#">/0z5a</a>
 <div id="dir" hidden>
@@ -1490,7 +1499,11 @@ const snapPlates=a=>{
 };
 const snap1=(a,ps)=>{
   const rg=document.createRange(),cjk=/^(zh|ja)/.test(a.lang),fs=parseFloat(getComputedStyle(a).fontSize),up=(cjk?.06:.19)*fs,dn=(cjk?.06:.12)*fs;
-  const lines=()=>{const L=[];for(const e of a.querySelectorAll(':scope>p,:scope>h2')){const t=e.getBoundingClientRect().top-1;rg.selectNodeContents(e);for(const q of rg.getClientRects())if(q.width>2&&q.top>=t)L.push(q)}return L};
+  /* Only the lines near a picture are measured: paragraphs and headings stack, so the one at a height is found by halving.
+     (Measuring every line of the article for every picture held a long essay still for seconds.) */
+  const E=[...a.querySelectorAll(':scope>p,:scope>h2')].filter(e=>e.getClientRects().length),N=E.length;
+  const at=y=>{let l=0,h=N;while(l<h){const m=l+h>>1;if(E[m].getBoundingClientRect().bottom<y)l=m+1;else h=m}return l};
+  const lines=e=>{const L=[],t=e.getBoundingClientRect().top-1;rg.selectNodeContents(e);for(const q of rg.getClientRects())if(q.width>2&&q.top>=t)L.push(q);return L};
   const p0=a.querySelector(':scope>p:not(:first-of-type)')||a.querySelector(':scope>p');if(!p0)return;
   rg.selectNodeContents(p0);const r0=rg.getClientRects()[0],pc=getComputedStyle(p0);if(!r0)return;
   const G=parseFloat(pc.lineHeight)-r0.height+parseFloat(pc.marginBottom)+up+dn;
@@ -1499,15 +1512,18 @@ const snap1=(a,ps)=>{
   for(let it=0;it<8;it++){let ch=false;
     for(const{f,w0,im}of F){
       const R=f.getBoundingClientRect();if(!R.height)continue;
-      const mt=parseFloat(getComputedStyle(f).marginTop),top0=R.top-mt,L=lines(),ov=q=>q.right>R.left+2&&q.left<R.right-2;
+      const mt=parseFloat(getComputedStyle(f).marginTop),top0=R.top-mt,ov=q=>q.right>R.left+2&&q.left<R.right-2;
       let abv=null,below=null,tgt=null;
-      for(const q of L)if(ov(q)&&q.bottom<=top0+1&&(!abv||q.bottom>abv.bottom))abv=q;
+      for(let i=Math.min(at(top0+1+fs),N-1);i>=0;i--){const b=E[i].getBoundingClientRect().bottom+fs;if(b<top0+up-G||abv&&b<=abv.bottom)break;
+        for(const q of lines(E[i]))if(ov(q)&&q.bottom<=top0+1&&(!abv||q.bottom>abv.bottom))abv=q}
       let pb=-1e9;for(const g of ps){if(g===f)break;const Q=g.getBoundingClientRect();if(Q.right>R.left+2&&Q.left<R.right-2&&Q.bottom<=top0+1)pb=Math.max(pb,Q.bottom)}
       const lo=Math.max(top0,abv?abv.bottom-up+G:-1e9,pb+G);
-      for(const q of L){const y=q.top+dn;if(y>=lo-.5&&(tgt===null||y<tgt))tgt=y}
+      for(let i=at(lo-dn-2*fs);i<N&&E[i].getBoundingClientRect().top<=lo+3-dn+fs;i++)
+        for(const q of lines(E[i])){const y=q.top+dn;if(y>=lo-.5&&(tgt===null||y<tgt))tgt=y}
       if(tgt===null||tgt-lo>3||pb+G>=lo-.5)tgt=lo;
       if(tgt!==null&&Math.abs(tgt-R.top)>.5){f.style.marginTop=Math.max(0,mt+tgt-R.top)+'px';ch=true;continue}
-      for(const q of L)if(ov(q)&&q.top>=R.bottom-1&&(!below||q.top<below.top))below=q;
+      for(let i=at(R.bottom-1-fs);i<N;i++){if(below&&E[i].getBoundingClientRect().top-fs>below.top)break;
+        for(const q of lines(E[i]))if(ov(q)&&q.top>=R.bottom-1&&(!below||q.top<below.top))below=q}
       if(below){const d=(below.top+dn-R.bottom)-G;if(Math.abs(d)>.5){
         if(f.classList.contains('ph')){const ar=im.getAttribute('height')/im.getAttribute('width'),h0=im.offsetWidth*ar,want=im.offsetHeight+d;
           if(want>h0*1.12||want<h0*.85){const w=Math.min(w0*1.15,Math.max(w0*.85,want/ar));if(Math.abs(w-R.width)>.3){f.style.width=w+'px';im.style.height='';ch=true}}
@@ -1529,7 +1545,8 @@ const scatter=()=>{
 const RT={en:n=>n+' min read',zh:n=>'预计阅读 '+n+' 分钟',ja:n=>'読了目安 約'+n+'分',de:n=>'Lesezeit '+n+' Min.',fr:n=>n+'\u00a0min de lecture',es:n=>n+' min de lectura',ko:n=>'읽는 데 약 '+n+'분',la:n=>'Lectio '+n+' min.',ru:n=>n+' мин чтения',pt:n=>n+' min de leitura',nl:n=>n+' min lezen',vi:n=>n+' phút đọc',th:n=>'อ่าน '+n+' นาที',hi:n=>n+' मिनट में पढ़ें',he:n=>'זמן קריאה: '+n+' דק׳'};
 const readTime=a=>{
   if(a.querySelector(':scope>.rt'))return;
-  const c=a.cloneNode(true);c.querySelectorAll('footer,figure,.by,.meta,.refs,math,table,pre,.eq,script,style').forEach(e=>e.remove());
+  /* (counted in a document that shows nothing: a copy made in this one fetches every picture it holds, lazy or not) */
+  const c=document.implementation.createHTMLDocument('').importNode(a,true);c.querySelectorAll('footer,figure,.by,.meta,.refs,math,table,pre,.eq,script,style').forEach(e=>e.remove());
   const H=/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/g,t=c.textContent,cj=(t.match(H)||[]).length,w=(t.replace(H,' ').match(/[A-Za-z\u00c0-\u024f\u1e00-\u1eff\u0400-\u04ff\u0900-\u097f\u05d0-\u05ea\u05f3\u05f4\u200d\uac00-\ud7af0-9]+/g)||[]).length,th=(t.match(/[\u0e00-\u0e7f]/g)||[]).length,
     l=(a.lang||'en').slice(0,2),n=Math.max(1,Math.round(cj/(l=='ja'?450:380)+th/1100+w/(l=='de'?200:230))),d=document.createElement('div');
   d.className='rt';d.textContent=(RT[l]||RT.en)(n);(a.querySelector(':scope>.by')||a.querySelector(':scope>h1')).after(d);
@@ -2458,7 +2475,8 @@ function fit(force){
   const w=innerWidth,h=Math.max(innerHeight,LVH.offsetHeight||0),dp=devicePixelRatio||1;if(!force&&w==cssW&&h<=cssH)return;
   /* 手机上同一宽度只定一次像素格：地址栏收放改变高度时，边框和人物不跟着跳 */
   const K=w<700&&w==cssW?fit.k:Math.max(1,Math.round(h*dp/(PX.rows||(w<h?640:540))));fit.k=K;cssW=w;cssH=h;scale=dp/K;cv.width=Math.ceil(w*scale);cv.height=Math.ceil(h*scale);
-  cv.style.cssText=`width:${cv.width/scale}px;height:${cv.height/scale}px;inset:0 auto auto 0;object-fit:fill`;root.style.setProperty('--k',1/scale+'px');root.style.setProperty('--pk',(w<700?Math.max(1,Math.floor(w*dp*.8/213)):Math.min(Math.round(K*4/3),Math.floor(w*dp*.92/213)))/dp+'px');PIX.size(cv.width,cv.height);dirty=true;
+  cv.style.cssText=`width:${cv.width/scale}px;height:${cv.height/scale}px;inset:0 auto auto 0;object-fit:fill`;root.style.setProperty('--k',1/scale+'px');const V=(parseFloat(root.style.getPropertyValue('--vu'))*100||innerHeight)+(w<innerHeight&&root.classList.contains('qq')?77:0);
+  root.style.setProperty('--pk',Math.max(1,Math.min(Math.round((.4*V-59)/149*dp),w<700?Math.floor(w*dp*.8/213):Math.min(Math.round(K*4/3),Math.floor(w*dp*.92/213))))/dp+'px');PIX.size(cv.width,cv.height);dirty=true;
 }
 /* (on a touch screen, against the tallest viewport seen at this width: a toolbar coming and going must not shift the camera's place) */
 const COARSE=matchMedia('(pointer:coarse)');let vhW=-1,vhMax=0;

@@ -1,4 +1,4 @@
-/* 趴在窗口上的零光（Arcaea，Hikari (Zero)，自绘同人）。hikari-peek.png：9 列表情 × 3 行抖线，每帧整张换，12.5 张／秒。
+/* 趴在窗口上的零光（Arcaea，Hikari (Zero)，自绘同人）。hikari-peek.webp（由 hikari-peek.png 无损转）：9 列表情 × 3 行抖线，每帧整张换，12.5 张／秒。
    眨眼只用闭眼两张、没有中间张；转眼珠时夹一张闭眼；点她或快速滚动来一阵风；鼠标停在她身上会笑；四十秒没动静就睡着。
    减少动态或 ?still 时停在第一张。 */
 (()=>{
@@ -30,7 +30,7 @@ function tick(now){
   }
   const k=f==WIND||f==SINK?1:asleep?6:3;if(f!=cur||n%k==0)api.show(f,(line+1)%3);
 }
-im.onload=()=>{api.show(OPEN);requestAnimationFrame(tick)};im.src='hikari-peek.png';
+im.onload=()=>{api.show(OPEN);requestAnimationFrame(tick)};im.src='hikari-peek.webp';
 /* 触屏上手指划过是在翻页，不是在看她：不记指针（否则松手后她停在歪头、转眼的帧上，像挪了位置），快速翻页也不起风。
    点她起风放在 pointerup：翻页时浏览器发的是 pointercancel，不会误触 */
 const touch=matchMedia('(pointer:coarse)');
