@@ -25,3 +25,5 @@ html[data-theme=dark]{--inkc:#dff6ff;--papc:#04081a}
 /* 下翻箭头也走硬边像素 */
 #cue{color:var(--inkc)!important;animation-timing-function:steps(2)!important}
 #cue svg{filter:none!important}
+/* 手机：脚本量出像素格之前，--pk 取最小值。默认的 2px 会让 #peek 比窄屏还宽，浏览器因此缩小页面，之后 innerWidth 变大、--pk 跟着变大，卡在缩小状态（直接打开 /article/ 之类时必现）。 */
+@media (max-width:699px){html.js{--pk:1px}}
