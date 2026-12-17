@@ -384,6 +384,8 @@ html.leaving .win,html.leaving #hero>*,html.leaving #end>*,html.leaving .bar,htm
 html.gone #page,html.gone #gl{visibility:hidden}
 #post{position:fixed;inset:0;z-index:70;background:var(--void);color:var(--fg);overflow:auto;overflow-x:hidden;overscroll-behavior:contain;opacity:0;transition:opacity .45s ease}
 html.post #post{opacity:1;transition-delay:.42s}
+html.direct #page,html.direct #gl,html.direct #grade,html.direct #vig,html.direct #marks{opacity:0!important;visibility:hidden!important;transition:none!important}
+html.direct #post,html.direct #dir,html.direct #dirwin,html.direct #dhome,html.direct #pmenu{transition:none!important}
 #sand{position:fixed;left:0;top:0;display:block;pointer-events:none;image-rendering:crisp-edges;image-rendering:pixelated}
 #ptext{--serif:SS4,SSM,Georgia,"Times New Roman",serif;position:relative;box-sizing:border-box;min-height:calc(100% + 1px);width:calc(var(--rf,1)*100%);padding:clamp(76px,calc(15*var(--vu,1vh)),150px) max(16px,2.5vw,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(clamp(16px,8vw,156px),env(safe-area-inset-left,0px));font:500 18px/1.9 var(--serif)}
 /* The text takes the whole width of a tall screen and two thirds of a wide one, and turns smoothly between with the screen's shape (--rf). */
@@ -686,10 +688,12 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
    and the foot, sized from the viewport, would jump with it at every turn of the scroll. At the top only the first screen shows, so the
    height it settles at there is the one to fit: WeChat brings in its toolbar after the page has loaded, and a height taken before that
    puts the fold, and Hikari's head, under the toolbar. A mouse-driven window follows its height as before.
+   While something sticks out sideways as the page is put together, a phone reports a zoomed-out viewport (innerWidth past the page's width,
+   innerHeight grown with it) and need not say when it is over, so that ratio is taken back out.
    On iOS QQ (its in-app browser) the class qq: see #hero. */
-(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;r.classList.toggle('qq',/iP(hone|ad|od)/.test(navigator.userAgent)&&/\bQQ\//.test(navigator.userAgent));let w=-1,h=-1;const f=()=>{if(innerHeight&&(innerWidth!=w||!t.matches||scrollY<=0&&innerHeight!=h)){w=innerWidth;h=innerHeight;r.style.setProperty('--vu',h/100+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
+(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;r.classList.toggle('qq',/iP(hone|ad|od)/.test(navigator.userAgent)&&/\bQQ\//.test(navigator.userAgent));let w=-1,h=-1;const f=()=>{const c=t.matches&&r.clientWidth||innerWidth,H=innerWidth>c+1?Math.round(innerHeight*c/innerWidth):innerHeight;if(H&&(c!=w||!t.matches||scrollY<=0&&H!=h)){w=c;h=H;r.style.setProperty('--vu',H/100+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
 </script>
-<script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;const u=/^\/article\/\d+\/([a-z]{2})\/?$/.exec(location.pathname);if(u){const k=u[1]=='jp'?'ja':u[1];if(L[k])l=k}if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
+<script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');/* Opened at an article's, a paper's or a list's own address: nothing of the home page shows until route() has put that view up (see landed). */if(document.querySelector('base[data-paths]')&&/^\/(article|research|friend|contrib)(\/|\.html$|$)/.test(location.pathname)||/^#(p\d|all-|(revelation|grace|girona|phenomena|kami|safety)$)/.test(location.hash)){r.classList.add('direct');setTimeout(()=>r.classList.remove('direct'),30000)}let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;const u=/^\/article\/\d+\/([a-z]{2})\/?$/.exec(location.pathname);if(u){const k=u[1]=='jp'?'ja':u[1];if(L[k])l=k}if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
 
 <link rel="stylesheet" href="pixel.css?2">
 <script defer src="hikari.js"></script>
@@ -1602,7 +1606,7 @@ function openDir(key){
   if(id=='contrib'){const f=document.createElement('div'),g=document.createElement('a');f.className='more foot';g.href='https://github.com/00z5a';g.target='_blank';g.rel='noopener';g.dataset.t='more';g.textContent=tr('more');f.append(g);dwin.append(f)}
   dir.hidden=false;fitDir();dir.scrollTop=ret?ret.top:0;if(ret)dirFrom=ret.from;$('#page').inert=true;
   root.classList.remove('dirgone');root.classList.add('dir');dir.classList.remove('in');
-  if(from&&from.width&&!RM)flip(from,false);else{dwin.style.transition='';dwin.style.transform=''}
+  if(from&&from.width&&!RM&&!root.classList.contains('direct'))flip(from,false);else{dwin.style.transition='';dwin.style.transform=''}
   void dir.offsetWidth;dir.classList.add('in');
   dirT=setTimeout(()=>{if(dirOpen)root.classList.add('dirgone')},600);
   h.focus({preventScroll:true});
@@ -1731,11 +1735,13 @@ function fitMath(a){
   hit.forEach(m=>{const x=document.createElement('span');x.className='mx';m.replaceWith(x);x.append(m)});
 }
 let fmT=0;addEventListener('resize',()=>{clearTimeout(fmT);fmT=setTimeout(()=>{const a=[...arts].find(x=>!x.hidden);if(a&&a.dataset.full)fitMath(a)},250)},{passive:true});
+/* Lifts html.direct once the view under it is in its final state; the styles are settled first, so nothing fades. */
+function landed(){if(root.classList.contains('direct')){void document.body.offsetWidth;root.classList.remove('direct')}}
 function route(){
   const id=rkey();
   /* an essay's address ends in the reader's language: /article/1/zh, /en, /jp (Japanese) */
   if(PATHS&&/^article\/\d+$/.test(RK[id]||'')){const to='/'+RK[id]+'/'+(LANG=='ja'?'jp':LANG);if(location.pathname!==to)history.replaceState(history.state,'',to+location.search+location.hash)}
-  if(DIRS[id]){closePost();openDir(id);return}
+  if(DIRS[id]){closePost();openDir(id);landed();return}
   let a=document.getElementById('a-'+id);const had=!!a;
   if(a&&ALT.has(LANG)){
     const l=LANG,z=document.getElementById('a-'+id+'-'+l);
@@ -1752,7 +1758,7 @@ function route(){
     lazy(b).then(()=>{},()=>{if(rkey()==id){b.dataset.err='1';oops(b)}}).then(()=>{waiting(-1);if(rkey()==id)route();delete b.dataset.err});return
   }
   if(dirOpen)closeDir(had);
-  if(!a||!a.matches('#post article')){dirBack=null;closePost();return}
+  if(!a||!a.matches('#post article')){dirBack=null;closePost();landed();return}
   clearTimeout(hide);
   const first=!postOpen;
   arts.forEach(x=>{x.hidden=x!==a});if(!a.dataset.err&&a.dataset.full!=='')readTime(a);films(a);
@@ -1763,6 +1769,7 @@ function route(){
     if(RM||!fadeFrom)root.classList.add('leaving','post','gone');
     else{stagger();root.classList.add('leaving');void post.offsetWidth;root.classList.add('post');gone=setTimeout(()=>root.classList.add('gone'),1000)}
   }
+  landed();
   a.querySelector('h1').focus({preventScroll:true});
   clearTimeout(sandT);const lag=first&&!root.classList.contains('gone')?950:0;sandT=setTimeout(()=>{if(postOpen&&!a.hidden)Sand.open(a)},lag);
   delete a.dataset.err;

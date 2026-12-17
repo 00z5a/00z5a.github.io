@@ -377,6 +377,8 @@ html.leaving .win,html.leaving #hero>*,html.leaving #end>*,html.leaving .bar,htm
 html.gone #page,html.gone #gl{visibility:hidden}
 #post{position:fixed;inset:0;z-index:70;background:var(--void);color:var(--fg);overflow:auto;overflow-x:hidden;overscroll-behavior:contain;opacity:0;transition:opacity .45s ease}
 html.post #post{opacity:1;transition-delay:.42s}
+html.direct #page,html.direct #gl,html.direct #grade,html.direct #vig,html.direct #marks{opacity:0!important;visibility:hidden!important;transition:none!important}
+html.direct #post,html.direct #dir,html.direct #dirwin,html.direct #dhome,html.direct #pmenu{transition:none!important}
 #sand{position:fixed;left:0;top:0;display:block;pointer-events:none;image-rendering:crisp-edges;image-rendering:pixelated}
 #ptext{--serif:SS4,SSM,Georgia,"Times New Roman",serif;position:relative;box-sizing:border-box;min-height:calc(100% + 1px);width:calc(var(--rf,1)*100%);padding:clamp(76px,calc(15*var(--vu,1vh)),150px) max(16px,2.5vw,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(clamp(16px,8vw,156px),env(safe-area-inset-left,0px));font:500 18px/1.9 var(--serif)}
 /* The text takes the whole width of a tall screen and two thirds of a wide one, and turns smoothly between with the screen's shape (--rf). */
