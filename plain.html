@@ -671,10 +671,9 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
 @media (max-width:699px){
 .aff,.me .aff{line-height:24px}
 .aff a,.me .aff a{padding-block:6px;background-clip:content-box}
-/* The three names one under another, each on its own line: side by side they broke in the middle of a name and ran together. The padding is given back by margin, as for the papers' links below. */
-.me .aff{display:flex;flex-direction:column;align-items:flex-start}
-.me .aff .sep{display:none}
-.me .aff a{margin-block:-6px;white-space:nowrap}
+/* The three names on one line: at 8px (two thirds of 12, still on the pixel grid of a 3x screen) they fit a phone side by side; a name never breaks in the middle. */
+.me .aff{font-size:8px}
+.me .aff a{white-space:nowrap}
 .pap .m a{padding-block:6px;margin-block:-6px;background-clip:content-box}
 .me .pgp{line-height:24px}
 .pgp a{padding-block:6px;background-clip:content-box}
