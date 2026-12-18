@@ -143,7 +143,8 @@ a{color:inherit}
 /* One word per beat, each set differently; the name stays torn and out of register. */
 /* The screen's bottom edge cuts Hikari at her bow (sprite row 136), on every device; the About window starts below the fold, its top 14 of
    her cells under it (see #desk). QQ and iPhone Safari 26 lay the page out about 77px short of the screen's bottom edge and draw on under
-   a see-through toolbar, so there the hero is that much taller (.qq). */
+   a see-through toolbar, so there the hero is that much taller (.qq). QQ's page is only about 23px short of the edge (read off the user's
+   screenshot of iOS QQ, 2026-12-18: with 77 it cut Hikari at her eyes), so there it is 23 (.qqa). */
 #hero{box-sizing:border-box;height:calc(100*var(--vu,1svh));min-height:200px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
 #hero h1{position:relative;margin:0;color:transparent;font:400 40px/1 var(--mc);letter-spacing:0;font-variant-ligatures:none;-webkit-font-smoothing:none}
 #hero.off *,#hero.off h1::before,#hero.off h1::after{animation-play-state:paused}
@@ -646,6 +647,7 @@ html:not(.js) #pmenu,html:not(.js) #end,html:not(.js) .more,html:not(.js) #desk 
 html:not(.js) #nojs{display:block;margin:0;padding:10px 16px;font:12px/1.5 var(--px);color:var(--deep);background:var(--panel);border-bottom:1px solid var(--line)}
 #nojs a{text-decoration:underline;text-underline-offset:3px}
 @media (orientation:portrait){html.qq #hero{height:calc(100*var(--vu,1svh) + 77px)}}
+@media (orientation:portrait){html.qqa #hero{height:calc(100*var(--vu,1svh) + 23px)}}
 html:not(.js) #hero{display:block;height:auto;min-height:0;padding:22px 16px 6px;overflow:visible}
 html:not(.js) #hero h1{color:var(--aqua);text-shadow:-2px 0 var(--line),2px 0 var(--panel)}
 html:not(.js) #hero h1::before,html:not(.js) #hero h1::after{display:none}
@@ -701,8 +703,8 @@ html:not(.js):has(.at:target) #page,html:not(.js):has(.at:target) #friends,html:
    puts the fold, and Hikari's head, under the toolbar. A mouse-driven window follows its height as before.
    While something sticks out sideways as the page is put together, a phone reports a zoomed-out viewport (innerWidth past the page's width,
    innerHeight grown with it) and need not say when it is over, so that ratio is taken back out.
-   On iOS QQ (its in-app browser) the class qq: see #hero. */
-(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;const U=navigator.userAgent;r.classList.toggle('qq',/iP(hone|ad|od)/.test(U)&&/\bQQ\//.test(U)||/iPhone/.test(U)&&/Version\/(2[6-9]|[3-9]\d)\b.*Safari\//.test(U)&&!/CriOS|FxiOS|EdgiOS|OPiOS|OPT\//.test(U));let w=-1,h=-1;const f=()=>{const c=t.matches&&r.clientWidth||innerWidth,H=innerWidth>c+1?Math.round(innerHeight*c/innerWidth):innerHeight;if(H&&(c!=w||!t.matches||scrollY<=0&&H!=h)){w=c;h=H;r.style.setProperty('--vu',H/100+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
+   On iOS QQ (its in-app browser) the classes qq and qqa, on iPhone Safari 26 the class qq: see #hero. */
+(()=>{const r=document.documentElement,t=matchMedia('(pointer:coarse)');if(!r.classList.contains('js'))return;const U=navigator.userAgent;r.classList.toggle('qq',/iP(hone|ad|od)/.test(U)&&/\bQQ\//.test(U)||/iPhone/.test(U)&&/Version\/(2[6-9]|[3-9]\d)\b.*Safari\//.test(U)&&!/CriOS|FxiOS|EdgiOS|OPiOS|OPT\//.test(U));r.classList.toggle('qqa',/iP(hone|ad|od)/.test(U)&&/\bQQ\//.test(U));let w=-1,h=-1;const f=()=>{const c=t.matches&&r.clientWidth||innerWidth,H=innerWidth>c+1?Math.round(innerHeight*c/innerWidth):innerHeight;if(H&&(c!=w||!t.matches||scrollY<=0&&H!=h)){w=c;h=H;r.style.setProperty('--vu',H/100+'px')}};f();addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800)})();
 </script>
 <script>(()=>{const r=document.documentElement,L={zh:'zh-Hans',en:'en',ja:'ja',de:'de',he:'he',fr:'fr',es:'es',ko:'ko',la:'la',ru:'ru',pt:'pt',nl:'nl',vi:'vi',th:'th',hi:'hi'};if(!r.classList.contains('js'))return;r.classList.add('top');/* Opened at an article's, a paper's or a list's own address: nothing of the home page shows until route() has put that view up (see landed). */if(document.querySelector('base[data-paths]')&&/^\/(article|research|friend|contrib)(\/|\.html$|$)/.test(location.pathname)||/^#(p\d|all-|(revelation|grace|girona|phenomena|kami|safety)$)/.test(location.hash)){r.classList.add('direct');setTimeout(()=>r.classList.remove('direct'),30000)}let t=null,l=null;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}if(t=='dark'||t=='light')r.dataset.theme=t;const u=/^\/article\/\d+\/([a-z]{2})\/?$/.exec(location.pathname);if(u){const k=u[1]=='jp'?'ja':u[1];if(L[k])l=k}if(!L[l]){l='en';for(const x of(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const k=String(x).slice(0,2).toLowerCase();if(L[k]){l=k;break}}}r.lang=L[l]})()</script>
 
