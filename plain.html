@@ -135,9 +135,9 @@ a{color:inherit}
 
 /* One word per beat, each set differently; the name stays torn and out of register. */
 /* The screen's bottom edge cuts Hikari at her bow (sprite row 136), on every device; the About window starts below the fold, its top 14 of
-   her cells under it (see #desk). QQ and iPhone Safari 26 lay the page out about 77px short of the screen's bottom edge and draw on under
-   a see-through toolbar, so there the hero is that much taller (.qq). QQ's page is only about 23px short of the edge (read off the user's
-   screenshot of iOS QQ, 2026-12-18: with 77 it cut Hikari at her eyes), so there it is 23 (.qqa). */
+   her cells under it (see #desk). iPhone Safari 26 lays the page out about 77px short of the screen's bottom edge and draws on under
+   a see-through toolbar, so there the hero is that much taller (.qq). iOS QQ does not (read off the user's screenshots, 2026-12-18: its
+   page ends at the screen's edge like any other browser; with +77, and still with +23, it cut Hikari above her bow), so QQ gets no class. */
 #hero{box-sizing:border-box;height:calc(100*var(--vu,1svh));min-height:200px;position:relative;display:grid;align-content:start;justify-items:start;padding-top:calc(26px + env(safe-area-inset-top,0px));padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:hidden}
 #hero h1{position:relative;margin:0;color:transparent;font:400 40px/1 var(--mc);letter-spacing:0;font-variant-ligatures:none;-webkit-font-smoothing:none}
 #hero.off *,#hero.off h1::before,#hero.off h1::after{animation-play-state:paused}
@@ -640,7 +640,6 @@ html:not(.js) #pmenu,html:not(.js) #end,html:not(.js) .more,html:not(.js) #desk 
 html:not(.js) #nojs{display:block;margin:0;padding:10px 16px;font:12px/1.5 var(--px);color:var(--deep);background:var(--panel);border-bottom:1px solid var(--line)}
 #nojs a{text-decoration:underline;text-underline-offset:3px}
 @media (orientation:portrait){html.qq #hero{height:calc(100*var(--vu,1svh) + 77px)}}
-@media (orientation:portrait){html.qqa #hero{height:calc(100*var(--vu,1svh) + 23px)}}
 html:not(.js) #hero{display:block;height:auto;min-height:0;padding:22px 16px 6px;overflow:visible}
 html:not(.js) #hero h1{color:var(--aqua);text-shadow:-2px 0 var(--line),2px 0 var(--panel)}
 html:not(.js) #hero h1::before,html:not(.js) #hero h1::after{display:none}
